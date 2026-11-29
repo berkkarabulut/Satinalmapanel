@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 3h32l16 29-16 29H16L0 32z' fill='%23F7F4EA'/%3E%3Cg transform='translate(4 6) scale(.88)'%3E%3Cellipse cx='25' cy='21' rx='9' ry='13' fill='%23fff' stroke='%232a2720' stroke-width='2.4' transform='rotate(-25 25 21)'/%3E%3Cellipse cx='39' cy='21' rx='9' ry='13' fill='%23fff' stroke='%232a2720' stroke-width='2.4' transform='rotate(25 39 21)'/%3E%3Cpath d='M15 41H8' stroke='%232a2720' stroke-width='3' stroke-linecap='round'/%3E%3Cellipse cx='32' cy='41' rx='16' ry='12.5' fill='%23e3bd4a' stroke='%232a2720' stroke-width='2.6'/%3E%3Cpath d='M27 30v22M35 29.5v23' stroke='%232a2720' stroke-width='4.5'/%3E%3Ccircle cx='50' cy='38' r='7' fill='%232a2720'/%3E%3Ccircle cx='52.5' cy='36' r='1.8' fill='%23fff'/%3E%3Cpath d='M49 31q1-6 5-8M52 32q3-5 7-5' fill='none' stroke='%232a2720' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
 <title>Arı Operasyon Paneli</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -265,7 +266,7 @@ body{background-color:var(--bg);background-image:url("data:image/svg+xml,%3Csvg 
 *{scrollbar-width:thin;scrollbar-color:var(--honeysoft) transparent}
 /* üst bar: kömür + bal şeridi */
 .top{background:var(--char);border-bottom:0;box-shadow:inset 0 -3px 0 var(--honey),0 6px 20px rgb(0 0 0/.15);color:#f4efe2}
-.brand{color:#fff;letter-spacing:-.01em}.brand svg{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.brand:hover svg{transform:rotate(60deg) scale(1.08)}
+.brand{color:#fff;letter-spacing:-.01em}.brand svg{transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.brand:hover svg{transform:scale(1.08)}.brand:hover .beelogo g{animation:wob .6s ease}
 .brand span::after{content:"";display:inline-block;width:7px;height:7px;margin-left:6px;background:var(--honey);clip-path:var(--hex);vertical-align:middle}
 .who{color:#cfc8b5}.who select{background:#3a362c;border-color:#4d4839;color:#fff}
 .bell{color:#f4efe2}.bell:hover{background:#3a362c}.bell:hover svg{animation:ring .6s ease}
@@ -422,7 +423,7 @@ tr.ocrchk td{background:var(--warnbg)}tr.ocrchk td:first-child{box-shadow:inset 
 </head>
 <body>
 <header class="top">
-  <div class="brand"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 2l11 6.5v13L15 28 4 21.5v-13z" fill="#e3bd4a"/><path d="M15 8.5l5.6 3.25v6.5L15 21.5l-5.6-3.25v-6.5z" fill="#2a2720"/><path d="M12.2 13.2h5.6M12.2 16.6h5.6" stroke="#e3bd4a" stroke-width="1.6"/></svg><span>Arı Operasyon Paneli</span></div>
+  <div class="brand"><svg class="beelogo" width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 3h32l16 29-16 29H16L0 32z" fill="#F7F4EA"/><g transform="translate(4 6) scale(.88)"><ellipse cx="25" cy="21" rx="9" ry="13" fill="#fff" stroke="#2a2720" stroke-width="2.4" transform="rotate(-25 25 21)"/><ellipse cx="39" cy="21" rx="9" ry="13" fill="#fff" stroke="#2a2720" stroke-width="2.4" transform="rotate(25 39 21)"/><path d="M15 41H8" stroke="#2a2720" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="41" rx="16" ry="12.5" fill="#e3bd4a" stroke="#2a2720" stroke-width="2.6"/><path d="M27 30v22M35 29.5v23" stroke="#2a2720" stroke-width="4.5"/><circle cx="50" cy="38" r="7" fill="#2a2720"/><circle cx="52.5" cy="36" r="1.8" fill="#fff"/><path d="M49 31q1-6 5-8M52 32q3-5 7-5" fill="none" stroke="#2a2720" stroke-width="2" stroke-linecap="round"/></g></svg><span>Arı Operasyon Paneli</span></div>
   <div class="topr"><button type="button" id="thm" class="thm" data-act="thm" aria-pressed="false" aria-label="Koyu tema"><span class="thk"></span><svg class="ts" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg><svg class="tm" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button><div class="who"><span>Demo · giriş yapan:</span><select id="who" aria-label="Kullanıcı değiştir (demo)"></select></div><button type="button" id="bell" class="bell" data-act="bell" aria-label="Bildirimler"></button></div>
 </header>
 <div class="shell"><nav id="nav" aria-label="Menü"></nav><main id="main"></main></div>
