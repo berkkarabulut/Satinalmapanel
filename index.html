@@ -418,6 +418,12 @@ tr.click td{transition:background .12s}tr.click:hover td{background:var(--brand2
 @keyframes scan{from{top:0}to{top:calc(100% - 3px)}}
 .ocrno{display:flex;gap:12px;align-items:center;margin-top:12px;padding:12px;border-radius:12px;background:var(--coralbg);color:var(--coralink)}.ocrno b{display:block}.ocrno small{display:block;font-size:13px}.ocrno .thumb{max-width:74px;max-height:96px;margin:0}.ocrsig{color:var(--okink)!important;font-weight:600}
 tr.ocrchk td{background:var(--warnbg)}tr.ocrchk td:first-child{box-shadow:inset 4px 0 0 var(--honey)}
+.mlgrid{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}.mlf{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}.mlf input,.mlf select{font-size:15px}.mlin{display:flex;align-items:center;gap:6px}.mlin i{font-style:normal;color:var(--mute);font-size:13px}
+.mlit{padding:12px 0;border-bottom:1px solid var(--line)}.mlit:last-child{border-bottom:0}
+.mlres{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mlc{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:18px}.mlc h3{margin:0 0 4px}.mlc.best{border-color:var(--honey);box-shadow:0 0 0 4px var(--brand2),var(--shadow)}
+.mlbest{position:absolute;top:-11px;right:14px;background:var(--gold);color:#2a2720;font-weight:700;font-size:12px;padding:3px 10px;border-radius:99px}
+.mlrow{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line);font-size:14px}.mlrow:last-child{border-bottom:0}.mlrow.big{font-size:17px}.mlrow.big b{color:var(--ink)}
+@media(max-width:700px){.mlres{grid-template-columns:1fr}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -754,7 +760,8 @@ const subOf=d=>(SUBS.find(x=>x[2].includes(d))||SUBS[0])[0];
 const VIEWS=[
   ['ozet','Ana sayfa','home','',()=>true],['satis','Günlük satış','receipt','Kantin',()=>has('kantin')],
   ['izin','İzin','cal','İnsan kaynakları',()=>true],['personel','Personel','users','İnsan kaynakları',()=>any('ik','gm','tesis')],
-  ['satin','Talepler','cart','Satın alma',()=>true],...SUBS.slice(1).map(x=>[x[0],x[1],'','Satın alma',()=>true,1]),['teslim','İrsaliye gir','truck','Satın alma',()=>any('depo','kantin','satinalma')],['fatura','Faturalar','receipt','Satın alma',()=>any('muhasebe','satinalma','finans','tesis')],['fiyat','Fiyat takibi','trend','Satın alma',()=>any('satinalma','finans','gm','muhasebe','tesis')],['kazanc','Satın alma kazancı','coin','Satın alma',()=>any('satinalma','finans','gm','tesis')],
+  ['satin','Talepler','cart','Satın alma',()=>true],...SUBS.slice(1).map(x=>[x[0],x[1],'','Satın alma',()=>true,1]),['teslim','İrsaliye gir','truck','Satın alma',()=>any('depo','kantin','satinalma')],['fatura','Faturalar','receipt','Satın alma',()=>any('muhasebe','satinalma','finans','tesis')],['fiyat','Fiyat takibi','trend','Satın alma',()=>any('satinalma','finans','gm','muhasebe','tesis')],
+['miel','Cafe Miel teklif','doc','Satın alma',()=>any('satinalma','finans','gm','muhasebe','tesis')],['kazanc','Satın alma kazancı','coin','Satın alma',()=>any('satinalma','finans','gm','tesis')],
   ['stok','Stok','box','Stok ve yemekhane',()=>any('satinalma','finans','gm','muhasebe','tesis')],['yemek','Yemekhane','chef','Stok ve yemekhane',()=>YEMEK_ON&&any('satinalma','depo','finans','gm','tesis')],['rapor','Kantin sorgulama','search','Stok ve yemekhane',()=>any('satinalma','finans','gm','muhasebe','tesis')],
   ['log','Hareket logu','list','Yönetim',()=>any('gm','finans','satinalma','ik','tesis')],['ayar','Ayarlar','gear','Yönetim',()=>any('gm','finans','satinalma','tesis')]
 ];
@@ -1222,6 +1229,47 @@ const thmSync=()=>{const d=document.documentElement.dataset.ari==='dark',b=$('#t
 ACT.thm=()=>{const r=document.documentElement;r.dataset.ari=r.dataset.ari==='dark'?'light':'dark';r.style.setProperty('color-scheme',r.dataset.ari,'important');try{localStorage.setItem('ari-tema',r.dataset.ari)}catch(e){}thmSync();toast(r.dataset.ari==='dark'?'Koyu tema açık 🌙':'Açık tema açık ☀️')};
 try{thmSync()}catch(e){}
 try{const RM=matchMedia('(prefers-reduced-motion: reduce)');document.addEventListener('pointerdown',e=>{if(RM.matches)return;const b=e.target.closest('.btn,.qchip,.tabs button,.seg button,.subnav button');if(!b)return;const r=b.getBoundingClientRect(),z=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(sp);setTimeout(()=>sp.remove(),650);if(b.matches('.btn.pri')){for(let i=0;i<10;i++){const h=document.createElement('i'),a=Math.PI*2*i/10+Math.random()*.5,d=50+Math.random()*50;h.className='hexp';h.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*360}deg`;document.body.appendChild(h);setTimeout(()=>h.remove(),850)}}},{passive:true})}catch(e){}
+
+/* ---------- Cafe Miel: etkinlik fiyat hesabı (kişi başı / masaya tabak) ---------- */
+const ML_U={g:['kg',0.001],kg:['kg',1],ml:['lt',0.001],lt:['lt',1],adet:['adet',1]};
+const mlS=()=>{if(!S.miel)S.miel={ad:'Kokteyl / konferans',kisi:100,masa:10,marj:35,kdv:10,sabit:0,items:[
+ {ad:'Beyaz peynir',u:'peynir',b:'g',kp:40,kt:300,f:''},{ad:'Domates',u:'domates',b:'g',kp:30,kt:250,f:''},{ad:'Mini sandviç',u:'',b:'adet',kp:2,kt:16,f:14},
+ {ad:'Kurabiye',u:'',b:'g',kp:50,kt:350,f:220},{ad:'Meyve suyu',u:'',b:'ml',kp:200,kt:1500,f:45},{ad:'Çay',u:'cay',b:'g',kp:3,kt:20,f:''}]};return S.miel};
+const mlPrice=it=>{const base=ML_U[it.b][0];if(it.u){const pr=P(it.u),l=lastP(it.u);if(pr&&l&&pr.b===base)return{f:l.f,src:'son fatura'}}return{f:num(it.f),src:'elle'}};
+const mlCalc=()=>{const m=mlS();const kisi=Math.max(1,num(m.kisi)),masa=Math.max(1,num(m.masa));let pp=0,pt=0;const rows=m.items.map(it=>{const[base,k]=ML_U[it.b];const pr=mlPrice(it);const a=num(it.kp)*k*pr.f,b=num(it.kt)*k*pr.f;pp+=a;pt+=b;return{it,base,pr,a,b}});
+ const sab=num(m.sabit),mj=num(m.marj)/100,kd=num(m.kdv)/100;
+ const mk=(cost)=>{const c=cost+sab,o=c*(1+mj);return{c,o,okdv:o*(1+kd),kb:o*(1+kd)/kisi,kar:o-c}};
+ return{m,kisi,masa,rows,A:mk(pp*kisi),B:mk(pt*masa),pp,pt}};
+const mlRes=()=>{const r=mlCalc();const{A,B}=r;const cheap=A.okdv<=B.okdv?'A':'B';const fark=Math.abs(A.okdv-B.okdv);const fp=fark/Math.max(A.okdv,B.okdv);
+ const card=(k,t,sub,x)=>`<div class="mlc${cheap===k?' best':''}">${cheap===k?'<span class="mlbest">Müşteriye daha cazip</span>':''}<h3>${t}</h3><p class="muted small" style="margin:0 0 10px">${sub}</p>
+  <div class="mlrow"><span>Maliyet</span><b>${tl(x.c)}</b></div><div class="mlrow"><span>Teklif (KDV hariç)</span><b>${tl(x.o)}</b></div><div class="mlrow"><span>Teklif (KDV dahil)</span><b>${tl(x.okdv)}</b></div>
+  <div class="mlrow big"><span>Kişi başı (KDV dahil)</span><b>${tl(x.kb)}</b></div><div class="mlrow"><span>Bizim kârımız</span><b>${tl(x.kar)}</b></div></div>`;
+ return `<div class="mlres">${card('A','Kişi başı servis',fmt(r.kisi)+' kişiye ayrı porsiyon · kişi başı maliyet '+tl(r.pp),A)}${card('B','Masaya tabak',fmt(r.masa)+' masa × 1 tabak (masada ~'+fmt(r.kisi/r.masa,1)+' kişi) · tabak maliyeti '+tl(r.pt),B)}</div>
+ <div class="callout" style="margin-top:12px">${fark<0.01?'İki yöntem aynı fiyata geliyor.':`<b>${cheap==='A'?'Kişi başı servis':'Masaya tabak'}</b> müşteriye <b>${tl(fark)}</b> (%${fmt(fp*100,1)}) daha ucuz. Kâr marjı ikisinde de %${fmt(num(r.m.marj))}.`}</div>`};
+const mlLive=()=>{const e=document.getElementById('mlRes');if(e)e.innerHTML=mlRes();document.querySelectorAll('[data-mlline]').forEach(el=>{const i=+el.dataset.mlline;const r=mlCalc().rows[i];if(r)el.textContent=tl(r.a)+' / '+tl(r.b)})};
+VR.miel=()=>{const m=mlS();const r=mlCalc();
+ const inp=(k,l,suf,w)=>`<label class="mlf"><span>${l}</span><span class="mlin"><input type="text" inputmode="decimal" data-ml="${k}" value="${esc(m[k])}" style="width:${w||90}px">${suf?`<i>${suf}</i>`:''}</span></label>`;
+ const prodOpts=it=>opt('','— katalog dışı (fiyatı elle) —',!it.u)+S.prods.map(p=>opt(p.id,p.ad+' ('+p.b+')',it.u===p.id)).join('');
+ return head('Cafe Miel · etkinlik teklifi','Kokteyl, konferans gibi etkinliklerde müşteriye vereceğin fiyatı hesapla. Aynı menüyü <b>kişi başı porsiyon</b> ve <b>her masaya bir tabak</b> olarak karşılaştırır, hangisinin daha cazip olduğunu gösterir.',`<button type="button" class="btn sm" data-act="mlCopy">${ico('doc',16)} Teklifi kopyala</button>`)+
+ `<div class="card"><h3 style="margin-top:0">Etkinlik</h3><div class="mlgrid"><label class="mlf" style="flex:1 1 260px"><span>Etkinlik adı</span><input type="text" data-ml="ad" value="${esc(m.ad)}"></label>${inp('kisi','Kişi sayısı','kişi')}${inp('masa','Masa sayısı','masa')}${inp('marj','Kâr marjı','%',70)}${inp('kdv','KDV','%',60)}${inp('sabit','Sabit gider (servis, personel)','₺',110)}</div></div>`+
+ `<div class="card"><h3 style="margin-top:0">Menü</h3><p class="muted small" style="margin-top:-4px">Her kalem için <b>bir kişiye</b> ve <b>bir masa tabağına</b> konacak miktarı yaz. Katalogdan seçilen ürünün fiyatı son faturadan gelir; katalog dışıysa fiyatı elle gir (₺/kg, ₺/lt ya da ₺/adet).</p>
+ <div class="mltab">${r.rows.map(({it,base,pr},i)=>`<div class="mlit"><div class="mlgrid">
+  <label class="mlf" style="flex:1 1 200px"><span>Kalem</span><input type="text" data-ml="ad" data-i="${i}" value="${esc(it.ad)}"></label>
+  <label class="mlf" style="flex:1 1 200px"><span>Katalog ürünü</span><select data-chg="mlSel" data-k="u" data-i="${i}">${prodOpts(it)}</select></label>
+  <label class="mlf"><span>Birim</span><select data-chg="mlSel" data-k="b" data-i="${i}">${['g','kg','ml','lt','adet'].map(u=>opt(u,u,it.b===u)).join('')}</select></label>
+  <label class="mlf"><span>Kişi başı</span><span class="mlin"><input type="text" inputmode="decimal" data-ml="kp" data-i="${i}" value="${esc(it.kp)}" style="width:70px"><i>${it.b}</i></span></label>
+  <label class="mlf"><span>Masa tabağı</span><span class="mlin"><input type="text" inputmode="decimal" data-ml="kt" data-i="${i}" value="${esc(it.kt)}" style="width:70px"><i>${it.b}</i></span></label>
+  <label class="mlf"><span>Fiyat (₺/${base})</span>${pr.src==='son fatura'?`<span class="mlin"><b style="padding:9px 4px">${tl(pr.f)}</b><i>son fatura</i></span>`:`<span class="mlin"><input type="text" inputmode="decimal" data-ml="f" data-i="${i}" value="${esc(it.f)}" style="width:80px"><i>₺</i></span>`}</label>
+  <span class="mlf"><span>Maliyet kişi / tabak</span><b data-mlline="${i}" style="padding:9px 0">${tl(r.rows[i].a)} / ${tl(r.rows[i].b)}</b></span>
+  <button type="button" class="btn sm danger" data-act="mlDel" data-id="${i}" aria-label="Kalemi sil" style="align-self:flex-end">Sil</button></div></div>`).join('')}</div>
+ <div class="btns" style="margin-top:12px"><button type="button" class="btn sm" data-act="mlAdd">${ico('plus',16)} Kalem ekle</button><button type="button" class="btn sm" data-act="mlFill">Masa tabaklarını kişi başından doldur</button></div></div>`+
+ `<div id="mlRes">${mlRes()}</div>`};
+ACT.mlAdd=()=>{mlS().items.push({ad:'',u:'',b:'g',kp:'',kt:'',f:''});save();render()};
+ACT.mlDel=i=>{mlS().items.splice(+i,1);save();render()};
+ACT.mlFill=()=>{const m=mlS();const per=num(m.kisi)/Math.max(1,num(m.masa));m.items.forEach(it=>{it.kt=Math.round(num(it.kp)*per*100)/100});save();render();toast('Masa tabakları kişi başı × '+fmt(per,1)+' kişi ile dolduruldu')};
+ACT.mlCopy=()=>{const r=mlCalc(),m=r.m;const t=`${m.ad}\n${fmt(r.kisi)} kişi, ${fmt(r.masa)} masa\n\nMenü:\n`+r.rows.map(x=>`- ${x.it.ad}: kişi başı ${fmt(num(x.it.kp),2)} ${x.it.b} / masa tabağı ${fmt(num(x.it.kt),2)} ${x.it.b}`).join('\n')+`\n\nKişi başı servis: ${tl(r.A.okdv)} (kişi başı ${tl(r.A.kb)}, KDV dahil)\nMasaya tabak: ${tl(r.B.okdv)} (kişi başı ${tl(r.B.kb)}, KDV dahil)`;
+ try{navigator.clipboard.writeText(t).then(()=>toast('Teklif özeti kopyalandı'),()=>toast('Kopyalanamadı',1))}catch(e){toast('Kopyalanamadı',1)}};
+
 ACT.bell=()=>{const p=$('#npanel');p.hidden=!p.hidden;if(!p.hidden)renderNP()};ACT.nAll=()=>{(S.notif||[]).forEach(n=>{if(n.to===S.me)n.read=true});save();render();renderNP()};ACT.nOpen=id=>{const n=(S.notif||[]).find(x=>x.id===id);if(!n)return;n.read=true;$('#npanel').hidden=true;save();if(n.go)go(n.go);else render()};
 ACT.fvF=f=>{ui().fvF=f;render()};ACT.fyOpen=fyOpenFn;
 ACT.saF=f=>{ui().saF=f;save();render()};
@@ -1469,6 +1517,7 @@ ACT.expP=async()=>{const d=expData(S.route||'ozet');if(!d)return;if(!window.html
 
 /* ---------- değişiklik dinleyicileri ---------- */
 const CHG={};
+CHG.mlSel=el=>{const it=mlS().items[+el.dataset.i];if(!it)return;it[el.dataset.k]=el.value;if(el.dataset.k==='u'&&el.value){const pr=P(el.value);it.ad=it.ad||pr.ad;if(ML_U[it.b][0]!==pr.b)it.b=pr.b==='kg'?'g':pr.b==='lt'?'ml':'adet'}save();render()};
 CHG.ocrIn=el=>readFile(el.files[0],url=>{if(url.startsWith('data:application/pdf'))return toast('Fotoğraf yükle (PDF değil)',1);ocrRun(url,null)});
 CHG.kzM=el=>{ui().kzM=el.value;render()};
 CHG.izT=el=>{ui().izT=el.value;render()};
@@ -1489,7 +1538,7 @@ CHG.drU=el=>{DR[+el.dataset.i].u=el.value;$('#drRows').innerHTML=drHtml()};CHG.d
 
 document.addEventListener('click',e=>{{const np=$('#npanel');if(np&&!np.hidden&&!e.target.closest('#npanel')&&!e.target.closest('#bell'))np.hidden=true}const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(!f)return;e.preventDefault();e.stopPropagation();try{f(el.dataset.id,el)}catch(err){console.error(err);toast('Bir hata oldu: '+err.message,1)}});
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='who'){S.me=el.value;NAVS=['ozet'];goFlag=true;try{location.hash='ozet'}catch(e){}goFlag=false;show('ozet',0);toast(nm(S.me)+' olarak bakıyorsun');return}if(el.name==='tksec'){ui().tkPick=S.route;tkLive();return}if(el.id&&/^tkk/.test(el.id)){tkLive();return}const c=el.dataset&&el.dataset.chg;if(c&&CHG[c]){try{CHG[c](el)}catch(err){console.error(err);toast('Bir hata oldu: '+err.message,1)}}});
-document.addEventListener('input',e=>{const el=e.target;if(el.id&&/^tk/.test(el.id)){tkLive();return}if(el.id==='fyQ'){ui().fyQ=el.value;const pos=el.selectionStart;render();const n=$('#fyQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.id==='saQ'){ui().saQ=el.value;const pos=el.selectionStart;render();const n=$('#saQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.dataset&&['rwA','rwQ','rwB','drQ','irQ'].includes(el.dataset.chg)){CHG[el.dataset.chg](el);return}if(el.classList&&el.classList.contains('fq')){const tr=el.closest('tr');const th=+tr.querySelector('[data-th]').dataset.th;const q=num(el.value);tr.querySelector('.fk').textContent=th&&q>=0?pct((q-th)/th):'';tr.classList.toggle('flag',!!(th&&q/th>=1.12))}});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.ml){const m=mlS();const k=el.dataset.ml;if(el.dataset.i!==undefined){const it=m.items[+el.dataset.i];if(it)it[k]=el.value}else m[k]=el.value;save();mlLive();return}if(el.id&&/^tk/.test(el.id)){tkLive();return}if(el.id==='fyQ'){ui().fyQ=el.value;const pos=el.selectionStart;render();const n=$('#fyQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.id==='saQ'){ui().saQ=el.value;const pos=el.selectionStart;render();const n=$('#saQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.dataset&&['rwA','rwQ','rwB','drQ','irQ'].includes(el.dataset.chg)){CHG[el.dataset.chg](el);return}if(el.classList&&el.classList.contains('fq')){const tr=el.closest('tr');const th=+tr.querySelector('[data-th]').dataset.th;const q=num(el.value);tr.querySelector('.fk').textContent=th&&q>=0?pct((q-th)/th):'';tr.classList.toggle('flag',!!(th&&q/th>=1.12))}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lb').hidden)closeLb();else if(!$('#modal').hidden)closeM()}else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('figure[data-act]')){e.preventDefault();e.target.click()}});
 S.invs.forEach(i=>{if(i.durum!=='kapandi')matchInv(i)});
 {let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}h=h||'ozet';NAVS=[h];S.route=h;S.view=parentOf(h);render()}
