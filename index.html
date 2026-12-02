@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1, viewport-fit=cover">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M16 3h32l16 29-16 29H16L0 32z' fill='%23F7F4EA'/%3E%3Cg transform='translate(4 6) scale(.88)'%3E%3Cellipse cx='25' cy='21' rx='9' ry='13' fill='%23fff' stroke='%232a2720' stroke-width='2.4' transform='rotate(-25 25 21)'/%3E%3Cellipse cx='39' cy='21' rx='9' ry='13' fill='%23fff' stroke='%232a2720' stroke-width='2.4' transform='rotate(25 39 21)'/%3E%3Cpath d='M15 41H8' stroke='%232a2720' stroke-width='3' stroke-linecap='round'/%3E%3Cellipse cx='32' cy='41' rx='16' ry='12.5' fill='%23e3bd4a' stroke='%232a2720' stroke-width='2.6'/%3E%3Cpath d='M27 30v22M35 29.5v23' stroke='%232a2720' stroke-width='4.5'/%3E%3Ccircle cx='50' cy='38' r='7' fill='%232a2720'/%3E%3Ccircle cx='52.5' cy='36' r='1.8' fill='%23fff'/%3E%3Cpath d='M49 31q1-6 5-8M52 32q3-5 7-5' fill='none' stroke='%232a2720' stroke-width='2' stroke-linecap='round'/%3E%3C/g%3E%3C/svg%3E">
 <title>Arı Operasyon Paneli</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#2a2720">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arı Panel">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -200,6 +207,9 @@ details>summary::after{content:"Göster";float:right;font-size:13px;color:var(--
 .osel{white-space:nowrap;font-size:14px}
 .oline{display:grid;grid-template-columns:minmax(0,1fr) 130px 90px minmax(120px,160px);gap:10px;align-items:end;padding:10px 0;border-top:1px solid var(--line)}
 .oline label{font-size:12px;color:var(--mute);margin:0}.oline small{display:block;color:var(--mute);font-size:12px}
+.pwaban{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--honey);border-radius:14px;padding:10px 12px;margin:0 0 14px}.pwaban>div{flex:1;min-width:0}.pwaban b{display:block}.pwaban span{font-size:13px;color:var(--mute)}.pwaban .x{background:none;border:0;color:var(--mute);cursor:pointer;padding:4px;display:grid}
+@media(max-width:520px){.pwaban{flex-wrap:wrap;position:relative;padding-right:40px}.pwaban>div{flex-basis:calc(100% - 40px)}.pwaban .btn{flex:1 1 100%}.pwaban .x{position:absolute;top:6px;right:6px}}
+.pwasteps{margin:6px 0 4px;padding-left:22px;display:grid;gap:8px;line-height:1.45}
 .odel{display:flex;justify-content:flex-end;margin-top:10px}.odel[hidden]{display:none}
 .oout{text-align:right;font-variant-numeric:tabular-nums;padding-bottom:4px}.oout b{display:block}
 .expb{gap:6px}.expb .btn{color:var(--mute)}.expbar{display:flex;justify-content:flex-end;margin-bottom:-38px;position:relative;z-index:1}.head>.btns{align-items:center}
@@ -441,6 +451,13 @@ tr.ocrchk td{background:var(--warnbg)}tr.ocrchk td:first-child{box-shadow:inset 
 <div id="toast" class="toast" hidden role="status"></div>
 <script>
 {
+/* ---------- ana ekrana ekle ---------- */
+let pwaEvt=null;
+const pwaInstalled=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const pwaIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();pwaEvt=e});
+window.addEventListener('appinstalled',()=>{pwaEvt=null;try{toast('Panel ana ekrana eklendi')}catch(e){}});
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol))window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 /* ---------- yardımcılar ---------- */
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -836,6 +853,7 @@ VR.ozet=T=>{
   let stat='';if(mgr){const open=reqBase().filter(r=>!CLOSED.includes(r.d)).length,cr=critical().length,fk=S.invs.filter(i=>i.durum==='fark'||i.durum==='eslesmedi').length,al=canSee('rapor')?kantinLoss(KANTINS()).tl:0;
     stat=`<section class="card side"><h2 class="sh2">Genel durum</h2><div class="mini">${[['satin',open,'Açık talep',0],canSee('kazanc')?['kazanc',tl(saveData().filter(x=>x.t.slice(0,7)===TODAY.slice(0,7)).reduce((s,x)=>s+x.kz,0)).replace(',00',''),'Bu ay satın alma kazancı',0]:null,['stok',cr,'Kritik stok',cr],canSee('rapor')?['rapor',tl(al).replace(',00',''),'Kantin kaybı (son sayım)',al>0]:null,canSee('fatura')?['fatura',fk,'Fatura farkı',fk]:null].filter(Boolean).map(x=>`<button type="button" class="mstat${x[3]?' hot':''}" data-act="go" data-id="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div></section>`}
   return`<div class="hello"><h1>${sel}, ${esc(me().ad)}</h1><p>${trD(TODAY)} · ${T.length?`Senden beklenen <b>${T.length} iş</b> var.`:'Bugün senden beklenen iş yok.'}</p></div>`+
+  (!pwaInstalled()&&!ui().pwaHide?`<div class="pwaban">${ico('dl',20)}<div><b>Paneli ana ekranına ekle</b><span>Uygulama gibi tek dokunuşla açılsın.</span></div><button type="button" class="btn sm pri" data-act="pwaAdd">Ana ekrana ekle</button><button type="button" class="x" data-act="pwaHide" aria-label="Gizle">${ico('x',18)}</button></div>`:'')+
   `<div class="qrow" aria-label="Hızlı işlemler">${Q.join('')}</div>`+
   `<div class="homegrid"><div class="hmainc">`+
   (groups.length?groups.map(({g,items})=>{const open=hg[g[0]]===true;const show=hg[g[0]+'_all']?items:items.slice(0,3);return`<section class="card hgroup"><button type="button" class="hgh" data-act="hgT" data-id="${g[0]}" aria-expanded="${open}"><span class="hgi">${ico(g[2],18)}</span><span class="hgt">${g[1]}</span><span class="cnt">${items.length}</span>${ico('chev',18)}</button>${open?`<div class="hgl">${show.map(hrow).join('')}${items.length>3&&!hg[g[0]+'_all']?`<button type="button" class="hmore" data-act="hgAll" data-id="${g[0]}">${items.length-3} tane daha göster</button>`:''}</div>`:''}</section>`}).join(''):`<section class="card empty">${ico('check',28)}<b>Hepsi tamam.</b><span>Şu an senden beklenen bir iş yok.</span></section>`)+
@@ -1178,7 +1196,7 @@ VR.personel=()=>{const can=has('ik');return head('Personel','İşe giriş tarihi
 
 VR.log=()=>head('Hareket logu','Kim, ne zaman, ne yaptı. Silinemez.')+`<div class="card scroll"><table class="stack"><thead><tr><th>Zaman</th><th>Kişi</th><th>İşlem</th><th>Kayıt</th></tr></thead><tbody>${S.log.slice(0,300).map(x=>`<tr><td class="small">${esc(x.t)}</td><td>${esc(nm(x.by))}</td><td>${esc(x.a)}</td><td class="small">${esc(x.ref)}</td></tr>`).join('')}</tbody></table></div>`;
 
-VR.ayar=()=>head('Ayarlar')+(any('satinalma','finans','tesis')?`${foldH('ayKdv','Ürün kartları: KDV oranı','receipt','',false)}<div class="callout info">Fiyatlar burada değiştirilmez. Her ürünün fiyatı sisteme yüklenen faturalardan otomatik hesaplanır; geçmişi <b>Fiyat takibi</b> ekranında. Gıdada %1, yemek hizmetinde %10, genel oran %20. Meyve suyu gibi ürünleri muhasebeyle teyit et.</div><div class="scroll"><table class="stack"><thead><tr><th>Ürün</th><th>Birim</th><th class="n">Son fatura fiyatı</th><th>KDV</th></tr></thead><tbody>${S.prods.map(p=>{const l=lastP(p.id);return`<tr><td>${esc(p.ad)}</td><td>${esc(p.b)}</td><td class="n">${l?tl(l.f):'—'}</td><td style="min-width:90px"><select id="pk_${p.id}" aria-label="KDV">${KDVS.map(v=>opt(v,'%'+v,v===(p.kdv??1))).join('')}</select></td></tr>`}).join('')}</tbody></table></div><div class="btns" style="margin-top:10px">${B('KDV oranlarını kaydet','prodSave','','pri')}</div></div>`:'')+`${foldH('ayOn','Onay kuralları','check','',true)}<div class="form"><div><label for="gmL">Limit üstü onay gereken tutar (₺ ve üstü)</label><input id="gmL" inputmode="decimal" value="${S.ayar.gmLimit}"></div></div>${any('gm','finans','tesis')?B('Kaydet','setSave','','pri'):'<p class="small muted">Sadece finans değiştirebilir.</p>'}</div>${foldH('ayDemo','Demo verisi','gear','',false)}<p class="small muted">Tüm örnek verileri baştan oluşturur. Bu tarayıcıdaki girişlerin silinir.</p>${B('Demo verisini sıfırla','resetAsk','','danger')}</div>`;
+VR.ayar=()=>head('Ayarlar','',pwaInstalled()?'':`<button type="button" class="btn sm" data-act="pwaAdd">${ico('dl',16)} Ana ekrana ekle</button>`)+(any('satinalma','finans','tesis')?`${foldH('ayKdv','Ürün kartları: KDV oranı','receipt','',false)}<div class="callout info">Fiyatlar burada değiştirilmez. Her ürünün fiyatı sisteme yüklenen faturalardan otomatik hesaplanır; geçmişi <b>Fiyat takibi</b> ekranında. Gıdada %1, yemek hizmetinde %10, genel oran %20. Meyve suyu gibi ürünleri muhasebeyle teyit et.</div><div class="scroll"><table class="stack"><thead><tr><th>Ürün</th><th>Birim</th><th class="n">Son fatura fiyatı</th><th>KDV</th></tr></thead><tbody>${S.prods.map(p=>{const l=lastP(p.id);return`<tr><td>${esc(p.ad)}</td><td>${esc(p.b)}</td><td class="n">${l?tl(l.f):'—'}</td><td style="min-width:90px"><select id="pk_${p.id}" aria-label="KDV">${KDVS.map(v=>opt(v,'%'+v,v===(p.kdv??1))).join('')}</select></td></tr>`}).join('')}</tbody></table></div><div class="btns" style="margin-top:10px">${B('KDV oranlarını kaydet','prodSave','','pri')}</div></div>`:'')+`${foldH('ayOn','Onay kuralları','check','',true)}<div class="form"><div><label for="gmL">Limit üstü onay gereken tutar (₺ ve üstü)</label><input id="gmL" inputmode="decimal" value="${S.ayar.gmLimit}"></div></div>${any('gm','finans','tesis')?B('Kaydet','setSave','','pri'):'<p class="small muted">Sadece finans değiştirebilir.</p>'}</div>${foldH('ayDemo','Demo verisi','gear','',false)}<p class="small muted">Tüm örnek verileri baştan oluşturur. Bu tarayıcıdaki girişlerin silinir.</p>${B('Demo verisini sıfırla','resetAsk','','danger')}</div>`;
 
 /* ---------- satın alma detay ---------- */
 /* ---------- fatura ---------- */
@@ -1218,6 +1236,16 @@ ACT.zoom=(_,el)=>{const img=el.tagName==='IMG'?el:el.querySelector('img');if(!im
 ACT.demoDoc=id=>{const r=S.reqs.find(x=>x.id===id);const t=r.tek[r.sec];const by=birimYonOf(r.birim);let url;if(r.d==='birim_onay')url=talepSvg({no:r.id,t:TODAY,birim:r.birim,eden:nm(r.adina||r.by),yon:by?nm(by.id):'',konu:r.acik,ger:r.ger||'',items:r.kal.map(k=>[kalAd(k),k.q,kalB(k)])});else url=gmSvg({no:r.id,t:TODAY,konu:r.acik,td:t?t.td:'',birim:r.birim,c:calc(r)||sumL([]),items:r.kal.map(k=>[kalAd(k),k.q,kalB(k)]),sa:nm(S.me),fin:nm('u4'),gm:nm('u5')});TMP.apDoc=url;const pv=document.getElementById('apDocPv');if(pv)pv.innerHTML=docView(url)};
 ACT.demoLv=id=>{const l=S.leaves.find(x=>x.id===id);const u=U(l.u);const url=izinSvg({...l,gun:workdays(l.a,l.b),ad:nm(u.id),birim:u.birim,yon:nm(u.yon),tarih:TODAY,onay:true});TMP.lvDoc=url;const pv=document.getElementById('lvDocPv');if(pv)pv.innerHTML=docView(url)};
 ACT.back=()=>{if(!$('#lb').hidden)return closeLb();if(!$('#modal').hidden)return closeM();goBack()};
+ACT.pwaAdd=()=>{
+  if(pwaInstalled())return toast('Panel zaten ana ekranında açık');
+  if(pwaEvt){const e=pwaEvt;pwaEvt=null;e.prompt();e.userChoice.then(c=>{if(c.outcome==='accepted')toast('Ekleniyor…');else pwaEvt=e}).catch(()=>{});return}
+  const st=(a)=>`<ol class="pwasteps">${a.map(x=>`<li>${x}</li>`).join('')}</ol>`;
+  const ios=st(['Paneli <b>Safari</b> ile aç (Chrome\'da da olur).','Alttaki <b>Paylaş</b> düğmesine dokun <span class="muted">(üstünden ok çıkan kare)</span>.','Listeyi aşağı kaydırıp <b>Ana Ekrana Ekle</b>\'yi seç.','Sağ üstteki <b>Ekle</b>\'ye dokun. Arı simgesi ana ekranına gelir.']);
+  const and=st(['Sağ üstteki <b>⋮</b> menüsüne dokun.','<b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>\'yi seç.','Açılan pencerede <b>Ekle / Yükle</b>\'ye dokun.']);
+  const pc=st(['Adres çubuğunun sağındaki <b>yükle</b> simgesine tıkla <span class="muted">(Chrome / Edge)</span>.','Ya da menüden <b>Kaydet ve paylaş → Uygulama olarak yükle</b>\'yi seç.']);
+  const mob=/android|mobi/i.test(navigator.userAgent);
+  openM('Ana ekrana ekle',`<p style="margin-top:0">Paneli telefonuna uygulama gibi ekle, tek dokunuşla açılsın.</p>${pwaIOS()?'<h3 class="sub">iPhone / iPad</h3>'+ios:mob?'<h3 class="sub">Android</h3>'+and:'<h3 class="sub">Bilgisayar</h3>'+pc+'<h3 class="sub">Telefonda</h3><p class="small muted">Android: Chrome menüsü ⋮ → Ana ekrana ekle. iPhone: Safari → Paylaş → Ana Ekrana Ekle.</p>'}`,B('Tamam','closeM','','pri'))};
+ACT.pwaHide=()=>{ui().pwaHide=true;save();render();toast(canSee('ayar')?'Gizlendi. İstersen Ayarlar\'dan ekleyebilirsin':'Gizlendi')};
 ACT.goStok=l=>{ui().lok=l;go('stok')};
 ACT.tkAdd=id=>{for(let j=0;j<5;j++){const c=document.getElementById('tkc'+j);if(c&&c.hidden){c.hidden=false;ui().tkR=id;const n=document.getElementById('tk'+j+'n');if(n)n.focus();break}}tkSync();tkLive()};
 function tkSync(){let n=0;const cs=[...document.querySelectorAll('.offers .offer')].filter(c=>!c.hidden);cs.forEach((c,k)=>{const o=c.querySelector('.onum');if(o)o.textContent=k+1;const d=c.querySelector('.odel');if(d)d.hidden=cs.length<2});n=cs.length;ui().tkN=n;const b=document.getElementById('tkAddB');if(b)b.hidden=n>=5}
