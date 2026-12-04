@@ -1,7 +1,7 @@
 {
-  "name": "Arı Operasyon Paneli",
-  "short_name": "Arı Panel",
-  "description": "Arı Okulları satın alma, izin, irsaliye ve stok paneli",
+  "name": "Arı Spor ve Dinlenme Tesisleri · Operasyon Paneli",
+  "short_name": "Arı Tesisleri",
+  "description": "Arı Spor ve Dinlenme Tesisleri satın alma, izin, irsaliye ve stok paneli",
   "lang": "tr",
   "id": "./",
   "start_url": "./",
