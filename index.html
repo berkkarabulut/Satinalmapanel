@@ -488,6 +488,21 @@ details>summary{display:flex;align-items:center;gap:6px;min-height:44px}details>
 @media(max-width:600px){.oh .osel{flex:1 1 100%;min-height:44px}.oh input:not([type]){flex:1 1 140px}.cmp td:first-child,.cmp th:first-child{position:sticky;left:0;background:var(--card);z-index:1;box-shadow:1px 0 0 var(--line)}}
 @media(max-width:600px){.thm{width:64px}.thm[aria-pressed=true] .thk{left:25px}.thm svg{width:16px;height:16px}}
 @media(max-width:520px){.pwaban{display:grid;grid-template-columns:auto minmax(0,1fr) 44px;gap:6px 10px;align-items:center;padding:10px 4px 12px 14px}.pwaban>div{flex-basis:auto}.pwaban .btn{grid-column:1/-1;width:100%;justify-content:center;margin-right:10px;width:calc(100% - 10px)}.pwaban .x{position:static;grid-column:3;grid-row:1}}
+/* kokteyl fiyat listesi */
+.kkchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kkch{display:inline-flex;align-items:center;min-height:44px;padding:0 2px 0 14px;border-radius:99px;background:var(--honeysoft);border:1px solid var(--honey);font-weight:600;gap:4px}
+.kkch input{width:68px;min-height:36px;padding:2px 6px;text-align:center;border-radius:10px}
+.kkch button{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--mute)}.kkch button:hover{color:var(--coral)}.kkch button:focus-visible{outline:2px solid var(--brand)}
+.kkg{overflow-x:auto}.kkgh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.kkhd,.kkr{display:grid;grid-template-columns:minmax(130px,2fr) minmax(60px,.8fr) 92px 112px minmax(76px,.9fr) repeat(var(--no),minmax(94px,1fr)) 84px;gap:8px;align-items:center;min-width:calc(540px + var(--no)*102px)}.kkc .mlin input{width:72px;min-width:0}.kkc>input{width:100%}#main:has(.kkor) .expb .btn{min-height:44px;font-weight:600;border-color:var(--honey);background-color:var(--honeysoft)}
+.kkhd{font-size:12px;font-weight:600;color:var(--mute);border-bottom:1px solid var(--line);padding:6px 0}
+.kkr{padding:8px 0;border-bottom:1px solid var(--line)}.kkn{display:flex;flex-direction:column}.kkn b{font-weight:600}
+.kkc{font-size:15px;font-variant-numeric:tabular-nums}.kkc::before{display:none}.kkc input{min-height:44px}
+.kkm{font-weight:700}.kko{font-weight:600}.kkp{display:block;font-weight:400;font-size:13px;color:var(--mute);white-space:nowrap}
+.kkx{grid-column:1/-1}.kkx summary{cursor:pointer;color:var(--brand);font-size:14px;min-height:32px;display:flex;align-items:center}
+.kkfx{white-space:pre-line;font-size:14px;background:var(--panel);border-radius:10px;padding:10px 12px;margin:4px 0 8px}
+.kkhl{margin:4px 0 0;padding-left:18px;font-size:14px}
+@media(max-width:820px){.kkhd{display:none}.kkr{grid-template-columns:1fr 1fr;gap:8px 12px;padding:14px 0;min-width:0}.kkn{grid-column:1}.kked{grid-column:2;grid-row:1;justify-self:end;align-self:start;min-height:44px}.kkc::before{display:block;content:attr(data-l);font-size:13px;color:var(--mute)}.kkx summary{min-height:44px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -862,7 +877,7 @@ const VIEWS=[
   ['ozet','Ana sayfa','home','',()=>true],['satis','Günlük satış','receipt','Kantin',()=>has('kantin')],
   ['izin','İzin','cal','İnsan kaynakları',()=>true],['personel','Personel','users','İnsan kaynakları',()=>any('ik','gm','tesis')],
   ['satin','Talepler','cart','Satın alma',()=>true],...SUBS.slice(1).map(x=>[x[0],x[1],'','Satın alma',()=>true,1]),['teslim','İrsaliye gir','truck','Satın alma',()=>any('depo','kantin','satinalma')],['fatura','Faturalar','receipt','Satın alma',()=>any('muhasebe','satinalma','finans','tesis')],['fiyat','Fiyat takibi','trend','Satın alma',()=>any('satinalma','finans','gm','muhasebe','tesis')],['tedarikci','Tedarikçiler','shop','Satın alma',()=>any('satinalma','muhasebe','tesis')],
-['miel','Cafe Miel teklif','doc','Satın alma',()=>any('satinalma','finans','gm','muhasebe','tesis')],['kazanc','Satın alma kazancı','coin','Satın alma',()=>any('satinalma','finans','gm','tesis')],
+['miel','Cafe Miel teklif','doc','Satın alma',()=>any('satinalma','finans','gm','muhasebe','tesis')],['kokteyl','Kokteyl fiyat listesi','shop','Satın alma',()=>any('satinalma','finans','gm','muhasebe','tesis')],['kazanc','Satın alma kazancı','coin','Satın alma',()=>any('satinalma','finans','gm','tesis')],
   ['stok','Stok','box','Stok ve yemekhane',()=>any('satinalma','finans','gm','muhasebe','tesis')],['yemek','Yemekhane','chef','Stok ve yemekhane',()=>YEMEK_ON&&any('satinalma','depo','finans','gm','tesis')],['rapor','Kantin sorgulama','search','Stok ve yemekhane',()=>any('satinalma','finans','gm','muhasebe','tesis')],
   ['log','Hareket logu','list','Yönetim',()=>any('gm','finans','satinalma','ik','tesis')],['ayar','Ayarlar','gear','Yönetim',()=>any('gm','finans','satinalma','tesis')]
 ];
@@ -1432,7 +1447,7 @@ const ML_U={g:['kg',0.001],kg:['kg',1],ml:['lt',0.001],lt:['lt',1],adet:['adet',
 const mlS=()=>{if(!S.miel)S.miel={ad:'Kokteyl / konferans',kisi:100,masa:10,marj:35,kdv:10,sabit:0,items:[
  {ad:'Beyaz peynir',u:'peynir',b:'g',kp:40,kt:300,f:''},{ad:'Domates',u:'domates',b:'g',kp:30,kt:250,f:''},{ad:'Mini sandviç',u:'',b:'adet',kp:2,kt:16,f:14},
  {ad:'Kurabiye',u:'',b:'g',kp:50,kt:350,f:220},{ad:'Meyve suyu',u:'',b:'ml',kp:200,kt:1500,f:45},{ad:'Çay',u:'cay',b:'g',kp:3,kt:20,f:''}]};return S.miel};
-const mlPrice=it=>{const base=ML_U[it.b][0];if(it.u){const pr=P(it.u),l=lastP(it.u);if(pr&&l&&pr.b===base)return{f:l.f,src:'son fatura'}}return{f:num(it.f),src:'elle'}};
+const mlPrice=it=>{const base=ML_U[it.b][0];if(it.kk){const kx=kkBase((S.kokteyl&&S.kokteyl.items||[]).find(y=>y.id===it.kk)||{});if(kx&&kx.base===base)return{f:kx.f,src:'kokteyl listesi'}}if(it.u){const pr=P(it.u),l=lastP(it.u);if(pr&&l&&pr.b===base)return{f:l.f,src:'son fatura'}}return{f:num(it.f),src:'elle'}};
 const mlCalc=()=>{const m=mlS();const kisi=Math.max(1,num(m.kisi)),masa=Math.max(1,num(m.masa));let pp=0,pt=0;const rows=m.items.map(it=>{const[base,k]=ML_U[it.b];const pr=mlPrice(it);const a=num(it.kp)*k*pr.f,b=num(it.kt)*k*pr.f;pp+=a;pt+=b;return{it,base,pr,a,b}});
  const sab=num(m.sabit),mj=num(m.marj)/100,kd=num(m.kdv)/100;
  const mk=(cost)=>{const c=cost+sab,o=c*(1+mj);return{c,o,okdv:o*(1+kd),kb:o*(1+kd)/kisi,kar:o-c}};
@@ -1452,11 +1467,12 @@ VR.miel=()=>{const m=mlS();const r=mlCalc();
  `<div class="card"><h3 style="margin-top:0">Menü</h3><p class="muted small" style="margin-top:-4px">Her kalem için <b>bir kişiye</b> ve <b>bir masa tabağına</b> konacak miktarı yaz. Katalogdan seçilen ürünün fiyatı son faturadan gelir; katalog dışıysa fiyatı elle gir (₺/kg, ₺/lt ya da ₺/adet).</p>
  <div class="mltab">${r.rows.map(({it,base,pr},i)=>`<div class="mlit"><div class="mlgrid">
   <label class="mlf" style="flex:1 1 200px"><span>Kalem</span><input type="text" data-ml="ad" data-i="${i}" value="${esc(it.ad)}"></label>
+  <label class="mlf" style="flex:1 1 200px"><span>Kokteyl listesinden</span><select data-chg="mlKk" data-i="${i}">${kkMlOpts(it)}</select></label>
   <label class="mlf" style="flex:1 1 200px"><span>Katalog ürünü</span><select data-chg="mlSel" data-k="u" data-i="${i}">${prodOpts(it)}</select></label>
   <label class="mlf"><span>Birim</span><select data-chg="mlSel" data-k="b" data-i="${i}">${['g','kg','ml','lt','adet'].map(u=>opt(u,u,it.b===u)).join('')}</select></label>
   <label class="mlf"><span>Kişi başı</span><span class="mlin"><input type="text" inputmode="decimal" data-ml="kp" data-i="${i}" value="${esc(it.kp)}" style="width:70px"><i>${it.b}</i></span></label>
   <label class="mlf"><span>Masa tabağı</span><span class="mlin"><input type="text" inputmode="decimal" data-ml="kt" data-i="${i}" value="${esc(it.kt)}" style="width:70px"><i>${it.b}</i></span></label>
-  <label class="mlf"><span>Fiyat (₺/${base})</span>${pr.src==='son fatura'?`<span class="mlin"><b style="padding:9px 4px">${tl(pr.f)}</b><i>son fatura</i></span>`:`<span class="mlin"><input type="text" inputmode="decimal" data-ml="f" data-i="${i}" value="${esc(it.f)}" style="width:80px"><i>₺</i></span>`}</label>
+  <label class="mlf"><span>Fiyat (₺/${base})</span>${pr.src!=='elle'?`<span class="mlin"><b style="padding:9px 4px">${tl(pr.f)}</b><i>${pr.src}</i></span>`:`<span class="mlin"><input type="text" inputmode="decimal" data-ml="f" data-i="${i}" value="${esc(it.f)}" style="width:80px"><i>₺</i></span>`}</label>
   <span class="mlf"><span>Maliyet kişi / tabak</span><b data-mlline="${i}" style="padding:9px 0">${tl(r.rows[i].a)} / ${tl(r.rows[i].b)}</b></span>
   <button type="button" class="btn sm danger" data-act="mlDel" data-id="${i}" aria-label="Kalemi sil" style="align-self:flex-end">Sil</button></div></div>`).join('')}</div>
  <div class="btns" style="margin-top:12px"><button type="button" class="btn sm" data-act="mlAdd">${ico('plus',16)} Kalem ekle</button><button type="button" class="btn sm" data-act="mlFill">Masa tabaklarını kişi başından doldur</button></div></div>`+
@@ -1759,6 +1775,7 @@ function expData(r){
   return d}
 function expData0(r){
   const sub=r=>({t:'',v:r});
+  if(r==='kokteyl')return kkExport();
   if(r==='tedarikci'){const dd=x=>x?pd(x):'';return{title:'Tedarikçiler',sub:trD(TODAY),sheets:[{name:'Tedarikçiler',cols:['Firma','Vergi no','Yetkili kişi','Telefon','E-posta','Adres','Ürün grupları','İşletme belgesi','İşletme belgesi geçerlilik','HACCP / ISO 22000','HACCP geçerlilik','Soğuk zincir','Teslimat notu','Vade (gün)','Notlar','Durum','Belge uyarısı','Teklif sayısı','Sipariş sayısı','Fatura sayısı'],rows:supSorted().map(s=>{const st=supStats(s);return[s.ad,s.vergi,s.yetkili,s.tel,s.eposta,s.adres,s.grup,s.isl&&s.isl.var?'Var':'Yok',s.isl&&s.isl.var?dd(s.isl.t):'',s.haccp&&s.haccp.var?'Var':'Yok',s.haccp&&s.haccp.var?dd(s.haccp.t):'',s.soguk?'Var':'Yok',s.tesNot,s.vade===''||s.vade==null?'':+s.vade,s.not,s.aktif===false?'Pasif':'Aktif',supWarn(s).map(x=>x.t).join('; '),st.tk.length,st.sp.length,st.fv.length]})}]}}
   if(r==='satin'||r.startsWith('satin-')){if(isKan())return null;const sb=SUBS.find(x=>x[0]===r);if(!sb)return null;const q=norm(ui().saQ||'');let arr=reqBase().filter(x=>sb[2].includes(x.d));if(q)arr=arr.filter(x=>norm(x.id+' '+x.acik+' '+x.birim+' '+x.kal.map(kalAd).join(' ')).includes(q));return{title:'Satın alma talepleri — '+(r==='satin'?'Talepler (fiyat bekleyen)':sb[1]),sheets:[{name:'Talepler',cols:['Talep no','Tarih','Talep','Birim','Kalem','Durum','Sırada','KDV hariç (₺)','KDV dahil (₺)'],rows:arr.map(x=>{const c=calc(x);return[x.id,trD(x.t),x.acik,x.birim,x.kal.length,ST[x.d],nextTxt(x),c?c.net:'',c?c.top:'']})}]}}
   if(r==='fatura'){const arr=fvList();const o=ui().fv||{};const flt=!!(o.q||o.s||o.d||o.a||o.b);const dd=x=>x?pd(x):'';
@@ -1781,10 +1798,10 @@ function expData0(r){
 }
 const fileBase=t=>norm(t).slice(0,40)+'-'+TODAY;
 ACT.expX=()=>{const d=expData(S.route||'ozet');if(!d)return;const name=(d.title.replace(/[^\wçğıöşüÇĞİÖŞÜ —-]/g,'').replace(/\s+/g,'-').toLowerCase().slice(0,50))+'-'+TODAY;
-  if(window.XLSX){const wb=XLSX.utils.book_new();d.sheets.forEach(sh=>{const ws=XLSX.utils.aoa_to_sheet([sh.cols,...sh.rows],{cellDates:true});ws['!cols']=sh.cols.map((c,i)=>({wch:Math.min(42,Math.max(String(c).length+2,...sh.rows.slice(0,200).map(r=>(r[i] instanceof Date?10:String(r[i]??'').length)+2)))}));for(const k in ws){if(k[0]==='!')continue;const c=ws[k];if(c.t==='d')c.z='yyyy-mm-dd';else if(c.t==='n'){const ci=XLSX.utils.decode_cell(k).c,dc=(sh.dec||[])[ci];if(dc!=null&&XLSX.utils.decode_cell(k).r>0)c.z=dc>2?'#,##0.00##':'#,##0.00'}}XLSX.utils.book_append_sheet(wb,ws,sh.name.slice(0,31))});const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});saveFile(name+'.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
+  if(window.XLSX){const wb=XLSX.utils.book_new();d.sheets.forEach(sh=>{const ws=XLSX.utils.aoa_to_sheet([sh.cols,...sh.rows],{cellDates:true});if(sh.fx)kkApplyFx(XLSX,ws,sh);ws['!cols']=sh.cols.map((c,i)=>({wch:Math.min(42,Math.max(String(c).length+2,...sh.rows.slice(0,200).map(r=>(r[i] instanceof Date?10:String(r[i]??'').length)+2)))}));for(const k in ws){if(k[0]==='!')continue;const c=ws[k];if(c.t==='d')c.z='yyyy-mm-dd';else if(c.t==='n'){const ci=XLSX.utils.decode_cell(k).c,dc=(sh.dec||[])[ci];if(dc!=null&&XLSX.utils.decode_cell(k).r>0)c.z=dc>2?'#,##0.00##':'#,##0.00'}}XLSX.utils.book_append_sheet(wb,ws,sh.name.slice(0,31))});const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});saveFile(name+'.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
   else{const sh=d.sheets[0];const csv='﻿'+[sh.cols,...sh.rows].map(r=>r.map(v=>{const s=v instanceof Date?isoD(v):typeof v==='number'?String(v).replace('.',','):String(v??'');return/[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n');saveFile(name+'.csv',csv,'text/csv','Excel aracı yüklenemedi, CSV olarak indirildi')}};
 const pv=v=>v instanceof Date?isoD(v):typeof v==='number'?(Number.isInteger(v)?fmt(v):fmt(v,4)):esc(v??'');
-ACT.expP=async()=>{const d=expData(S.route||'ozet');if(!d)return;if(!window.html2canvas||!window.jspdf){toast('PDF aracı yüklenemedi (internet gerekli). Excel ile dene.',1);return}
+ACT.expP=async()=>{const d=expData(S.route||'ozet');if(!d)return;if((S.route||'')==='kokteyl')return kkPdf();if(!window.html2canvas||!window.jspdf){toast('PDF aracı yüklenemedi (internet gerekli). Excel ile dene.',1);return}
   toast('PDF hazırlanıyor…');const land=d.sheets.some(s=>s.cols.length>6);const w=document.createElement('div');w.style.cssText='position:fixed;left:-12000px;top:0;width:'+(land?1400:1000)+'px;background:#fff;color:#1f1d17;padding:40px;font:14px Inter,Arial,sans-serif;box-sizing:border-box';
   w.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #e3bd4a;padding-bottom:12px;margin-bottom:10px"><div><div style="font-weight:700;font-size:13px;color:#7a6214">ARI OKULLARI</div><div style="font-weight:700;font-size:24px;margin-top:2px">${esc(d.title)}</div>${d.sub?`<div style="color:#6b665a;margin-top:4px">${esc(d.sub)}</div>`:''}</div><div style="color:#6b665a;font-size:12px;text-align:right">Hazırlayan: ${esc(nm(S.me))}<br>${trD(TODAY)}</div></div>`+d.sheets.map(sh=>`<div style="font-weight:700;font-size:16px;margin:20px 0 8px">${esc(sh.name)}</div><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>${sh.cols.map((c,i)=>`<th style="text-align:${sh.rows.some(r=>typeof r[i]==='number')?'right':'left'};background:#f2f0e8;padding:7px 8px;border-bottom:1px solid #d9d4c4">${esc(c)}</th>`).join('')}</tr></thead><tbody>${sh.rows.map((r,ri)=>`<tr style="background:${ri%2?'#fbfaf6':'#fff'}">${r.map(v=>`<td style="padding:6px 8px;border-bottom:1px solid #eee9dc;text-align:${typeof v==='number'?'right':'left'}">${pv(v)}</td>`).join('')}</tr>`).join('')||`<tr><td style="padding:8px;color:#6b665a" colspan="${sh.cols.length}">Kayıt yok</td></tr>`}</tbody></table>`).join('');
   document.body.appendChild(w);try{const c=await html2canvas(w,{scale:2,backgroundColor:'#ffffff'});const pdf=new window.jspdf.jsPDF({orientation:land?'landscape':'portrait',unit:'pt',format:'a4'});const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();const ratio=pw/c.width;const step=Math.floor(ph/ratio);let y=0,first=true;while(y<c.height){const h=Math.min(step,c.height-y);const pc=document.createElement('canvas');pc.width=c.width;pc.height=h;pc.getContext('2d').drawImage(c,0,y,c.width,h,0,0,c.width,h);if(!first)pdf.addPage();pdf.addImage(pc.toDataURL('image/jpeg',0.9),'JPEG',0,0,pw,h*ratio);first=false;y+=h}
@@ -1826,7 +1843,7 @@ ACT.supSave=id=>{if(!canSee('tedarikci'))return;const ad=val('sdA').trim().repla
 ACT.supQuick=j=>{const td=val('tk'+j+'n').trim().replace(/\s+/g,' ');if(!norm(td))return;if(supFind(td))return tkLive();const s=supAdd(td);L('Tedarikçi ekledi (teklif ekranından): '+s.ad,s.id);save();tkLive();toast('"'+s.ad+'" listeye eklendi. Bilgilerini Tedarikçiler sayfasından tamamla.')};
 /* ---------- değişiklik dinleyicileri ---------- */
 const CHG={};
-CHG.mlSel=el=>{const it=mlS().items[+el.dataset.i];if(!it)return;it[el.dataset.k]=el.value;if(el.dataset.k==='u'&&el.value){const pr=P(el.value);it.ad=it.ad||pr.ad;if(ML_U[it.b][0]!==pr.b)it.b=pr.b==='kg'?'g':pr.b==='lt'?'ml':'adet'}save();render()};
+CHG.mlSel=el=>{const it=mlS().items[+el.dataset.i];if(!it)return;it[el.dataset.k]=el.value;if(el.dataset.k==='u'&&el.value){it.kk='';const pr=P(el.value);it.ad=it.ad||pr.ad;if(ML_U[it.b][0]!==pr.b)it.b=pr.b==='kg'?'g':pr.b==='lt'?'ml':'adet'}save();render()};
 CHG.ocrIn=el=>readFile(el.files[0],url=>{if(url.startsWith('data:application/pdf'))return toast('Fotoğraf yükle (PDF değil)',1);ocrRun(url,null)});
 CHG.kzM=el=>{ui().kzM=el.value;render()};
 CHG.izT=el=>{ui().izT=el.value;render()};
@@ -1845,6 +1862,203 @@ CHG.rwA=el=>{RW(el.dataset.p)[+el.dataset.i].ad=el.value};CHG.rwQ=el=>{const k=R
 CHG.irL=el=>{ui().irs.l=el.value;irWarnUpd()};CHG.irS=el=>{ui().irs.s=el.value;ui().irs.o=null;render()};CHG.irO=el=>{ui().irs.o=el.value;render()};CHG.irQ=el=>{const tr=el.closest('tr');if(tr)tr.classList.toggle('flag',Math.abs(num(el.value)-num(el.dataset.o))>0.001)};
 CHG.nrBi=()=>{};
 CHG.drU=el=>{DR[+el.dataset.i].u=el.value;$('#drRows').innerHTML=drHtml()};CHG.drQ=el=>{DR[+el.dataset.i].v=el.value};
+
+/* ---------- Kokteyl fiyat listesi: etkinlik / kokteyl için ürün başına maliyet ve satış fiyatı ----------
+   Bu liste faturadan DEĞİL, elle tutulur (S.kokteyl). Ana ürün kataloğuna ve priceMap'e dokunmaz.
+   Hesap: "ölçülü" = fiyat ÷ paket miktarı × kişi başı miktar; "adet" = maliyet = fiyat. Kâr = maliyet × (1 + oran). */
+const KK_V=1;
+const KK0=[
+["İçecek", "Çay", "KG", 1000, 425, 10, "GR", "olcu", "10 GR"],
+["İçecek", "Kahve KG", "KG", 1000, 2000, 15, "GR", "olcu", "15 GR"],
+["İçecek", "Su", "ADET", null, 2.6, null, "", "adet", "ADET"],
+["İçecek", "Soda", "ADET", null, 10, null, "", "adet", "ADET"],
+["İçecek", "Gazoz", "LİTRE", 1000, 36, 200, "ML", "olcu", "200 ML"],
+["İçecek", "Meşrubat (Kola, Fanta vb.)", "LİTRE", 1000, 50, 200, "ML", "olcu", "200 ML"],
+["İçecek", "Portakal Suyu", "LİTRE", 1000, 100, 200, "ML", "olcu", "200 ML"],
+["İçecek", "Nar Suyu", "LİTRE", 1000, 100, 200, "ML", "olcu", "200 ML"],
+["İçecek", "Vişne Suyu", "LİTRE", 1000, 80, 200, "ML", "olcu", "200 ML"],
+["İçecek", "Detoks Suyu (Yeşil Elma, Maydanoz, Limon)", "LİTRE", 1000, 100, 200, "ML", "olcu", "200 ML"],
+["İçecek", "Alkollü Yerli İçki (ŞARAP)", "750 ML ŞİŞE", 750, 700, 150, "ML", "olcu", "150 ML ŞARAP BARDAĞI"],
+["Atıştırmalık", "Kuruyemiş", "KG", 1000, 900, 40, "GR", "olcu", "40 GR"],
+["Atıştırmalık", "Cips", "218 GR MEGA PAKET", 218, 90, 50, "GR", "olcu", "50 GR"],
+["Atıştırmalık", "Yeşil Zeytin", "KG", 1000, 250, 20, "GR", "olcu", "20 GR"],
+["Atıştırmalık", "Izgara Zeytin", "KG", 1000, 650, 20, "GR", "olcu", "20 GR"],
+["Atıştırmalık", "Kurudite", "KG", 1000, 100, 200, "GR", "olcu", "200 GR"],
+["Atıştırmalık", "Grissini", "KG", 1000, 800, 40, "GR", "olcu", "40 GR"],
+["Atıştırmalık", "Susamlı Simit", "KG", 1000, 550, 20, "GR", "olcu", "20 GR"],
+["Soğuk Kanepe / Sandviç", "Peynirli Kanepe (Kaşar Peynirli, Esmer Ekmek, Salatalıklı)", "KG", 1000, 800, 60, "GR", "olcu", "60 GR"],
+["Soğuk Kanepe / Sandviç", "Acukalı Kanepe", "KG", 1000, 800, 60, "GR", "olcu", "60 GR"],
+["Soğuk Kanepe / Sandviç", "Somon Kanepe", "KG", 1000, 1200, 60, "GR", "olcu", "60 GR"],
+["Soğuk Kanepe / Sandviç", "Havyar Kanepe", "KG", 1000, 1200, 60, "GR", "olcu", "60 GR"],
+["Soğuk Kanepe / Sandviç", "Dana Jambon Kanepe", "KG", 1000, 1000, 60, "GR", "olcu", "60 GR"],
+["Soğuk Kanepe / Sandviç", "Kornişonlu Salam Kanepe", "KG", 1000, 800, 60, "GR", "olcu", "60 GR"],
+["Soğuk Kanepe / Sandviç", "Zeytin Ezmeli Kanepe", "KG", 1000, 800, 60, "GR", "olcu", "60 GR"],
+["Soğuk Kanepe / Sandviç", "Mini Sandviç (Beyaz Peynirli, Kaşar Peynirli, Zeytin Ezmeli)", "KG", 1000, 800, 60, "GR", "olcu", "60 GR"],
+["Ordövr / Meze", "Domates Çeri", "KG", 1000, 140, 40, "GR", "olcu", "40 GR"],
+["Ordövr / Meze", "Salatalık", "KG", 1000, 60, 30, "GR", "olcu", "30 GR"],
+["Ara Sıcak", "Sigara Böreği", "KG", 1000, 700, 50, "GR", "olcu", "50 GR"],
+["Ara Sıcak", "Peynirli Muska Böreği", "KG", 1000, 700, 70, "GR", "olcu", "70 GR"],
+["Ara Sıcak", "Peynirli Tepsi Böreği", "KG", 1000, 700, 70, "GR", "olcu", "70 GR"],
+["Ara Sıcak", "Mitite Köfte (Domates Soslu)", "KG", 1000, 1200, 60, "GR", "olcu", "60 GR"],
+["Ara Sıcak", "Tavuk / Piliç Şiş (Çöpte, Soya Soslu)", "KG", 1000, 600, 80, "GR", "olcu", "80 GR"],
+["Ara Sıcak", "Yıldız Sosis", "KG", 1000, 700, 40, "GR", "olcu", "40 GR"],
+["Ara Sıcak", "Mini Pizza", "KG", 1000, 700, 65, "GR", "olcu", "65 GR"],
+["Ara Sıcak", "Kaşar Pane", "KG", 1000, 700, 70, "GR", "olcu", "70 GR"],
+["Ara Sıcak", "Kaşar Kroket", "KG", 1000, 700, 75, "GR", "olcu", "75 GR"],
+["Ara Sıcak", "Patates Kroket", "KG", 1000, 700, 75, "GR", "olcu", "75 GR"],
+["Pastane / Kek / Kurabiye", "Havuçlu Tarçınlı Mini Kek", "KG", 1000, 600, 30, "GR", "olcu", "30 GR"],
+["Pastane / Kek / Kurabiye", "Meyveli Kek", "KG", 1000, 600, 30, "GR", "olcu", "30 GR"],
+["Pastane / Kek / Kurabiye", "Linzer Kek", "KG", 1000, 600, 30, "GR", "olcu", "30 GR"],
+["Pastane / Kek / Kurabiye", "Cartedor Kurabiye", "KG", 1000, 600, 50, "GR", "olcu", "50 GR"],
+["Pastane / Kek / Kurabiye", "Kaşık Kurabiye", "KG", 1000, 550, 25, "GR", "olcu", "25 GR"],
+["Pastane / Kek / Kurabiye", "Elmalı Kurabiye", "KG", 1000, 550, 25, "GR", "olcu", "25 GR"],
+["Pastane / Kek / Kurabiye", "Çikolatalı Kurabiye", "KG", 1000, 550, 25, "GR", "olcu", "25 GR"],
+["Pastane / Kek / Kurabiye", "Tuzlu Kuru Pasta (Susamlı, Çörekotlu vb.)", "KG", 1000, 550, 25, "GR", "olcu", "25 GR"],
+["Pastane / Kek / Kurabiye", "Tatlı Kuru Pasta", "KG", 1000, 550, 25, "GR", "olcu", "25 GR"],
+["Pastane / Kek / Kurabiye", "Peynirli Sakallı", "KG", 1000, 650, 50, "GR", "olcu", "50 GR"],
+["Pastane / Kek / Kurabiye", "Meyveli Tartolet", "KG", 1000, 750, 50, "GR", "olcu", "50 GR"],
+["Pastane / Kek / Kurabiye", "Mini Ekler (Sütlü Çikolatalı)", "KG", 1000, 750, 50, "GR", "olcu", "50 GR"],
+["Pastane / Kek / Kurabiye", "Mini Pataşu (Fıstıklı, Fındıklı, Karyağdı)", "KG", 1000, 750, 30, "GR", "olcu", "30 GR"],
+["Pastane / Kek / Kurabiye", "Mini Yaş Pasta", "KG", 1000, 750, 50, "GR", "olcu", "50 GR"],
+["Tatlı", "Baklava", "KG", 1000, 900, 40, "GR", "olcu", "40 GR"],
+["Tatlı", "Tulumba", "KG", 1000, 600, 40, "GR", "olcu", "40 GR"],
+["Tatlı", "Şöbiyet", "KG", 1000, 900, 40, "GR", "olcu", "40 GR"],
+["Tatlı", "Revani", "KG", 1000, 600, 40, "GR", "olcu", "40 GR"],
+["Tatlı", "Tavuk Göğsü (Çikolata Soslu)", "PAKETLİ ADET", null, 75, null, "", "adet", "150 GR"],
+["Tatlı", "Kazandibi (Rende Fıstıklı)", "PAKETLİ ADET", null, 75, null, "", "adet", "150 GR"],
+["Tatlı", "Profiterol (Vanilyalı, Çikolata Soslu)", "PAKETLİ ADET", null, 75, null, "", "adet", "150 GR"],
+["Meyve", "Meyve Tabağı", "PORSİYON", null, 90, null, "", "adet", "1 PORSİYON"]];
+const KK_UB=[['KG',1000,'GR','olcu'],['LİTRE',1000,'ML','olcu'],['750 ML ŞİŞE',750,'ML','olcu'],['218 GR MEGA PAKET',218,'GR','olcu'],['ADET',null,'','adet'],['PAKETLİ ADET',null,'','adet'],['PORSİYON',null,'','adet']];
+const kkPre=ub=>KK_UB.find(x=>norm(x[0])===norm(ub));
+const kkNew=a=>({id:'',tur:a[0],ad:a[1],ub:a[2],pk:a[3],f:a[4],km:a[5],kb:a[6],hs:a[7],pn:a[8],t:TODAY,h:[]});
+const kkS=()=>{let k=S.kokteyl;if(!k||typeof k!=='object'||Array.isArray(k))k=S.kokteyl={v:0,oran:[70,100,130],seq:0,items:[]};
+  if(!Array.isArray(k.items))k.items=[];if(!Array.isArray(k.oran)||!k.oran.length)k.oran=[70,100,130];if(!(k.seq>0))k.seq=k.items.length;
+  if((k.v||0)<KK_V){const have=new Set(k.items.map(x=>norm(x.ad)));KK0.forEach(a=>{if(have.has(norm(a[1])))return;const it=kkNew(a);it.id='K'+(++k.seq);k.items.push(it)});k.v=KK_V}
+  return k};
+const kkNum=v=>typeof v==='number'?v:num(v);
+const kkIn=n=>n==null||n===''||isNaN(n)?'':String(n).replace('.',',');
+const kkU=it=>String(it.kb||'').toLocaleLowerCase('tr');
+const kkCost=it=>{const f=kkNum(it.f);if(!(f>=0))return NaN;if(it.hs==='adet')return f;const pk=kkNum(it.pk),km=kkNum(it.km);if(!(pk>0)||!(km>=0))return NaN;return f/pk*km};
+const kkFx1=it=>{const c=kkCost(it);if(isNaN(c))return'Hesap için fiyat, paket ve kişi başı miktar gerekli';if(it.hs==='adet')return'Adet fiyatı = '+tl(c);const u=kkU(it);return fmt(kkNum(it.f),2)+' ₺ ÷ '+fmt(kkNum(it.pk),2)+' '+u+' × '+fmt(kkNum(it.km),2)+' '+u+' = '+tl(c)};
+const kkFxAll=it=>{const c=kkCost(it);let s=kkFx1(it);if(!isNaN(c))kkS().oran.forEach(o=>{s+='\n%'+fmt(o,2)+' kâr: '+tl(c)+' × '+fmt(1+o/100,4)+' = '+tl(c*(1+o/100))+' (satış fiyatının %'+fmt(kkShare(o),1)+'\'i kâr)'});return s};
+const kkShare=o=>o/(100+o)*100;
+const kkOC=(c,o)=>isNaN(c)?'—':tl(c*(1+o/100))+`<small class="kkp">kâr payı %${fmt(kkShare(o),1)}</small>`;
+const kkPer=it=>it.hs==='adet'?(it.pn||'1 adet'):fmt(kkNum(it.km),2)+' '+kkU(it);
+const kkUpd=it=>it.t?'Son güncelleme: '+trD(it.t):'';
+const kkHist=it=>(it.h&&it.h.length)?'<b class="small">Geçmiş</b><ul class="kkhl">'+it.h.slice(0,8).map(h=>`<li>${esc(trS(h.t))} · ${esc(nm(h.by))} · ${esc(h.a)}</li>`).join('')+'</ul>':'<span class="muted small">Henüz değişiklik yok.</span>';
+const kkLog=(it,a)=>{it.h=it.h||[];it.h.unshift({t:stamp(),by:S.me,a});if(it.h.length>30)it.h.length=30;it.t=TODAY};
+const kkPrice=(it,a,b)=>{kkLog(it,'Fiyat '+fmt(a,2)+' → '+fmt(b,2)+' ₺');L('Kokteyl fiyatı: '+it.ad+' '+fmt(a,2)+' → '+fmt(b,2)+' ₺','kokteyl')};
+const kkSyncPn=(pn,o,n)=>{const s=String(pn||'');return(!s||parseFloat(s.replace(',','.'))===o)?(kkIn(n)+(s?s.replace(/^[\d.,]+/,''):' '+(it_kb||''))).trim():s};
+let it_kb='';
+const kkOk=()=>canSee('kokteyl');
+const kkRow=it=>{const k=kkS(),c=kkCost(it),olcu=it.hs!=='adet';
+  return`<div class="kkr" data-kkid="${esc(it.id)}"><div class="kkn"><b>${esc(it.ad)}</b><span class="kkd muted small">${esc(kkUpd(it))}</span></div>
+  <div class="kkc" data-l="Alış birimi">${esc(it.ub)}</div>
+  <div class="kkc" data-l="Fiyat (KDV dahil)"><input inputmode="decimal" data-chg="kkF" data-id="${esc(it.id)}" value="${esc(kkIn(it.f))}" aria-label="Alış fiyatı: ${esc(it.ad)}"></div>
+  <div class="kkc" data-l="Kişi başı">${olcu?`<span class="mlin"><input inputmode="decimal" data-chg="kkM" data-id="${esc(it.id)}" value="${esc(kkIn(it.km))}" aria-label="Kişi başı miktar: ${esc(it.ad)}"><i>${esc(kkU(it))}</i></span>`:`<span class="kkt">${esc(kkPer(it))}</span>`}</div>
+  <div class="kkc kkm" data-l="Maliyet (KDV dahil)">${isNaN(c)?'—':tl(c)}</div>
+  ${k.oran.map((o,i)=>`<div class="kkc kko" data-l="%${fmt(o,2)} kâr (KDV dahil)">${kkOC(c,o)}</div>`).join('')}
+  <button type="button" class="btn sm kked" data-act="kkEd" data-id="${esc(it.id)}" aria-label="Düzenle: ${esc(it.ad)}">Düzenle</button>
+  <details class="kkx"><summary>Hesap ve geçmiş</summary><div class="kkfx">${esc(kkFxAll(it))}</div><div class="kkh">${kkHist(it)}</div></details></div>`};
+function kkRefresh(it){const r=document.querySelector('[data-kkid="'+it.id+'"]');if(!r)return;const k=kkS(),c=kkCost(it);r.querySelector('.kkm').textContent=isNaN(c)?'—':tl(c);r.querySelectorAll('.kko').forEach((e,i)=>{e.innerHTML=k.oran[i]==null?'—':kkOC(c,k.oran[i])});r.querySelector('.kkd').textContent=kkUpd(it);r.querySelector('.kkfx').textContent=kkFxAll(it);r.querySelector('.kkh').innerHTML=kkHist(it)}
+VR.kokteyl=()=>{const k=kkS();const q=norm(ui().kkQ||'');const turs=[...new Set(k.items.map(x=>x.tur))];let tf=ui().kkT||'';if(tf&&!turs.includes(tf))tf='';
+  const list=k.items.filter(x=>(!tf||x.tur===tf)&&(!q||norm(x.ad+' '+x.tur+' '+x.ub).includes(q)));const gr=turs.filter(t=>list.some(x=>x.tur===t));const ex=k.oran[1]!=null?k.oran[1]:k.oran[0];
+  const hd=`<div class="kkhd" aria-hidden="true"><span>Ürün</span><span>Alış birimi</span><span>Fiyat (KDV dahil)</span><span>Kişi başı</span><span>Maliyet (KDV dahil)</span>${k.oran.map(o=>`<span>%${fmt(o,2)} kâr (KDV dahil)</span>`).join('')}<span></span></div>`;
+  return head('Kokteyl fiyat listesi','Etkinlik ve kokteyl için ürün başına maliyet ve satış fiyatı. Fiyatlar faturadan gelmez, burada elle tutulur; satın alma fiyat takibini etkilemez.',B('+ Ürün ekle','kkEd','','pri')+B('Excel\'den güncelle','kkImpOpen',''))+
+  `<div class="card kkor"><h3 style="margin-top:0">Kâr oranları</h3><div class="kkchips">${k.oran.map((o,i)=>`<span class="kkch"><span>%</span><input inputmode="decimal" data-chg="kkO" data-i="${i}" value="${esc(kkIn(o))}" aria-label="Kâr oranı ${i+1}"><button type="button" data-act="kkOD" data-id="${i}" aria-label="%${esc(fmt(o,2))} oranını sil">${ico('x',18)}</button></span>`).join('')}<button type="button" class="btn sm" data-act="kkOA">${ico('plus',16)} Oran ekle</button></div>
+  <p class="muted small" style="margin:10px 0 0">${k.oran.map(o=>`<b>%${fmt(o,2)} kâr</b> = maliyetin üstüne %${fmt(o,2)} (${fmt(1+o/100,2)} katı). Satış fiyatının %${fmt(kkShare(o),0)}'i kâr.`).join(' · ')} Fiyatlar KDV dahildir.</p></div>`+
+  `<div class="card"><div class="form" style="margin-bottom:8px"><div class="wide"><label for="kkQ">Ürün ara</label><input type="search" id="kkQ" value="${esc(ui().kkQ||'')}" placeholder="Örn. çay, baklava, kanepe"></div></div>
+  <div class="seg"><button type="button" data-act="kkT" data-id="" aria-pressed="${!tf}">Hepsi <i>${k.items.length}</i></button>${turs.map(t=>`<button type="button" data-act="kkT" data-id="${esc(t)}" aria-pressed="${tf===t}">${esc(t)} <i>${k.items.filter(x=>x.tur===t).length}</i></button>`).join('')}</div></div>`+
+  (gr.length?gr.map(t=>`<section class="card kkg" style="--no:${k.oran.length}"><div class="kkgi"><h2 class="kkgh">${esc(t)} <span class="chip">${list.filter(x=>x.tur===t).length} ürün</span></h2>${hd}${list.filter(x=>x.tur===t).map(kkRow).join('')}</div></section>`).join(''):`<div class="card empty">${ico('search',28)}<b>${k.items.length?'Eşleşen ürün yok.':'Liste boş.'}</b><span>${k.items.length?'Aramayı ya da tür seçimini değiştir.':'"+ Ürün ekle" ile başla.'}</span></div>`)};
+ACT.kkT=t=>{ui().kkT=t||'';save();render()};
+/* kâr oranları */
+CHG.kkO=el=>{if(!kkOk())return;const k=kkS(),i=+el.dataset.i,v=kkNum(el.value);if(!(v>=0&&v<=1000)){toast('Oranı 0 ile 1000 arasında bir sayı yaz',1);render();return}const o=k.oran[i];if(o===v)return render();k.oran[i]=v;L('Kokteyl kâr oranı: %'+fmt(o,2)+' → %'+fmt(v,2),'kokteyl');save();render()};
+ACT.kkOA=()=>{if(!kkOk())return;const k=kkS();if(k.oran.length>=5)return toast('En fazla 5 oran olur',1);const v=Math.max(...k.oran)+10;k.oran.push(v);L('Kokteyl kâr oranı eklendi: %'+fmt(v,2),'kokteyl');save();render();toast('%'+fmt(v,2)+' eklendi, istediğin sayıyı yazıp değiştir')};
+ACT.kkOD=i=>{if(!kkOk())return;const k=kkS();if(k.oran.length<=1)return toast('En az bir oran kalmalı',1);const o=k.oran.splice(+i,1)[0];L('Kokteyl kâr oranı silindi: %'+fmt(o,2),'kokteyl');save();render()};
+/* satırda hızlı düzenleme */
+CHG.kkF=el=>{if(!kkOk())return;const it=kkS().items.find(x=>x.id===el.dataset.id);if(!it)return;const v=kkNum(el.value);if(!(v>=0)){toast('Fiyatı sayı olarak yaz',1);el.value=kkIn(it.f);return}const o=kkNum(it.f);el.value=kkIn(v);if(o===v)return;it.f=v;kkPrice(it,o,v);save();kkRefresh(it)};
+CHG.kkM=el=>{if(!kkOk())return;const it=kkS().items.find(x=>x.id===el.dataset.id);if(!it)return;const v=kkNum(el.value);if(!(v>0)){toast('Kişi başı miktarı 0\'dan büyük bir sayı olarak yaz',1);el.value=kkIn(it.km);return}const o=kkNum(it.km);el.value=kkIn(v);if(o===v)return;it.kb=it.kb||'GR';it_kb=it.kb;it.pn=kkSyncPn(it.pn,o,v);it.km=v;kkLog(it,'Kişi başı '+fmt(o,2)+' → '+fmt(v,2)+' '+kkU(it));L('Kokteyl kişi başı miktar: '+it.ad+' '+fmt(o,2)+' → '+fmt(v,2)+' '+kkU(it),'kokteyl');save();kkRefresh(it)};
+/* ekleme / düzenleme penceresi */
+const kkForm=(x)=>{const turs=[...new Set(kkS().items.map(i=>i.tur))];const hs=x.hs==='adet'?'adet':'olcu';
+  return`<div class="form"><div class="wide"><label for="kkAd">Ürün adı</label><input id="kkAd" data-kkp value="${esc(x.ad)}" autocomplete="off"></div>
+  <div><label for="kkTur">Tür</label><input id="kkTur" data-kkp list="kkTurL" value="${esc(x.tur)}" placeholder="Örn. İçecek"><datalist id="kkTurL">${turs.map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
+  <div><label for="kkUb">Alış birimi</label><input id="kkUb" data-kkp list="kkUbL" value="${esc(x.ub)}" placeholder="KG, LİTRE, ADET…"><datalist id="kkUbL">${KK_UB.map(u=>`<option value="${esc(u[0])}">`).join('')}</datalist></div>
+  <div><label for="kkF">Alış fiyatı (₺)</label><input id="kkF" data-kkp inputmode="decimal" value="${esc(kkIn(x.f))}"></div>
+  <div><label for="kkHs">Hesap tipi</label><select id="kkHs" data-kkp>${opt('olcu','Ölçülü (fiyat ÷ paket × kişi başı)',hs==='olcu')}${opt('adet','Adet (maliyet = fiyat)',hs==='adet')}</select></div>
+  <div data-kko><label for="kkPk">Paket miktarı (gr veya ml)</label><input id="kkPk" data-kkp inputmode="decimal" value="${esc(kkIn(x.pk))}"></div>
+  <div data-kko><label for="kkKm">Kişi başı miktar</label><input id="kkKm" data-kkp inputmode="decimal" value="${esc(kkIn(x.km))}"></div>
+  <div data-kko><label for="kkKb">Kişi başı birim</label><select id="kkKb" data-kkp>${opt('GR','gr',x.kb!=='ML')}${opt('ML','ml',x.kb==='ML')}</select></div>
+  <div class="wide"><label for="kkPn">Porsiyon notu (Excel'deki yazı)</label><input id="kkPn" data-kkp value="${esc(x.pn||'')}" placeholder="Örn. 150 ML ŞARAP BARDAĞI"></div></div><div class="callout info" id="kkPv" aria-live="polite"></div>`};
+function kkRead(){const x={ad:val('kkAd').trim(),tur:val('kkTur').trim()||'Diğer',ub:val('kkUb').trim(),f:kkNum(val('kkF')),hs:val('kkHs')==='adet'?'adet':'olcu',pk:kkNum(val('kkPk')),km:kkNum(val('kkKm')),kb:val('kkKb')==='ML'?'ML':'GR',pn:val('kkPn').trim()};
+  if(x.hs==='adet'){x.pk=null;x.km=null;x.kb=''}return x}
+function kkPrev(){const pv=document.getElementById('kkPv');if(!pv)return;const x=kkRead();document.querySelectorAll('#modal [data-kko]').forEach(e=>e.hidden=x.hs==='adet');pv.textContent=kkFxAll(x)}
+document.addEventListener('input',e=>{const el=e.target;if(el.id==='kkQ'){ui().kkQ=el.value;const pos=el.selectionStart;render();const n=$('#kkQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.dataset&&el.dataset.kkp!==undefined)kkPrev()});
+document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||el.dataset.kkp===undefined)return;if(el.id==='kkUb'){const p=kkPre(el.value);if(p){$('#kkHs').value=p[3];$('#kkPk').value=kkIn(p[1]);if(p[2])$('#kkKb').value=p[2]}}kkPrev()});
+ACT.kkEd=id=>{if(!kkOk())return;const it=id?kkS().items.find(x=>x.id===id):null;if(id&&!it)return;const x=it||{tur:ui().kkT||'',ad:'',ub:'KG',pk:1000,f:'',km:'',kb:'GR',hs:'olcu',pn:''};
+  openM(it?'Ürünü düzenle':'Ürün ekle',kkForm(x),(it?B('Sil','kkDel',id,'danger'):'')+B('Kaydet','kkSv',id,'pri'));kkPrev();setTimeout(()=>{const a=$('#kkAd');if(a&&!it)a.focus()},30)};
+ACT.kkSv=id=>{if(!kkOk())return;const k=kkS();const x=kkRead();let it=id?k.items.find(y=>y.id===id):null;if(id&&!it)return;
+  if(!x.ad)return toast('Ürün adını yaz',1);if(!(x.f>=0))return toast('Fiyatı sayı olarak yaz',1);if(x.hs==='olcu'){if(!(x.pk>0))return toast('Paket miktarını yaz (gr veya ml)',1);if(!(x.km>0))return toast('Kişi başı miktarı yaz',1)}
+  if(k.items.some(y=>y!==it&&norm(y.ad)===norm(x.ad)))return toast('Bu isimde bir ürün zaten var',1);
+  if(!it){it={id:'K'+(++k.seq),h:[],t:TODAY};Object.assign(it,x);if(x.hs==='olcu'&&!it.pn)it.pn=kkIn(x.km)+' '+x.kb;kkLog(it,'Listeye eklendi, fiyat '+fmt(x.f,2)+' ₺');k.items.push(it);L('Kokteyl listesine eklendi: '+it.ad+' · '+fmt(x.f,2)+' ₺','kokteyl')}
+  else{const o={...it};const ch=[];const pnSame=x.pn===String(o.pn||'');if(pnSame&&x.hs==='olcu'&&o.hs==='olcu'&&x.km!==kkNum(o.km)){it_kb=x.kb;x.pn=kkSyncPn(o.pn,kkNum(o.km),x.km)}
+    Object.assign(it,x);if(kkNum(o.f)!==x.f)kkPrice(it,kkNum(o.f),x.f);
+    [['ad','ad'],['tur','tür'],['ub','alış birimi'],['hs','hesap tipi'],['pk','paket miktarı'],['km','kişi başı miktar'],['kb','kişi başı birim'],['pn','porsiyon notu']].forEach(([f,l])=>{if(String(o[f]??'')!==String(it[f]??''))ch.push(l)});
+    if(ch.length){kkLog(it,'Düzenlendi: '+ch.join(', '));L('Kokteyl listesi: '+it.ad+' düzenlendi ('+ch.join(', ')+')','kokteyl')}}
+  save();closeM();render();toast('Kaydedildi')};
+ACT.kkDel=id=>{if(!kkOk())return;const it=kkS().items.find(x=>x.id===id);if(!it)return;openM('Ürün silinsin mi?',`<p><b>${esc(it.ad)}</b> listeden silinecek. Bu işlem geri alınamaz.</p>`,B('Vazgeç','kkEd',id)+B('Sil','kkDelOk',id,'danger'))};
+ACT.kkDelOk=id=>{if(!kkOk())return;const k=kkS();const i=k.items.findIndex(x=>x.id===id);if(i<0)return;const it=k.items.splice(i,1)[0];L('Kokteyl listesinden silindi: '+it.ad,'kokteyl');save();closeM();render();toast('Silindi')};
+/* Excel dışa aktarma: maliyet ve kâr hücreleri gerçek Excel formülü olur */
+const kkCol=i=>String.fromCharCode(65+i);
+function kkExport(){const k=kkS();const cols=['ÜRÜN TÜRÜ','ÜRÜN ADI','ÜRÜN ADETİ','FİYAT (KDV DAHİL)','KİŞİ BAŞI DÜŞEN GRAM VEYA LİTRE','KİŞİ BAŞI MALİYET (KDV DAHİL)',...k.oran.map(o=>'ÜRÜN KİŞİ BAŞINA %'+fmt(o,2)+' KAR İLE (KDV DAHİL)'),...k.oran.map(o=>'SATIŞTAKİ KÂR PAYI %'+fmt(o,2))];const fx=[];
+  const rows=k.items.map((it,i)=>{const r=i+2,c=kkCost(it),ok=!isNaN(c);const per=it.hs==='adet'?(it.pn||'ADET'):(it.pn&&parseFloat(String(it.pn).replace(',','.'))===kkNum(it.km)?it.pn:kkIn(it.km)+' '+(it.kb||'GR'));
+    if(ok){fx.push({r:i+1,c:5,f:it.hs==='adet'?'D'+r:'D'+r+'/'+kkNum(it.pk)+'*'+kkNum(it.km),v:c});k.oran.forEach((o,j)=>{fx.push({r:i+1,c:6+j,f:'F'+r+'*(1+'+(+(o/100).toFixed(6))+')',v:c*(1+o/100)});if(c*(1+o/100)>0)fx.push({r:i+1,c:6+k.oran.length+j,f:'('+kkCol(6+j)+r+'-F'+r+')/'+kkCol(6+j)+r,v:kkShare(o)/100,z:'0.0%'})})}
+    const r6=x=>+x.toFixed(6);return[it.tur,it.ad,it.ub,kkNum(it.f),per,ok?r6(c):'',...k.oran.map(o=>ok?r6(c*(1+o/100)):''),...k.oran.map(o=>ok&&c>0?r6(kkShare(o)/100):'')]});
+  return{title:'Kokteyl fiyat listesi',sub:'KDV dahil · Kâr = maliyet × (1 + oran)',sheets:[{name:'FİYATLAMA',cols,rows,fx}]}}
+function kkApplyFx(XL,ws,sh){(sh.fx||[]).forEach(x=>{ws[XL.utils.encode_cell({r:x.r,c:x.c})]={t:'n',f:x.f,v:x.v,z:x.z||'#,##0.00'}});sh.rows.forEach((r,i)=>{const a=XL.utils.encode_cell({r:i+1,c:3});if(ws[a]&&ws[a].t==='n')ws[a].z='#,##0.00'})}
+/* Excel'den güncelle: ürün adına göre eşleştirir, değişiklik özetini gösterip onay ister */
+const kkUnit=(s)=>{const m=String(s||'').match(/([\d.,]+)\s*(KG|KİLO|KILO|LİTRE|LITRE|LT|GR|GRAM|G|ML|L)\b/i);if(!m)return null;const n=kkNum(m[1].replace(/\.(?=\d{3}\b)/g,''));if(!(n>0))return null;const u=m[2].toLocaleUpperCase('tr');if(/^(KG|KİLO|KILO)$/.test(u))return{n:n*1000,kb:'GR'};if(/^(GR|GRAM|G)$/.test(u))return{n,kb:'GR'};if(/^(ML)$/.test(u))return{n,kb:'ML'};return{n:n*1000,kb:'ML'}};
+function kkParse(rows){let hi=-1;const col={};for(let i=0;i<Math.min(rows.length,15)&&hi<0;i++){const r=rows[i]||[];r.forEach((c,j)=>{const n=norm(c);if(n.includes('ürünadı'))col.ad=j;else if(n.includes('ürüntürü'))col.tur=j;else if(n.includes('ürünadeti'))col.ub=j;else if(n.startsWith('fiyat'))col.f=j;else if(n.includes('kişibaşıdüşen'))col.pn=j});if(col.ad!=null)hi=i}
+  if(hi<0)return null;const out=[];for(let i=hi+1;i<rows.length;i++){const r=rows[i]||[];const g=j=>j==null?'':String(r[j]??'').trim();const ad=g(col.ad);if(!ad)continue;out.push({ad,tur:g(col.tur),ub:g(col.ub),f:r[col.f]==null||r[col.f]===''?NaN:kkNum(r[col.f]),pn:g(col.pn)})}return out}
+function kkFromRow(r){const p=kkPre(r.ub);let ub=r.ub,pk=null,kb='',hs='adet',km=null;
+  if(p){hs=p[3];pk=p[1];kb=p[2]}else{const u=kkUnit(r.ub);if(u){hs='olcu';pk=u.n;kb=u.kb}else if(/ADET|PORSİYON|PORSIYON/i.test(r.ub))hs='adet';else return{err:'alış birimi anlaşılmadı ('+(r.ub||'boş')+')'}}
+  if(hs==='olcu'){const u=kkUnit(r.pn);if(!u)return{err:'kişi başı miktar anlaşılmadı ('+(r.pn||'boş')+')'};km=u.n;kb=u.kb}
+  return{it:{tur:r.tur||'Diğer',ad:r.ad,ub,pk,f:r.f,km,kb,hs,pn:r.pn||''}}}
+ACT.kkImpOpen=()=>{if(!kkOk())return;openM('Excel\'den güncelle',`<p>Dışa aktardığın dosya düzeninde (ÜRÜN TÜRÜ, ÜRÜN ADI, ÜRÜN ADETİ, FİYAT, KİŞİ BAŞI DÜŞEN GRAM VEYA LİTRE) bir .xlsx ya da .csv seç. Ürünler <b>adına göre</b> eşleşir: fiyat ve porsiyon güncellenir, listede olmayanlar eklenir. Hiçbir şey silinmez. Uygulamadan önce özeti göreceksin.</p><div class="form"><div class="wide"><label for="kkFile">Dosya</label><input type="file" id="kkFile" accept=".xlsx,.xls,.csv,.tsv,.txt" data-chg="kkImp"></div></div>`,B('Vazgeç','closeM',''))};
+CHG.kkImp=el=>{const f=el.files[0];if(!f||!kkOk())return;readRows(f,rows=>{const d=kkParse(rows);if(!d||!d.length){toast('Bu dosyada "ÜRÜN ADI" sütunu ya da ürün bulunamadı',1);return}kkImpPlan(d)});el.value=''};
+function kkImpPlan(d){const k=kkS();const P={fiyat:[],yeni:[],por:[],skip:[],ayni:0,seen:new Set()};
+  d.forEach(r=>{const key=norm(r.ad);if(P.seen.has(key))return P.skip.push(r.ad+': dosyada iki kez geçiyor');P.seen.add(key);if(!(r.f>=0))return P.skip.push(r.ad+': fiyat okunamadı');
+    const it=k.items.find(x=>norm(x.ad)===key);
+    if(!it){const n=kkFromRow(r);if(n.err)P.skip.push(r.ad+': '+n.err);else P.yeni.push(n.it);return}
+    let ch=false;const o={id:it.id,ad:it.ad};if(kkNum(it.f)!==r.f){P.fiyat.push({id:it.id,ad:it.ad,a:kkNum(it.f),b:r.f});ch=true}
+    const set={};if(r.ub&&norm(r.ub)!==norm(it.ub)){const p=kkPre(r.ub)||(kkUnit(r.ub)?{1:kkUnit(r.ub).n,2:kkUnit(r.ub).kb,3:'olcu'}:null);if(p){set.ub=r.ub;set.hs=p[3];set.pk=p[1];if(p[3]==='olcu'&&p[2]){set.kb=p[2]}if(p[3]==='adet'){set.km=null;set.kb=''}}}
+    if(r.pn&&r.pn!==String(it.pn||'')){set.pn=r.pn;const hs=set.hs||it.hs;if(hs==='olcu'){const u=kkUnit(r.pn);if(u){set.km=u.n;set.kb=u.kb}}}
+    if((set.hs||it.hs)==='olcu'&&(set.km==null&&it.km==null||false)){}
+    if(Object.keys(set).length){P.por.push({id:it.id,ad:it.ad,set,txt:(set.ub?'alış birimi '+it.ub+' → '+set.ub+'  ':'')+(set.pn!=null?'porsiyon '+(it.pn||'—')+' → '+set.pn:'')});ch=true}
+    if(!ch)P.ayni++});
+  TMP.kkImp=P;const L2=(a,fn,n)=>a.length?`<h3 style="margin:12px 0 4px">${n} (${a.length})</h3><ul class="kkhl">${a.slice(0,25).map(x=>`<li>${esc(fn(x))}</li>`).join('')}${a.length>25?`<li>… ve ${a.length-25} tane daha</li>`:''}</ul>`:'';
+  const none=!P.fiyat.length&&!P.yeni.length&&!P.por.length;
+  openM('Değişiklik özeti',(none?'<div class="callout info">Dosyadaki ürünlerin hepsi zaten listeyle aynı. Değişecek bir şey yok.</div>':'<div class="callout info">Onaylarsan aşağıdaki değişiklikler uygulanır. Hiçbir ürün silinmez.</div>')+L2(P.fiyat,x=>x.ad+': '+fmt(x.a,2)+' → '+fmt(x.b,2)+' ₺','Fiyatı değişen')+L2(P.por,x=>x.ad+': '+x.txt,'Porsiyon / birim değişen')+L2(P.yeni,x=>x.ad+' · '+x.tur+' · '+x.ub+' · '+fmt(x.f,2)+' ₺','Yeni eklenecek')+L2(P.skip,x=>x,'Atlanan')+`<p class="muted small">Aynı kalan: ${P.ayni}</p>`,none?B('Kapat','closeM',''):B('Vazgeç','closeM','')+B('Onayla ve uygula','kkImpOk','','pri'))}
+ACT.kkImpOk=()=>{const P=TMP.kkImp;if(!P||!kkOk())return;const k=kkS();
+  P.fiyat.forEach(x=>{const it=k.items.find(y=>y.id===x.id);if(!it)return;it.f=x.b;kkPrice(it,x.a,x.b)});
+  P.por.forEach(x=>{const it=k.items.find(y=>y.id===x.id);if(!it)return;Object.assign(it,x.set);kkLog(it,'Excel\'den güncellendi: '+x.txt.trim());L('Kokteyl listesi Excel\'den: '+it.ad+' · '+x.txt.trim(),'kokteyl')});
+  P.yeni.forEach(n=>{const it={id:'K'+(++k.seq),h:[],t:TODAY,...n};kkLog(it,'Excel\'den eklendi, fiyat '+fmt(n.f,2)+' ₺');k.items.push(it);L('Kokteyl listesine Excel\'den eklendi: '+it.ad+' · '+fmt(n.f,2)+' ₺','kokteyl')});
+  L('Kokteyl listesi Excel\'den güncellendi: '+P.fiyat.length+' fiyat, '+P.por.length+' porsiyon, '+P.yeni.length+' yeni ürün','kokteyl');TMP.kkImp=null;save();closeM();render();toast('Liste güncellendi')};
+/* Cafe Miel bağlantısı: etkinlik hesabına bu listeden ürün seçilebilir */
+const kkBase=x=>{const c=kkCost(x);if(isNaN(c))return null;if(x.hs==='adet')return{base:'adet',f:c};const pk=kkNum(x.pk);if(!(pk>0))return null;const f=kkNum(x.f);return{base:x.kb==='ML'?'lt':'kg',f:f/pk*1000}};
+const kkMlOpts=it=>{const k=kkS();const turs=[...new Set(k.items.map(x=>x.tur))];return'<option value="">— seçme —</option>'+turs.map(t=>`<optgroup label="${esc(t)}">${k.items.filter(x=>x.tur===t).map(x=>opt(x.id,x.ad+' ('+tl(kkCost(x))+' kişi başı)',it.kk===x.id)).join('')}</optgroup>`).join('')};
+CHG.mlKk=el=>{const it=mlS().items[+el.dataset.i];if(!it)return;it.kk=el.value;const x=it.kk&&kkS().items.find(y=>y.id===it.kk);if(x){it.u='';it.ad=it.ad||x.ad;if(x.hs==='adet'){it.b='adet';it.kp=1}else{it.b=x.kb==='ML'?'ml':'g';it.kp=kkNum(x.km)}}else it.kk='';save();render()};
+/* PDF: türe göre gruplu, A4 yatay, Arı tasarım dilinde (jsPDF + html2canvas, projenin mevcut yöntemi) */
+async function kkPdf(){if(!expData('kokteyl'))return;if(!window.html2canvas||!window.jspdf){toast('PDF aracı yüklenemedi (internet gerekli). Excel ile dene.',1);return}
+  toast('PDF hazırlanıyor…');const k=kkS();const turs=[...new Set(k.items.map(x=>x.tur))];const logo=(document.querySelector('link[rel=icon]')||{}).href||'';
+  const th=(t,r)=>`<th style="text-align:${r?'right':'left'};background:#f2f0e8;padding:7px 8px;border-bottom:1px solid #d9d4c4;font-size:11px">${t}</th>`;
+  const w=document.createElement('div');w.style.cssText='position:fixed;left:-12000px;top:0;width:1400px;background:#fff;color:#1f1d17;padding:40px;font:14px Inter,Arial,sans-serif;box-sizing:border-box';
+  w.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #e3bd4a;padding-bottom:12px;margin-bottom:6px"><div style="display:flex;gap:14px;align-items:center">${logo?`<img src="${esc(logo)}" width="52" height="52" alt="">`:''}<div><div style="font-weight:700;font-size:13px;color:#7a6214">ARI OKULLARI</div><div style="font-weight:700;font-size:26px;margin-top:2px">Kokteyl Fiyat Listesi · KDV dahil · ${esc(trD(TODAY))}</div></div></div><div style="color:#6b665a;font-size:12px;text-align:right">Hazırlayan: ${esc(nm(S.me))}</div></div>
+  <div style="color:#6b665a;font-size:12px;margin-bottom:6px">Fiyatlar KDV dahildir. Kâr = maliyet × (1 + oran). ${k.oran.map(o=>`%${fmt(o,2)} kâr: satış fiyatının %${fmt(kkShare(o),1)}'i kâr`).join(' · ')}</div>`+
+  turs.map(t=>`<div class="kkpg" style="font-weight:700;font-size:16px;margin:18px 0 8px;color:#2a2720;border-left:5px solid #e3bd4a;padding-left:10px">${esc(t)}</div><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr>${th('Ürün')}${th('Alış birimi')}${th('Fiyat (KDV dahil)',1)}${th('Kişi başı',1)}${th('Maliyet (KDV dahil)',1)}${k.oran.map(o=>th('Satış %'+fmt(o,2)+' kâr (kâr payı %'+fmt(kkShare(o),1)+')',1)).join('')}</tr></thead><tbody>${k.items.filter(x=>x.tur===t).map((it,ri)=>{const c=kkCost(it);const td=(v,b)=>`<td style="padding:6px 8px;border-bottom:1px solid #eee9dc;text-align:right;${b?'font-weight:700':''}">${v}</td>`;return`<tr class="kkpr" style="background:${ri%2?'#fbfaf6':'#fff'}"><td style="padding:6px 8px;border-bottom:1px solid #eee9dc">${esc(it.ad)}</td><td style="padding:6px 8px;border-bottom:1px solid #eee9dc">${esc(it.ub)}</td>${td(tl(kkNum(it.f)))}${td(esc(kkPer(it)))}${td(isNaN(c)?'—':tl(c),1)}${k.oran.map(o=>td(isNaN(c)?'—':tl(c*(1+o/100)))).join('')}</tr>`}).join('')}</tbody></table>`).join('');
+  document.body.appendChild(w);try{const sc=2,c=await html2canvas(w,{scale:sc,backgroundColor:'#ffffff'});const pdf=new window.jspdf.jsPDF({orientation:'landscape',unit:'pt',format:'a4'});const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();const ratio=pw/c.width;const step=Math.floor(ph/ratio);
+    const wr=w.getBoundingClientRect().top;const cuts=[...w.querySelectorAll('.kkpr,.kkpg')].map(e=>Math.round((e.getBoundingClientRect().top-wr)*sc));let y=0,first=true;
+    while(y<c.height){let end=y+step;if(end<c.height){const ok=cuts.filter(v=>v>y+step*0.5&&v<=end);if(ok.length)end=ok[ok.length-1]}else end=c.height;const h=end-y;const pc=document.createElement('canvas');pc.width=c.width;pc.height=h;pc.getContext('2d').drawImage(c,0,y,c.width,h,0,0,c.width,h);if(!first)pdf.addPage();pdf.addImage(pc.toDataURL('image/jpeg',0.9),'JPEG',0,0,pw,h*ratio);first=false;y=end}
+    await saveFile('kokteyl-fiyat-listesi-'+TODAY+'.pdf',pdf.output('blob'))}catch(e){toast('PDF oluşturulamadı: '+e.message,1)}finally{w.remove()}}
 
 document.addEventListener('click',e=>{{const np=$('#npanel');if(np&&!np.hidden&&!e.target.closest('#npanel')&&!e.target.closest('#bell'))np.hidden=true}const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(!f)return;e.preventDefault();e.stopPropagation();try{f(el.dataset.id,el)}catch(err){console.error(err);toast('Bir hata oldu: '+err.message,1)}});
 document.addEventListener('change',e=>{const el=e.target;if(el.id==='who'){S.me=el.value;NAVS=['ozet'];goFlag=true;try{location.hash='ozet'}catch(e){}goFlag=false;show('ozet',0);toast(nm(S.me)+' olarak bakıyorsun');return}if(el.name==='tksec'){ui().tkPick=S.route;tkLive();return}if(el.id&&/^tkk/.test(el.id)){tkLive();return}if(el.id&&/^tk\d+[nvtgk]$/.test(el.id)){if(/n$/.test(el.id)){const jj=el.id.slice(2,-1),s=supFind(el.value),vv=document.getElementById('tk'+jj+'v');if(s&&s.vade!==''&&s.vade!=null&&vv&&!vv.value.trim())vv.value=s.vade}tkLive();return}const c=el.dataset&&el.dataset.chg;if(c&&CHG[c]){try{CHG[c](el)}catch(err){console.error(err);toast('Bir hata oldu: '+err.message,1)}}});
