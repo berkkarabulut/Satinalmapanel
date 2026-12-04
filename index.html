@@ -571,6 +571,45 @@ details>summary{display:flex;align-items:center;gap:6px;min-height:44px}details>
 .zsheet.nr .zt,.zsheet.nr .zt tbody,.zsheet.nr .zt tr,.zsheet.nr .zt td{display:block;width:100%}.zsheet.nr .zt thead{display:none}
 .zsheet.nr .zt tr{border:1px solid #d9d4c4;border-radius:8px;margin-bottom:8px;padding:6px 10px}.zsheet.nr .zt td{border:0;padding:2px 0;text-align:left}.zsheet.nr .zt td::before{content:attr(data-l) ": ";font-weight:600;color:#6b665a}
 .zsheet.nr .zsgs{grid-template-columns:1fr;gap:12px}.zsheet.nr .zsg{min-height:130px}}
+/* standart talep formu (ATF): A4, mm ile konumlu; siyah-beyaz baskıya uygun */
+.afinfo{padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--line);font-size:14px}
+.afwrap{padding:14px 12px 48px;display:grid;gap:16px;justify-items:center}
+.afsc{width:calc(210mm*var(--afk,1));height:calc(297mm*var(--afk,1));position:relative;box-shadow:0 6px 30px rgb(0 0 0/.18);background:#fff;flex:none}
+.afsc .afpg{transform:scale(var(--afk,1));transform-origin:0 0}
+.afpg{position:relative;width:210mm;height:297mm;background:#fff;color:#1c1a15;overflow:hidden;font:400 8.6pt/1.2 Inter,"Inter Tight",Arial,Helvetica,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.afpg *{box-sizing:border-box}.afpg>div{position:absolute}
+.afcm{background:#000}
+.afl svg{display:block}
+.afo{font-size:7.6pt;font-weight:700;letter-spacing:.16em;color:#4a463b;display:flex;align-items:center}
+.afhr{background:#e3bd4a}
+.aft{font:800 17pt/1 "Inter Tight",Inter,Arial,sans-serif;display:flex;align-items:center;letter-spacing:-.01em}
+.afb{font-size:12pt;font-weight:700;display:flex;align-items:center;gap:1mm}.afb i{font-style:normal}
+.afwl{display:inline-block;width:80mm;border-bottom:.3mm solid #1c1a15;height:4mm}
+.afcode{border:.5mm solid #1c1a15;display:flex;align-items:center;justify-content:center;font:800 13pt/1 "Inter Tight",Inter,Arial,sans-serif;letter-spacing:.04em;border-radius:1mm}
+.afpn{font-size:7.5pt;text-align:right;color:#4a463b;display:flex;align-items:center;justify-content:flex-end}
+.aflbl{display:flex;align-items:center;font-size:8.5pt;font-weight:600}.aflbl.r{justify-content:flex-end;padding-right:1.4mm;font-size:7.5pt}
+.afbx{position:absolute;background:#fff;border:.28mm solid #1c1a15}
+.afsl{display:flex;align-items:center;justify-content:center;font-size:11pt;font-weight:600}.c{justify-content:center!important;text-align:center}
+.afhow{background:#fbf8ec;border-left:1.2mm solid #e3bd4a;padding:1.6mm 3mm;font-size:8.2pt;line-height:1.38;color:#1c1a15}
+.afex{display:inline-block;width:4.3mm;height:4.6mm;border:.25mm solid #1c1a15;background:#fff;vertical-align:middle;text-align:center;font:600 8pt/4.4mm Arial,sans-serif;font-style:normal;margin-right:.2mm}
+.afth{background:#2a2720}
+.afhx{color:#fff;font-size:7.6pt;font-weight:700;letter-spacing:.05em;text-transform:uppercase;display:flex;align-items:center}
+.afno{font-size:6.8pt;color:#6b665a;display:flex;align-items:center}
+.afnm{font-size:8.6pt;font-weight:600;line-height:1.12;display:flex;align-items:center;overflow:hidden;padding-right:1mm}
+.afbr{font-size:8.4pt;color:#3d3a31;display:flex;align-items:center}
+.afrl{background:#c9c4b4}
+.afcat{font-size:7.2pt;font-weight:800;letter-spacing:.07em;color:#1c1a15;display:flex;align-items:flex-end;padding-bottom:1mm;border-bottom:.3mm solid #1c1a15;border-left:1.2mm solid #e3bd4a;padding-left:1.8mm}
+.afln{background:#8d887a}.afln.dk{background:#1c1a15}
+.afnot{border:.3mm solid #1c1a15;padding:1.2mm 2mm;font-size:8pt}
+.afsg{border:.3mm solid #1c1a15}.afsg.hv{border:.7mm solid #1c1a15}
+.afsgt{font-size:8.4pt;font-weight:700;line-height:4mm}.afsgt em{font-style:normal;font-weight:700;text-decoration:underline;text-decoration-color:#e3bd4a;text-decoration-thickness:.5mm}
+.afsm{font-size:6.6pt;color:#4a463b;display:flex;align-items:flex-start}
+.afcell{border:.2mm solid #1c1a15;background:#fff}.afcell.on{background:#000}
+.afidl{font-size:6.2pt;color:#6b665a;display:flex;align-items:center}
+.aff{font-size:6.6pt;color:#4a463b;text-align:center;display:flex;align-items:center;justify-content:center}
+.afpdfw{position:fixed;left:-12000px;top:0}
+#afpr{display:none}
+@media print{body.afprn>*:not(#afpr){display:none!important}body.afprn #afpr{display:block!important}#afpr .afpg{break-after:page;page-break-after:always;height:296.5mm}#afpr .afpg:last-child{break-after:auto;page-break-after:auto}}
 @media print{
 @page{size:A4;margin:14mm}
 html,body{background:#fff!important}
@@ -660,7 +699,7 @@ const LOC=id=>LOCS.find(l=>l.id===id)||{id,ad:id,t:''};
 const ROL={personel:'Personel',birim_yon:'Birim sorumlusu',ik:'İnsan kaynakları',satinalma:'Satın alma',finans:'Finans onayı',gm:'Limit üstü onay',tesis:'Tesis müdürü',muhasebe:'Muhasebe',depo:'Depo',kantin:'Kantin'};
 const BIRIMLER=['Satın Alma','Tesis','Yönetim','İnsan Kaynakları','Muhasebe','Kantin 1','Kantin 2','Yemekhane 1','Yemekhane 2','Depo','İlkokul','Ortaokul','Lise','Temizlik'];
 const LOCS0=LOCS.map(l=>({...l})),BIRIMLER0=BIRIMLER.slice();
-const FORM0=[{kod:'YTF',ad:'Yemekhane talep formu',surum:'01',aktif:true,not:'Yemekhane ustalarının kâğıt talep formu. Form okuyucu tanır.'},{kod:'KTF',ad:'Kantin talep formu',surum:'01',aktif:true,not:'Kantin kâğıt talep formu. Form okuyucu tanır.'},{kod:'GTF',ad:'Genel talep formu',surum:'01',aktif:true,not:'Diğer birimlerin kâğıt talep formu. Form okuyucu tanır.'},{kod:'ATF',ad:'Standart talep formu (tüm birimler)',surum:'',aktif:false,yakinda:true,not:'Bir sonraki turda eklenecek. Eski YTF/KTF/GTF okunmaya devam eder.'}];
+const FORM0=[{kod:'YTF',ad:'Yemekhane talep formu',surum:'01',aktif:true,not:'Yemekhane ustalarının kâğıt talep formu. Form okuyucu tanır.'},{kod:'KTF',ad:'Kantin talep formu',surum:'01',aktif:true,not:'Kantin kâğıt talep formu. Form okuyucu tanır.'},{kod:'GTF',ad:'Genel talep formu',surum:'01',aktif:true,not:'Diğer birimlerin kâğıt talep formu. Form okuyucu tanır.'},{kod:'ATF',ad:'Satın alma talep formu (standart, tüm birimler)',surum:'',aktif:true,not:'Tüm birimler için aynı düzen. Katalogdan otomatik basılır, ürün listesi değişince sürüm kendiliğinden artar. Eski YTF/KTF/GTF okunmaya devam eder.'}];
 const CLOSED=['kapandi','red','geri'];
 const ST={geri:'Geri çekildi',birim_onay:'Birim onayı bekliyor',arastirma:'Fiyat bekliyor',finans_onay:'Finans onayı bekliyor',gm_onay:'Limit üstü onay bekliyor',siparis:'Sipariş verilecek',teslim:'Teslimat bekleniyor',irsaliye_onay:'İrsaliye kontrolü bekliyor',fatura:'Fatura bekleniyor',kapandi:'Kapandı',red:'Reddedildi'};
 const STC={geri:'',birim_onay:'wait',finans_onay:'wait',gm_onay:'wait',irsaliye_onay:'wait',arastirma:'info',siparis:'info',teslim:'info',fatura:'info',kapandi:'ok',red:'red'};
@@ -1096,7 +1135,7 @@ function lvTable(arr,act){return`<div class="scroll"><table class="stack"><thead
 
 const reqBase=()=>{const all=any('satinalma','finans','gm','muhasebe','tesis');return S.reqs.filter(r=>all||r.birim===me().birim||r.by===S.me||r.adina===S.me)};
 function kantinReqs(){const q=norm(ui().saQ||'');let arr=S.reqs.filter(r=>r.by===S.me||r.adina===S.me);if(q)arr=arr.filter(r=>norm(r.id+' '+r.acik+' '+r.kal.map(kalAd).join(' ')).includes(q));const cl=x=>CLOSED.includes(x.d)||x.d==='kapandi'?1:0;arr.sort((a,b)=>cl(a)-cl(b)||(a.t<b.t?1:a.t>b.t?-1:0));
-  return head('Taleplerim','Senin açtığın talepler ve şu an kimde olduğu.',B('+ Yeni talep','saNew','','pri'))+`<div class="toolbar"><span class="muted small">${arr.length} talep</span><input type="search" class="srch" id="saQ" value="${esc(ui().saQ||'')}" placeholder="Ara: ürün, talep no" aria-label="Taleplerde ara"></div><div class="card flush">${arr.length?arr.slice(0,40).map(reqRow).join(''):`<div class="empty">${ico('check',26)}<b>Henüz talebin yok.</b></div>`}</div>`}
+  return head('Taleplerim','Senin açtığın talepler ve şu an kimde olduğu.',atfBtn()+B('+ Yeni talep','saNew','','pri'))+`<div class="toolbar"><span class="muted small">${arr.length} talep</span><input type="search" class="srch" id="saQ" value="${esc(ui().saQ||'')}" placeholder="Ara: ürün, talep no" aria-label="Taleplerde ara"></div><div class="card flush">${arr.length?arr.slice(0,40).map(reqRow).join(''):`<div class="empty">${ico('check',26)}<b>Henüz talebin yok.</b></div>`}</div>`}
 function reqListView(key){
   if(isKan())return kantinReqs();
   const sb=SUBS.find(x=>x[0]===key);const base=reqBase();const q=norm(ui().saQ||'');
@@ -1104,7 +1143,7 @@ function reqListView(key){
   arr.sort((a,b)=>(canAct(b)-canAct(a))||(a.t<b.t?1:a.t>b.t?-1:0));const mine=arr.filter(r=>canAct(r)&&!CLOSED.includes(r.d)).length;
   const flow=['Birim ihtiyacını yazar, talep açar.','Birim sorumlusu onaylar (ustalar kâğıtla, satın alma sisteme girer). Ancak bundan sonra "Talepler" listesine düşer.','Satın alma teklif toplar, en uygununu seçer.','Hacı Bey finans onayını kâğıda imzalar, Aykut Bey belgeyi yükleyip sisteme girer. Tutar '+tl(S.ayar.gmLimit)+' ve üstüyse Hacı Bey\'den limit üstü onay da alınır.','Satın alma siparişi verir.','Mal gelince teslim alan kişi irsaliyeyi girer, stok hemen artar.','Satın alma irsaliyeyi fotoğrafla kontrol eder.','Muhasebe faturayı eşleştirir, talep kapanır.'];
   return `<div class="subnav" aria-label="Talep aşamaları">${SUBS.map(x=>{const n=base.filter(r=>x[2].includes(r.d)).length;return`<button type="button" data-act="nav" data-id="${x[0]}" aria-pressed="${x[0]===key}">${x[0]==='satin'?'Talepler':x[1]} <i>${n}</i></button>`}).join('')}</div>`+
-  head(key==='satin'?'Talepler':sb[1],esc(sb[3])+(mine?` <b>${mine} tanesi seni bekliyor.</b>`:''),B('+ Yeni talep','saNew','','pri'))+
+  head(key==='satin'?'Talepler':sb[1],esc(sb[3])+(mine?` <b>${mine} tanesi seni bekliyor.</b>`:''),atfBtn()+B('+ Yeni talep','saNew','','pri'))+
   (key==='satin'?`<details class="how"><summary>Süreç nasıl işliyor?</summary><ol class="flow">${flow.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`:'')+
   `<div class="toolbar"><span class="muted small">${arr.length} talep</span><input type="search" class="srch" id="saQ" value="${esc(ui().saQ||'')}" placeholder="Ara: ürün, birim, talep no" aria-label="Taleplerde ara"></div>`+
   `<div class="card flush">${arr.length?arr.map(reqRow).join(''):`<div class="empty">${ico('check',26)}<b>Bu aşamada talep yok.</b>${q?B('Aramayı temizle','saClr','','sm'):''}</div>`}</div>`;
@@ -1643,19 +1682,24 @@ function ocrDigit(I,T,r){const N=40;const{m}=ocrInk(I,T,r,N,N,[0.1,0.1]);
  const H1=OCR_NET.b1.map((b,j)=>{let t=b;for(let i=0;i<v.length;i++)t+=v[i]*OCR_NET.W1[i][j];return t>0?t:0});const o=OCR_NET.b2.map((b,j)=>{let t=b;for(let i=0;i<H1.length;i++)t+=H1[i]*OCR_NET.W2[i][j];return t});const mxo=Math.max(...o);const e=o.map(x=>Math.exp(x-mxo));const se=e.reduce((a,b)=>a+b,0);let best=0;for(let i=1;i<10;i++)if(e[i]>e[best])best=i;return{d:best,p:e[best]/se}}
 function ocrNum(I,T,boxes){let s='',p=1;for(const b of boxes){const r=ocrDigit(I,T,b);if(r){s+=r.d;p=Math.min(p,r.p)}}return s?{v:+s,s,p}:null}
 const ocrNorm=t=>String(t||'').toLocaleLowerCase('tr').replace(/[^a-zçğıöşü0-9]/g,'');
-async function ocrOffline(url){
+async function ocrOffline(url,atfOnly){
  const I=await ocrLoad(url);const b=ocrBin(I);const c=ocrCorners(I,b);if(!c)return{err:'Formun köşelerindeki siyah kareler bulunamadı. Kâğıdın tamamı görünecek şekilde, düz ve aydınlık çek.'};
- let best=null;for(const k in OCR_GEO){const G=OCR_GEO[k];const ctr=q=>[q[0]+q[2]/2,q[1]+q[3]/2];const T=ocrHomog([ctr(G.cm.tl),ctr(G.cm.tr),ctr(G.cm.bl),ctr(G.cm.br)],[[c.tl.x,c.tl.y],[c.tr.x,c.tr.y],[c.bl.x,c.bl.y],[c.br.x,c.br.y]]);
+ let best=null,aid=null;{const ctr=q=>[q[0]+q[2]/2,q[1]+q[3]/2],cm=atfCmFr();const T0=ocrHomog([ctr(cm.tl),ctr(cm.tr),ctr(cm.bl),ctr(cm.br)],[[c.tl.x,c.tl.y],[c.tr.x,c.tr.y],[c.bl.x,c.bl.y],[c.br.x,c.br.y]]);
+  aid=atfReadId(I,T0);if(aid){const tp=atfTpl(aid.k,aid.ver);if(!tp)return{err:'Bu form ('+atfCode(aid.k,aid.ver)+') bu panelde kayıtlı değil. Formu bu panelden yeniden bas ya da kalemleri elle gir.'};const gg=atfGeo(tp.z,aid.page);
+   if(gg){let sc=0,n=0;for(const h of gg.G.heads){const s=ocrSamp(I,T0,h,40,3,[0.01,0.25]);const p=ocrPaper(I,T0,[h[0],h[1]-0.03,h[2],0.02]);for(const v of s){sc+=v<p*0.55?1:0;n++}}sc/=n;if(sc>=0.6)best={k:'ATF',G:gg.G,T:T0,sc,aid}}}}
+ if(atfOnly&&!best)return null;
+ if(!best)for(const k in OCR_GEO){const G=OCR_GEO[k];const ctr=q=>[q[0]+q[2]/2,q[1]+q[3]/2];const T=ocrHomog([ctr(G.cm.tl),ctr(G.cm.tr),ctr(G.cm.bl),ctr(G.cm.br)],[[c.tl.x,c.tl.y],[c.tr.x,c.tr.y],[c.bl.x,c.bl.y],[c.br.x,c.br.y]]);
   let sc=0,n=0;for(const h of G.heads){const s=ocrSamp(I,T,h,40,3,[0.01,0.25]);const p=ocrPaper(I,T,[h[0],h[1]-0.03,h[2],0.02]);for(const v of s){sc+=v<p*0.55?1:0;n++}}sc/=n;if(!best||sc>best.sc)best={k,G,T,sc}}
- if(!best||best.sc<0.6)return{err:'Bu kâğıt tanınan bir talep formu değil (YTF-01, KTF-01, GTF-01).'};
+ if(!best||best.sc<0.6)return{err:'Bu kâğıt tanınan bir talep formu değil (ATF, YTF-01, KTF-01, GTF-01).'};
  const{k,G,T}=best;const res={kaynak:'',yemekhane:'',usta:'',tarih:'',ihtiyac:'',not:'',kalemler:[],imza:true,offline:true};
- const no=ocrNum(I,T,G.no);res.kaynak=(k==='YTF'?'Yemekhane formu YTF-01':k==='KTF'?'Kantin formu KTF-01':'Genel talep formu GTF-01')+(no?' · no '+no.s.padStart(5,'0'):'');
+ const no=ocrNum(I,T,G.no);if(k==='ATF'){res.atf=1;res.kod=atfCode(best.aid.k,best.aid.ver);res.page=best.aid.page;res.total=best.aid.tot;const au=atfUnit(best.aid.k);if(au&&au.b)res.yemekhane=au.b}
+ res.kaynak=(k==='ATF'?'Standart talep formu '+res.kod+' · sayfa '+res.page+'/'+res.total:k==='YTF'?'Yemekhane formu YTF-01':k==='KTF'?'Kantin formu KTF-01':'Genel talep formu GTF-01')+(no?' · no '+no.s.padStart(5,'0'):'');
  if(G.cks.length){const f=G.cks.map(x=>ocrInk(I,T,x.r,24,24,[0.18,0.18]).f);const i=f[0]>=f[1]?0:1;if(f[i]>0.04)res.yemekhane=G.cks[i].l}
  const dt=bx=>{if(!bx||bx.length<8)return'';const a=ocrNum(I,T,bx.slice(0,2)),m=ocrNum(I,T,bx.slice(2,4)),y=ocrNum(I,T,bx.slice(4,8));return a&&m&&y?String(a.v).padStart(2,'0')+'.'+String(m.v).padStart(2,'0')+'.'+y.v:''};
  res.tarih=dt(G.dates[0]);res.ihtiyac=dt(G.dates[1]);
  if(G.sig){const s=ocrInk(I,T,G.sig,90,24,[0.03,0.08]);const s2=ocrInk(I,T,[G.sig[0],G.sig[1],G.sig[2],G.sig[3]*0.78],90,20,[0.03,0.05]);res.imza=s2.f>0.012}
  for(const r of G.rows){const q=ocrNum(I,T,r.b);if(!q)continue;const low=q.p<0.75?0:1;
-  if(r.n&&!r.o){const pr=PA().find(x=>ocrNorm(x.ad)===ocrNorm(r.n));res.kalemler.push(pr?[pr.id,q.v,null,null,low]:[null,q.v,r.n,r.u||'adet',low])}
+  if(r.n&&!r.o){const pr=(r.id&&S.prods.find(x=>x.id===r.id&&x.aktif!==false))||PA().find(x=>ocrNorm(x.ad)===ocrNorm(r.n));res.kalemler.push(pr?[pr.id,q.v,null,null,low]:[null,q.v,r.n,r.u||'adet',low])}
   else res.kalemler.push([null,q.v,k==='GTF'?'Ürün adını formdan yaz':'Katalog dışı ürün (adını formdan yaz)','adet',0])}
  return res}
 
@@ -1679,8 +1723,10 @@ async function ocrClaude(url){
 async function ocrRun(url,demo){
   TMP.nrDoc=url;
   ocrSt(`<div class="ocrrun"><span class="ocrimg"><img src="${esc(url)}" alt="Yüklenen kâğıt"><i></i></span><div><b>Okunuyor…</b><small>Kalemler, miktarlar ve birimler çıkarılıyor.</small></div></div>`);
-  let res=null,note='';
-  try{res=await Promise.race([ocrClaude(url),new Promise((_,rj)=>setTimeout(()=>rj(new Error('zaman aşımı')),45000))])}catch(e){res=null}
+  let res=null,note='',pre=null;
+  try{pre=await ocrOffline(url,true)}catch(e){pre=null}
+  if(pre&&!pre.err&&pre.atf)res=pre;
+  if(!res)try{res=await Promise.race([ocrClaude(url),new Promise((_,rj)=>setTimeout(()=>rj(new Error('zaman aşımı')),45000))])}catch(e){res=null}
   let offErr='';if(!res){try{const o=await ocrOffline(url);if(o.err)offErr=o.err;else{res=o;note=''}}catch(e){offErr='Fotoğraf okunamadı.'}}
   if(!res&&demo){await new Promise(r=>setTimeout(r,900));res=OCR_DEMO[demo];note=' (örnek sonuç)'}
   if(!document.getElementById('nrRows'))return;
@@ -1690,7 +1736,7 @@ async function ocrRun(url,demo){
 function ocrApply(res,url,note){
   const bi=BIRIMLER.includes(res.yemekhane)?res.yemekhane:'';const yon=bi?birimYonOf(bi):null;
   if(res.imza===false){
-    const b2=bi||val('nrBi')||me().birim;const kal=res.kalemler.map(k=>k[0]?{u:k[0],q:k[1]}:{ad:k[2],q:k[1],b:k[3]||'adet'}).filter(k=>k.q>0);
+    const b2=bi||val('nrBi')||me().birim;const kal=atfMpPrev(res).concat(res.kalemler.map(k=>k[0]?{u:k[0],q:k[1]}:{ad:k[2],q:k[1],b:k[3]||'adet'}).filter(k=>k.q>0));
     const id='SA-2026-'+String(++S.seq.sa).padStart(4,'0');const ad=(birimYonOf(b2)||{}).id;
     const r={id,t:TODAY,by:S.me,adina:ad&&ad!==S.me?ad:null,birim:b2,acik:b2+' talebi (imzasız form)',ger:res.not||'',kal,tek:[],sec:0,d:'red',h:[{t:stamp(),by:S.me,a:'Formu yükledi · kâğıttan okundu: '+(res.kaynak||'kâğıt'),belge:url},{t:stamp(),by:S.me,a:'Reddetti (sistem, otomatik): formda birim sorumlusu imzası yok',not:'Formda birim sorumlusu imzası yok. Formu imzalatıp yeniden yükleyin.'}]};
     S.reqs.unshift(r);L('Kâğıttan talep otomatik reddedildi (imza yok): '+id,id);notify([S.me,r.adina],id+' otomatik reddedildi: formda birim sorumlusu imzası yok.',id);save();
@@ -1703,16 +1749,16 @@ function ocrApply(res,url,note){
   if(yon){const e=document.getElementById('nrAd');if(e)e.value=yon.id}
   const t=document.getElementById('nrT');if(t)t.value=(bi||val('nrBi')||'Birim')+(/Yemekhane|Kantin/.test(bi||val('nrBi'))?' malzeme talebi':' satın alma talebi')+(res.tarih?' · '+res.tarih:'');
   const g=document.getElementById('nrG');if(g)g.value=[res.ihtiyac?'İhtiyaç: '+res.ihtiyac:'',res.not||''].filter(Boolean).join(' · ')||'Kâğıttan okunan talep';
-  NR=res.kalemler.map(k=>k[0]?{u:k[0],q:k[1],chk:k[4]===0}:{ad:k[2],q:k[1],b:k[3]||'adet',chk:k[4]===0,yeni:true});
+  const mp=atfMulti(res);NR=(mp?mp.prev:[]).concat(res.kalemler.map(k=>k[0]?{u:k[0],q:k[1],chk:k[4]===0}:{ad:k[2],q:k[1],b:k[3]||'adet',chk:k[4]===0,yeni:true}));
   rowsRe('nr');TMP.nrSrc=res.kaynak||'Kâğıt';
   const nC=NR.filter(k=>k.chk).length,nY=NR.filter(k=>k.yeni).length;
-  ocrSt(`<div class="ocrok"><img class="thumb" src="${esc(url)}" alt="Okunan kâğıt" data-act="zoom" data-cap="${esc(TMP.nrSrc)}" data-id=""><div><b>${NR.length} kalem okundu${esc(note)}</b><small>${esc(TMP.nrSrc)}${res.usta?' · '+esc(res.usta):''}${bi?' · '+esc(bi):''}</small><small class="ocrsig">✓ Birim sorumlusu imzası var${yon?' ('+esc(nm(yon.id))+')':''}, birim onayı formdan verilecek.</small>${nC?`<small class="ocrw">${nC} satırdan emin olunamadı, sarı satırlara bak.</small>`:''}${nY?`<small>${nY} ürün katalogda yok, "katalog dışı" olarak eklendi.</small>`:''}${res.offline?'<small>Panelin kendi okuyucusu okudu (internetsiz). Ürün adı yazılan satırlarda adı formdan yaz.</small>':''}<small>Kontrol et, gerekirse düzelt, sonra "Talebi gönder".</small></div></div>`);
+  ocrSt(`<div class="ocrok"><img class="thumb" src="${esc(url)}" alt="Okunan kâğıt" data-act="zoom" data-cap="${esc(TMP.nrSrc)}" data-id=""><div><b>${NR.length} kalem okundu${esc(note)}</b>${atfMpMsg(res)}<small>${esc(TMP.nrSrc)}${res.usta?' · '+esc(res.usta):''}${bi?' · '+esc(bi):''}</small><small class="ocrsig">✓ Birim sorumlusu imzası var${yon?' ('+esc(nm(yon.id))+')':''}, birim onayı formdan verilecek.</small>${nC?`<small class="ocrw">${nC} satırdan emin olunamadı, sarı satırlara bak.</small>`:''}${nY?`<small>${nY} ürün katalogda yok, "katalog dışı" olarak eklendi.</small>`:''}${res.offline?'<small>Panelin kendi okuyucusu okudu (internetsiz). Ürün adı yazılan satırlarda adı formdan yaz.</small>':''}<small>Kontrol et, gerekirse düzelt, sonra "Talebi gönder".</small></div></div>`);
   toast(NR.length+' kalem kâğıttan okundu');
 }
 ACT.ocrDemo=k=>ocrRun(OCR_IMG[k],k);
 const ocrXCls=k=>k==='_x';
 
-ACT.saNew=()=>{NR=[{u:'',ad:'',q:'',b:'adet'}];TMP.nrDoc=null;TMP.nrSrc=null;TMP.nrSigned=null;TMP.nrCopy=null;const u=me();openM('Yeni satın alma talebi',`${ocrBox()}<div class="form"><div><label for="nrBi">Talep eden birim</label><select id="nrBi" data-chg="nrBi">${birimOpts(u.birim)}</select></div><div><label for="nrAd">Kim adına</label><select id="nrAd">${opt('','Kendim')}${S.users.filter(x=>x.id!==u.id).map(x=>opt(x.id,nmB(x.id))).join('')}</select></div><div class="wide"><label for="nrT">Başlık</label><input id="nrT" placeholder="Örn. Aralık kuru gıda"></div><div class="wide"><label for="nrG">Gerekçe</label><input id="nrG"></div></div><div class="scroll"><table><thead><tr><th>Kalem</th><th>Miktar</th><th>Birim</th><th></th></tr></thead><tbody id="nrRows">${rowsHtml(NR,'nr')}</tbody></table></div><div class="btns" style="margin-top:8px">${B('Kalem ekle','rowAdd','nr')}</div><p class="small muted">Ustalar ve sisteme girmeyenler için talebi "Kim adına" seçerek sen aç.</p>`,B('Talebi gönder','saSave','','pri'))};
+ACT.saNew=()=>{NR=[{u:'',ad:'',q:'',b:'adet'}];TMP.nrDoc=null;TMP.atfMp=null;TMP.nrSrc=null;TMP.nrSigned=null;TMP.nrCopy=null;const u=me();openM('Yeni satın alma talebi',`${ocrBox()}<div class="form"><div><label for="nrBi">Talep eden birim</label><select id="nrBi" data-chg="nrBi">${birimOpts(u.birim)}</select></div><div><label for="nrAd">Kim adına</label><select id="nrAd">${opt('','Kendim')}${S.users.filter(x=>x.id!==u.id).map(x=>opt(x.id,nmB(x.id))).join('')}</select></div><div class="wide"><label for="nrT">Başlık</label><input id="nrT" placeholder="Örn. Aralık kuru gıda"></div><div class="wide"><label for="nrG">Gerekçe</label><input id="nrG"></div></div><div class="scroll"><table><thead><tr><th>Kalem</th><th>Miktar</th><th>Birim</th><th></th></tr></thead><tbody id="nrRows">${rowsHtml(NR,'nr')}</tbody></table></div><div class="btns" style="margin-top:8px">${B('Kalem ekle','rowAdd','nr')}</div><p class="small muted">Ustalar ve sisteme girmeyenler için talebi "Kim adına" seçerek sen aç.</p>`,B('Talebi gönder','saSave','','pri'))};
 ACT.saSave=()=>{const t=val('nrT').trim(),bi=val('nrBi'),ad=val('nrAd');const kal=cleanRows(NR);if(!t)return toast('Başlık yaz',1);if(!kal.length)return toast('En az bir kalem ve miktar gir',1);
   const id='SA-2026-'+String(++S.seq.sa).padStart(4,'0');const yon=birimYonOf(bi);const r={id,t:TODAY,by:S.me,adina:ad||null,birim:bi,acik:t,ger:val('nrG'),kal,tek:[],sec:0,d:'birim_onay',h:[{t:stamp(),by:S.me,a:'Talebi oluşturdu'+(ad?' ('+nm(ad)+' adına)':'')+(TMP.nrCopy?' · '+TMP.nrCopy+' talebinden kopyalandı':'')+(TMP.nrDoc?' · kâğıttan okundu: '+(TMP.nrSrc||'kâğıt'):''),belge:TMP.nrDoc||null}]};
   if(r.d==='birim_onay'&&TMP.nrDoc&&TMP.nrSigned){r.d='arastirma';r.h.push({t:stamp(),by:S.me,a:'Birim onayı: formda '+(yon?nm(yon.id)+' ('+bi+') ':'birim sorumlusu ')+'imzası var, imzalı formla onaylandı',belge:TMP.nrDoc})}
@@ -1981,7 +2027,7 @@ CHG.drU=el=>{DR[+el.dataset.i].u=el.value;$('#drRows').innerHTML=drHtml()};CHG.d
 /* ---------- Ürün kataloğu: tek ürün listesi (S.prods). Talep, teklif, irsaliye, stok, fatura, form okuyucu ve Cafe Miel ürünleri buradan (aktif olanlar) okur.
    Ürün kimliği (id) ve adı eski kayıtlar için değişmez; kod (U-0001) bir kez verilir. Fiyat kataloğa yazılmaz, fiyat sadece faturadan (priceMap). ---------- */
 const CAT_YER=[['kantin','Kantin'],['yemekhane','Yemekhane'],['depo','Depo']];
-const CAT_FRM=['YTF-01','KTF-01','GTF-01','ATF-Y1','ATF-Y2','ATF-K1','ATF-K2'];
+const CAT_FRM=['YTF-01','KTF-01','GTF-01','ATF-Y1','ATF-Y2','ATF-K1','ATF-K2','ATF-DP','ATF-GN'];
 const CAT_KT0={taze:'Taze gıda',kuru:'Kuru gıda',kantin:'Kantin ürünü'};
 const catYer=p=>Array.isArray(p.yer)?p.yer:(p.kat==='kantin'?['kantin']:['yemekhane','depo']);
 const PA=()=>S.prods.filter(p=>p.aktif!==false&&catYer(p).length);
@@ -2025,7 +2071,7 @@ const katForm=(p,ed)=>{const kts=[...new Set(S.prods.map(x=>x.kt))];const used=p
   <div><label for="katKdv">KDV %</label><select id="katKdv"${dis}>${KDVS.map(v=>opt(v,'%'+v,v===(p.kdv??1))).join('')}</select></div>
   <div><label for="katMin">Min stok (stok modülü için, boş olabilir)</label><input id="katMin" inputmode="decimal" value="${esc(p.min==null?'':String(p.min).replace('.',','))}"${dis}></div>
   <div class="wide"><label>Kullanıldığı yer</label><div style="display:flex;flex-wrap:wrap;gap:6px 18px">${CAT_YER.map(y=>`<label class="chk"><input type="checkbox" data-katy="${y[0]}"${catYer(p).includes(y[0])?' checked':''}${dis}> ${y[1]}</label>`).join('')}</div></div>
-  <div class="wide"><label>Çıktığı form(lar)</label><div style="display:flex;flex-wrap:wrap;gap:6px 18px">${CAT_FRM.map(f=>`<label class="chk"><input type="checkbox" data-katf="${f}"${(p.frm||[]).includes(f)?' checked':''}${dis}> ${f}</label>`).join('')}</div></div></div>
+  <div class="wide"><label>Çıktığı form(lar)</label><div style="display:flex;flex-wrap:wrap;gap:6px 18px">${CAT_FRM.map(f=>`<label class="chk"><input type="checkbox" data-katf="${f}"${(p.frm||[]).includes(f)?' checked':''}${dis}> ${f}</label>`).join('')}</div><p class="muted small" style="margin:6px 0 0">ATF-K1, ATF-Y2 gibi birim formları: hiçbiri işaretli değilse ürün yerine göre (kantin, yemekhane, depo) otomatik çıkar. İşaretlenirse sadece işaretli formlarda çıkar. Genel form (ATF-GN) sadece işaretlenince.</p></div></div>
   ${p.id?`<p class="muted small" style="margin:10px 0 0">Kod: <b>${esc(p.kod)}</b> (değişmez) · Kaynak: ${esc(catSrc(p))}${(p.etk||[]).length?' · Etiket: '+esc(p.etk.join(', ')):''}${p.aktif===false?' · <b>Pasif</b>':''}<br>Son fatura fiyatı (KDV hariç): <b>${l?tl4(l.f)+' / '+esc(p.b)+' · '+esc(trD(l.t)):'henüz fatura yok'}</b> <span class="muted">(bilgi, buradan değişmez)</span>${used&&ed?'<br>Bu ürün talep, stok ya da faturada kullanıldığı için birimi değiştirilemez.':''}</p>`:''}`};
 ACT.katOpen=id=>{const p=S.prods.find(x=>x.id===id);if(!p)return;const ed=catCan()&&admIn();openM(ed?'Ürün kartı: '+p.kod:'Ürün: '+p.kod,katForm(p,ed),ed?B(p.aktif===false?'Aktif et':'Pasife al','katAkt',id,p.aktif===false?'':'danger')+B('Kaydet','katSv',id,'pri'):B('Kapat','closeM','','pri'))};
 ACT.katEd=()=>{if(!catCan())return;openM('Ürün ekle',katForm({ad:'',kt:'',b:'kg',kdv:1,yer:['yemekhane','depo'],frm:['YTF-01','GTF-01'],min:null},true),B('Ekle','katSv','','pri'));setTimeout(()=>{const a=$('#katAd');if(a)a.focus()},30)};
@@ -2618,7 +2664,7 @@ function zmDoc(kind,recs,p){
 function zmShow(d){
   let el=document.getElementById('zpr');if(!el){el=document.createElement('div');el.id='zpr';el.className='zpr';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.hidden=true;document.body.appendChild(el)}
   ZPR=d;closeM();el.innerHTML=`<div class="zbar"><span class="zbt">${esc(d.title)}</span>${B('Yazdır','zmPrintDo','','pri')}${B('PDF indir','zmPdf')}${B('Kapat','zmPrintClose')}</div><div class="zwrap"><div class="zsheet${narrow()?' nr':''}" id="zsheet">${d.html}</div></div>`;el.hidden=false;el.scrollTop=0;document.body.classList.add('zshow')}
-function zmPrintClose(){const el=document.getElementById('zpr');if(el&&!el.hidden){el.hidden=true;el.innerHTML=''}document.body.classList.remove('zprn','zshow');ZPR=null}
+function zmPrintClose(){const el=document.getElementById('zpr');if(el&&!el.hidden){el.hidden=true;el.innerHTML=''}document.body.classList.remove('zprn','zshow');ZPR=null;AFP=null}
 ACT.zmPrintClose=()=>zmPrintClose();
 ACT.zmPrint=v=>{v=String(v);const t=v.slice(0,v.indexOf(':')),k=v.slice(v.indexOf(':')+1);let recs=[],kind='teslim';
   if(t==='z'){recs=S.zimmet.filter(z=>z.id===k)}else if(t==='k'){recs=zmOpen(k)}else if(t==='ig'){recs=S.zimmet.filter(z=>z.iadeGrup&&z.iadeGrup===k&&z.durum==='iade');kind='iade'}
@@ -2775,15 +2821,128 @@ function admKdv(){const by={};KDVS.forEach(k=>by[k]=0);S.prods.forEach(p=>{if(p.
   `<section class="card"><h2 class="sh">Onay zinciri</h2><ol class="admol"><li>Birim talebi</li><li>Birim sorumlusu onayı</li><li>Satın alma teklif toplar</li><li>Finans onayı (Hacı Bey adına Aykut Bey vekaleten, belgeyle)</li><li>Tutar limiti geçerse limit üstü onay (genel müdür adına vekaleten)</li><li>Sipariş, teslimat, irsaliye</li><li>Fatura eşleşmesi</li></ol><p class="muted small" style="margin:10px 0 0">Zincir sabittir, buradan değişmez. Satın alma fiyatları sadece faturadan gelir. Kantin personeli stoğu görmez.</p></section>`}
 
 /* ---- form ayarları ---- */
-function formInit(){if(!S.formAyar||typeof S.formAyar!=='object'||!Array.isArray(S.formAyar.formlar))S.formAyar={v:1,formlar:FORM0.map(f=>({...f}))}}
+function formInit(){if(!S.formAyar||typeof S.formAyar!=='object'||!Array.isArray(S.formAyar.formlar))S.formAyar={v:1,formlar:FORM0.map(f=>({...f}))};const F=S.formAyar;if(!F.atf||typeof F.atf!=='object')F.atf={u:{}};if(!F.atf.u||typeof F.atf.u!=='object')F.atf.u={};
+  const a=F.formlar.find(x=>x.kod==='ATF'),a0=FORM0.find(x=>x.kod==='ATF');if(!a)F.formlar.push({...a0});else if(a.yakinda){delete a.yakinda;Object.assign(a,{ad:a0.ad,aktif:true,not:a0.not,surum:''})}}
 function admForm(){formInit();const F=S.formAyar.formlar;
   return head('Form ayarları','Kâğıt talep formlarının kodu ve sürümü. Kod değişmez; sürüm, ad ve not düzenlenir.')+
-  `<div class="card flush">${F.map(f=>`<div class="admr${f.aktif||f.yakinda?'':' pas'}"><div class="admrh"><span class="pkt"><b>${esc(f.kod+(f.surum?'-'+f.surum:''))} · ${esc(f.ad)}</b><small>${esc(f.not||'')}</small></span>${f.yakinda?chip('Yakında','wait'):f.aktif?chip('Aktif','ok'):chip('Pasif')}</div><div class="admra">${f.yakinda?'':B('Düzenle','admFormAsk',f.kod,'sm')}</div></div>`).join('')}</div><p class="muted small">Ürünlerin hangi formda çıkacağı Ürün kataloğunda seçilir.</p>`}
+  `<div class="card flush">${F.map(f=>`<div class="admr${f.aktif||f.yakinda?'':' pas'}"><div class="admrh"><span class="pkt"><b>${esc(f.kod+(f.surum?'-'+f.surum:''))} · ${esc(f.ad)}</b><small>${esc(f.not||'')}</small></span>${f.yakinda?chip('Yakında','wait'):f.aktif?chip('Aktif','ok'):chip('Pasif')}</div><div class="admra">${f.yakinda?'':B('Düzenle','admFormAsk',f.kod,'sm')}</div></div>`).join('')}</div><p class="muted small">Ürünlerin hangi formda çıkacağı Ürün kataloğunda seçilir.</p>`+atfAdmin()}
 ACT.admFormAsk=kod=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);formInit();const f=S.formAyar.formlar.find(x=>x.kod===kod);if(!f||f.yakinda)return;
-  openM('Form: '+f.kod,`<div class="form"><div><label>Form kodu (değişmez)</label><input value="${esc(f.kod)}" disabled></div><div><label for="admFs">Sürüm</label><input id="admFs" value="${esc(f.surum)}" maxlength="6" autocomplete="off"></div><div class="wide"><label for="admFa">Form adı</label><input id="admFa" value="${esc(f.ad)}" autocomplete="off"></div><div class="wide"><label for="admFn">Not</label><textarea id="admFn" rows="2">${esc(f.not||'')}</textarea></div><div class="wide"><label class="chk"><input type="checkbox" id="admFk"${f.aktif?' checked':''}> Aktif</label></div></div>`,B('Vazgeç','closeM')+B('Kaydet','admFormGo',kod,'pri'))};
-ACT.admFormGo=kod=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);formInit();const f=S.formAyar.formlar.find(x=>x.kod===kod);if(!f||f.yakinda)return;const sv=val('admFs').trim(),ad=val('admFa').trim();if(!ad)return toast('Form adını yaz',1);if(!/^[0-9A-Za-z]{1,6}$/.test(sv))return toast('Sürüm 1-6 harf ya da rakam olsun (örn. 01)',1);
+  openM('Form: '+f.kod,`<div class="form"><div><label>Form kodu (değişmez)</label><input value="${esc(f.kod)}" disabled></div>${f.kod==='ATF'?'':`<div><label for="admFs">Sürüm</label><input id="admFs" value="${esc(f.surum)}" maxlength="6" autocomplete="off"></div>`}<div class="wide"><label for="admFa">Form adı</label><input id="admFa" value="${esc(f.ad)}" autocomplete="off"></div><div class="wide"><label for="admFn">Not</label><textarea id="admFn" rows="2">${esc(f.not||'')}</textarea></div><div class="wide"><label class="chk"><input type="checkbox" id="admFk"${f.aktif?' checked':''}> Aktif</label></div></div>`,B('Vazgeç','closeM')+B('Kaydet','admFormGo',kod,'pri'))};
+ACT.admFormGo=kod=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);formInit();const f=S.formAyar.formlar.find(x=>x.kod===kod);if(!f||f.yakinda)return;const sv=f.kod==='ATF'?'':val('admFs').trim(),ad=val('admFa').trim();if(!ad)return toast('Form adını yaz',1);if(f.kod!=='ATF'&&!/^[0-9A-Za-z]{1,6}$/.test(sv))return toast('Sürüm 1-6 harf ya da rakam olsun (örn. 01)',1);
   const ch=[];if(f.surum!==sv)ch.push('sürüm '+f.surum+' → '+sv);if(f.ad!==ad)ch.push('ad');const nt=val('admFn').trim();if((f.not||'')!==nt)ch.push('not');const ak=$('#admFk').checked;if(f.aktif!==ak)ch.push(ak?'aktif':'pasif');
   if(!ch.length){closeM();return toast('Değişiklik yok')}Object.assign(f,{surum:sv,ad,not:nt,aktif:ak});L('Form ayarı: '+f.kod+' ('+ch.join(', ')+')','');save();closeM();render();toast('Kaydedildi')};
+
+/* ---------- Standart satın alma talep formu (ATF): katalogdan otomatik basılır, okuyucu aynı yerleşimi şablondan yeniden hesaplar ---------- */
+const ATF_U=[{k:'K1',ad:'Kantin 1',yer:'kantin',b:'Kantin 1'},{k:'K2',ad:'Kantin 2',yer:'kantin',b:'Kantin 2'},{k:'Y1',ad:'Yemekhane 1',yer:'yemekhane',b:'Yemekhane 1'},{k:'Y2',ad:'Yemekhane 2',yer:'yemekhane',b:'Yemekhane 2'},{k:'DP',ad:'Depo',yer:'depo',b:'Depo'},{k:'GN',ad:'Genel / diğer birimler',yer:'',b:''}];
+const ATF={RP:7.4,HB:5.5,T1:64,T2:40,SY:250,UP:8,NM:11,CX:[16,107],CW:87,BW:6,BH:6.4,BP:6.4,CM:{tl:[6,6,7,7],tr:[197,6,7,7],bl:[6,284,7,7],br:[197,284,7,7]}};
+const ATF_LOGO='<svg width="100%" height="100%" viewBox="0 0 64 64" aria-hidden="true"><path d="M16 3h32l16 29-16 29H16L0 32z" fill="#F7F4EA"/><g transform="translate(4 6) scale(.88)"><ellipse cx="25" cy="21" rx="9" ry="13" fill="#fff" stroke="#2a2720" stroke-width="2.4" transform="rotate(-25 25 21)"/><ellipse cx="39" cy="21" rx="9" ry="13" fill="#fff" stroke="#2a2720" stroke-width="2.4" transform="rotate(25 39 21)"/><path d="M15 41H8" stroke="#2a2720" stroke-width="3" stroke-linecap="round"/><ellipse cx="32" cy="41" rx="16" ry="12.5" fill="#e3bd4a" stroke="#2a2720" stroke-width="2.6"/><path d="M27 30v22M35 29.5v23" stroke="#2a2720" stroke-width="4.5"/><circle cx="50" cy="38" r="7" fill="#2a2720"/><circle cx="52.5" cy="36" r="1.8" fill="#fff"/><path d="M49 31q1-6 5-8M52 32q3-5 7-5" fill="none" stroke="#2a2720" stroke-width="2" stroke-linecap="round"/></g></svg>';
+const atfUnit=k=>ATF_U.find(x=>x.k===k);
+const atfUnitOf=b=>ATF_U.find(x=>x.b&&x.b===b)||ATF_U[5];
+const atfAvail=()=>ATF_U.filter(u=>!u.b||(BIRIMLER.includes(u.b)&&!birimPasif(u.b)));
+const atfCode=(k,v)=>'ATF-'+k+'-S'+v;
+const atfOn=()=>{formInit();const a=S.formAyar.formlar.find(f=>f.kod==='ATF');return !a||a.aktif!==false};
+function atfInit(){formInit()}
+/* katalogdan o birimin ürünleri: yer + form alanı. ATF-xx işaretli ürünlerde sadece işaretli formlarda çıkar; hiç ATF işareti yoksa eski form alanına (YTF/KTF) ve yere göre. Genel formda sadece ATF-GN işaretliler. */
+function atfItems(k){const u=atfUnit(k);if(!u)return[];
+  const ok=p=>{if(p.aktif===false)return false;const f=p.frm||[];
+    if(k==='GN')return catYer(p).length>0&&f.includes('ATF-GN');
+    if(!catYer(p).includes(u.yer))return false;
+    if(f.some(x=>/^ATF-/.test(x)))return f.includes('ATF-'+k);
+    return k==='DP'?true:f.includes(u.yer==='kantin'?'KTF-01':'YTF-01')};
+  const rk=t=>{const i=['Taze gıda','Kuru gıda'].indexOf(t);return i<0?99:i};
+  return S.prods.filter(ok).sort((a,b)=>rk(a.kt)-rk(b.kt)||String(a.kt).localeCompare(String(b.kt),'tr')||a.ad.localeCompare(b.ad,'tr')).map(p=>[p.id,p.ad,p.b,p.kt||'Diğer'])}
+function atfPlan(k){atfInit();const z=atfItems(k);const U=S.formAyar.atf.u[k];const last=U&&U.s&&U.s[U.son];
+  const same=!!last&&last.z.length===z.length&&last.z.every((x,i)=>x[0]===z[i][0]);const ver=same?U.son:(U?U.son:0)+1;
+  return{k,ver,isNew:!same,hasOld:!!U,z,code:atfCode(k,ver)}}
+function atfCommit(pl){atfInit();const A=S.formAyar.atf;let U=A.u[pl.k];
+  if(pl.isNew){if(!U)U=A.u[pl.k]={son:0,s:{}};U.s[pl.ver]={t:TODAY,by:S.me,z:pl.z.map(x=>x.slice()),bas:0};U.son=pl.ver;L('Form: '+pl.code+' sürümü oluştu ('+pl.z.length+' ürün'+(pl.hasOld?', ürün listesi değişti':'')+')','form')}
+  const s=U.s[pl.ver];s.bas=(s.bas||0)+1;s.son=TODAY;L('Boş form basıldı: '+pl.code,'form');save()}
+const atfTpl=(k,ver)=>{try{const U=S.formAyar.atf.u[k];return U&&U.s&&U.s[ver]||null}catch(e){return null}};
+/* yerleşim: iki sütun, kategori başlıklı, gerekirse 2-3 sayfa. Okuyucu aynı fonksiyonu kullanır (mm cinsinden, A4 210x297). */
+function atfLayout(z){const A=ATF,nU=z.length?4:10,LAST=A.SY-4-A.NM-4-(A.HB+nU*A.UP)-4;
+  const fill=(from,cap,nc)=>{const cols=[[],[]];let idx=from;
+    for(let c=0;c<2;c++){let r=0;while(idx<z.length){const it=z[idx],st=idx===0||it[3]!==z[idx-1][3],hd=st||r===0;if(nc&&hd&&!st)return{cols,n:0,done:false};if(r+(hd?2:1)>cap)break;if(hd){cols[c].push({h:it[3],cont:!st});r++}cols[c].push({i:idx});r++;idx++}}
+    return{cols,n:idx-from,done:idx>=z.length}};
+  const pages=[];let from=0;
+  for(let p=1;p<=3;p++){const top=p===1?A.T1:A.T2,y0=top+A.HB;let pg=null;
+    if(!z.length)pg={p,top,last:true,cols:[[],[]],pitch:A.RP,tb:A.T1-5};
+    else{const capL=Math.floor((LAST-y0)/A.RP);let f=null,fc=0;for(let cap=1;cap<=capL&&!f;cap++){const t=fill(from,cap);if(t.done){f=t;fc=cap}}
+      if(f&&new Set(z.slice(from).map(x=>x[3])).size>1)for(let cap=fc;cap<=Math.min(capL,fc+4);cap++){const t=fill(from,cap,1);if(t.done){f=t;break}}
+      if(f){const mx=Math.max(f.cols[0].length,f.cols[1].length);const pitch=Math.min(10.5,Math.max(A.RP,(LAST-y0)/mx));pg={p,top,last:true,cols:f.cols,pitch,tb:y0+mx*pitch};from=z.length}
+      else{const capN=Math.floor((A.SY-4-y0)/A.RP);const t=fill(from,capN);if(!t.n)return null;pg={p,top,last:false,cols:t.cols,pitch:A.RP};from+=t.n}}
+    pages.push(pg);if(pg.last)break}
+  if(!pages.length||!pages[pages.length-1].last)return null;
+  pages.forEach(q=>{q.tot=pages.length;if(q.last){q.uy=q.tb+5;q.nu=nU;q.ny=q.uy+A.HB+nU*A.UP+4;q.nh=Math.min(60,A.SY-4-q.ny)}});
+  return pages}
+const atfBx=(x,y,n)=>Array.from({length:n||4},(_,i)=>[x+i*ATF.BP,y,ATF.BW,ATF.BH]);
+const atfDate=(x,y)=>{const r=[];let cx=x;[2,2,4].forEach((n,s)=>{for(let i=0;i<n;i++){r.push([cx,y,ATF.BW,ATF.BH]);cx+=ATF.BP}if(s<2)cx+=5});return r};
+const atfCell=i=>[16+3.75*i,279,3,3];
+function atfBits(ui,ver,pg,tot){const b=[1,ui>>2&1,ui>>1&1,ui&1];for(let i=6;i>=0;i--)b.push(ver>>i&1);b.push(pg>>1&1,pg&1,tot>>1&1,tot&1);b.push(b.slice(1).reduce((a,v)=>a^v,0));return b}
+function atfUnBits(b){if(b.length!==16||b[0]!==1||b.slice(1,15).reduce((a,v)=>a^v,0)!==b[15])return null;const n=(a,c)=>a.slice(0,c).reduce((x,v)=>x*2+v,0);const ui=n(b.slice(1),3),ver=n(b.slice(4),7),pg=n(b.slice(11),2),tot=n(b.slice(13),2);if(ui>5||!ver||!pg||pg>tot||tot>3)return null;return{k:ATF_U[ui].k,ver,page:pg,tot}}
+/* okuyucu için geometri: oran (0-1) cinsinden, mevcut OCR_GEO ile aynı alanlar */
+function atfGeo(z,page){const L=atfLayout(z);if(!L||!L[page-1])return null;const q=L[page-1],A=ATF;const R=r=>[+(r[0]/210).toFixed(5),+(r[1]/297).toFixed(5),+(r[2]/210).toFixed(5),+(r[3]/297).toFixed(5)];
+  const G={cm:{},heads:[],rows:[],cks:[],dates:[],no:atfBx(161.4,21,5).map(R),sig:R([111,A.SY+13.5,79,10])};for(const n in A.CM)G.cm[n]=R(A.CM[n]);
+  if(page===1)G.dates=[atfDate(38,36).map(R),atfDate(128,36).map(R)];
+  q.cols.forEach((col,c)=>{if(col.length)G.heads.push(R([A.CX[c],q.top,A.CW,A.HB]));col.forEach((e,r)=>{if(e.i==null)return;const y=q.top+A.HB+r*q.pitch,it=z[e.i];G.rows.push({n:it[1],id:it[0],u:it[2],o:false,b:atfBx(A.CX[c]+61.8,y+(q.pitch-A.BH)/2).map(R)})})});
+  if(q.last){G.heads.push(R([16,q.uy,178,A.HB]));for(let j=0;j<q.nu;j++)G.rows.push({n:'',o:true,u:'',b:atfBx(168.8,q.uy+A.HB+j*A.UP+(A.UP-A.BH)/2).map(R)})}
+  return{G,tot:L.length}}
+function atfReadId(I,T){const b=[];for(let i=0;i<16;i++){const r=atfCell(i);b.push(ocrInk(I,T,[r[0]/210,r[1]/297,r[2]/210,r[3]/297],10,10,[0.2,0.2]).f>0.5?1:0)}return atfUnBits(b)}
+/* sayfa çizimi (ekran önizleme, yazdırma ve PDF aynı HTML'i kullanır) */
+function atfPageHtml(q,z,c){const A=ATF,r2=v=>Math.round(v*100)/100;let h='';
+  const P=(x,y,w,hh,cl,inner,st)=>{h+=`<div class="${cl||''}" style="left:${r2(x)}mm;top:${r2(y)}mm;width:${r2(w)}mm;height:${r2(hh)}mm${st?';'+st:''}">${inner==null?'':inner}</div>`};
+  const boxes=(x,y,key)=>atfBx(x,y).forEach((b,j)=>{h+=`<div class="afbx" data-fb="${key}.${j}" style="left:${r2(b[0])}mm;top:${r2(b[1])}mm;width:${b[2]}mm;height:${b[3]}mm"></div>`});
+  for(const n in A.CM){const m=A.CM[n];P(m[0],m[1],m[2],m[3],'afcm')}
+  P(16,8,14,14,'afl',ATF_LOGO);P(33,8.4,100,4,'afo','ARI OKULLARI · SATIN ALMA');P(33,12.9,34,.7,'afhr');P(33,14.6,104,7,'aft','Satın Alma Talep Formu');
+  P(33,22.2,104,6,'afb',c.gn?(c.lbl?'Birim: <b>'+esc(c.lbl)+'</b>':'Birim: <i class="afwl"></i>'):esc(c.ub));
+  P(139,8,55,8,'afcode',esc(c.code));P(139,16.5,55,3.6,'afpn','Sayfa '+q.p+'/'+q.tot);P(139,21,21,A.BH,'aflbl r','Form no');atfBx(161.4,21,5).forEach((b,j)=>{h+=`<div class="afbx" data-fb="no.${j}" style="left:${r2(b[0])}mm;top:${b[1]}mm;width:${b[2]}mm;height:${b[3]}mm"></div>`});
+  if(q.p===1){P(16,36,21,A.BH,'aflbl','Form tarihi');atfDate(38,36).forEach((b,j)=>{h+=`<div class="afbx" data-fb="d0.${j}" style="left:${r2(b[0])}mm;top:${b[1]}mm;width:${b[2]}mm;height:${b[3]}mm"></div>`});
+    P(102,36,25,A.BH,'aflbl','İhtiyaç tarihi');atfDate(128,36).forEach((b,j)=>{h+=`<div class="afbx" data-fb="d1.${j}" style="left:${r2(b[0])}mm;top:${b[1]}mm;width:${b[2]}mm;height:${b[3]}mm"></div>`});
+    [38,128].forEach(x0=>[[x0+2*A.BP-.4,5.4],[x0+4*A.BP+5-.4,5.4]].forEach(s=>P(s[0],36,s[1],A.BH,'afsl c','/')));
+    P(16,46,178,15.5,'afhow','<b>Nasıl doldurulur?</b> İstediğin ürünün miktarını kutulara <u>sağdan başlayarak</u> yaz, her kutuya <u>tek rakam</u>. Örnek: 120 kg → <span style="white-space:nowrap"><i class="afex"></i><i class="afex">1</i><i class="afex">2</i><i class="afex">0</i></span> İstemediğin ürünü boş bırak, çizgi çekme. Listede olmayan ürünü en alttaki boş satırlara yaz. <b>Birim sorumlusu imzası olmayan form sistemde otomatik reddedilir.</b>')}
+  q.cols.forEach((col,ci)=>{if(!col.length)return;const x=A.CX[ci];P(x,q.top,A.CW,A.HB,'afth');P(x+7,q.top,40,A.HB,'afhx','Ürün');P(x+47.5,q.top,12,A.HB,'afhx c','Birim');P(x+61.8,q.top,25.2,A.HB,'afhx c','Miktar');
+    col.forEach((e,r)=>{const y=q.top+A.HB+r*q.pitch;
+      if(e.i==null){P(x,y,A.CW,q.pitch,'afcat',esc(String(e.h).toLocaleUpperCase('tr'))+(e.cont?' (devam)':''));return}
+      const it=z[e.i];P(x,y,7,q.pitch,'afno',String(e.i+1).padStart(2,'0'));P(x+7,y,40,q.pitch,'afnm',esc(it[1]));P(x+47.5,y,12,q.pitch,'afbr c',esc(it[2]));boxes(x+61.8,y+(q.pitch-A.BH)/2,'i'+e.i);P(x,y+q.pitch-.2,A.CW,.2,'afrl')})});
+  if(q.last){P(16,q.uy,178,A.HB,'afth');P(23,q.uy,100,A.HB,'afhx','Listede olmayan ürün (adını yaz)');P(128,q.uy,32,A.HB,'afhx c','Birim');P(168.8,q.uy,25.2,A.HB,'afhx c','Miktar');
+    for(let j=0;j<q.nu;j++){const y=q.uy+A.HB+j*A.UP;P(16,y,7,A.UP,'afno',String(z.length+1+j).padStart(2,'0'));P(23,y+A.UP-1.1,100,.25,'afln');P(128,y+A.UP-1.1,32,.25,'afln');boxes(168.8,y+(A.UP-A.BH)/2,'o'+j)}
+    P(16,q.ny,178,q.nh,'afnot','<b>Not</b>');for(let yy=q.ny+9;yy<q.ny+q.nh-1;yy+=8)P(19,yy,172,.2,'afln')}
+  [[16,'Talep eden',0],[107,'Birim sorumlusu onayı <em>(zorunlu)</em>',1]].forEach(s=>{const x=s[0];P(x,A.SY,87,27,'afsg'+(s[2]?' hv':''));P(x+3,A.SY+1.1,81,4,'afsgt',s[1]);P(x+3,A.SY+10.5,81,.3,'afln dk');P(x+3,A.SY+10.9,30,2.6,'afsm','Ad soyad');P(x+3,A.SY+23.5,81,.3,'afln dk');P(x+3,A.SY+23.9,30,2.6,'afsm','İmza')});
+  atfBits(atfUnits(c.k),c.ver,q.p,q.tot).forEach((b,i)=>{const r=atfCell(i);P(r[0],r[1],r[2],r[3],'afcell'+(b?' on':''))});P(78,278.7,70,3.6,'afidl','Form kimliği · bu kutucukları kapatma');
+  P(16,286.2,178,4,'aff','Bu form sisteme fotoğrafı çekilerek yüklenir. Köşelerdeki siyah kareleri kapatma, kâğıdı katlama. · '+esc(c.code)+' · Sayfa '+q.p+'/'+q.tot);
+  return`<div class="afpg">${h}</div>`}
+const atfUnits=k=>ATF_U.findIndex(u=>u.k===k);
+const atfCmFr=()=>{const o={};for(const n in ATF.CM){const r=ATF.CM[n];o[n]=[r[0]/210,r[1]/297,r[2]/210,r[3]/297]}return o};
+function atfMpPrev(res){const m=TMP.atfMp;return m&&res.kod&&m.kod===res.kod&&!m.got.includes(res.page)?cleanRows(NR):[]}
+function atfMulti(res){if(!res.total||res.total<2){TMP.atfMp=null;return null}const m=TMP.atfMp;if(m&&m.kod===res.kod&&!m.got.includes(res.page)){m.got.push(res.page);return{prev:NR.filter(k=>(k.u||k.ad)&&num(k.q)>0)}}TMP.atfMp={kod:res.kod,total:res.total,got:[res.page]};return null}
+const atfMpMsg=res=>{if(!res.total||res.total<2)return'';const m=TMP.atfMp,n=m?m.got.length:1;return`<small>Sayfa ${res.page}/${res.total} okundu. ${n<res.total?'Formun diğer sayfasını da yükle, kalemler eklenir.':'Formun tüm sayfaları okundu.'}</small>`};
+let AFP=null;
+function atfPages(pl,lbl){const L=atfLayout(pl.z);if(!L)return null;const u=atfUnit(pl.k);return L.map(q=>atfPageHtml(q,pl.z,{code:pl.code,k:pl.k,ver:pl.ver,ub:u.ad,gn:pl.k==='GN',lbl:lbl||''}))}
+function atfScale(){const el=document.getElementById('zpr');if(!el||el.hidden)return;el.style.setProperty('--afk',Math.min(1,Math.max(.3,(el.clientWidth-24)/794)).toFixed(4))}
+window.addEventListener('resize',atfScale);
+function atfShow(k,o){o=o||{};if(!atfOn())return toast('Standart talep formu pasif. Admin → Form ayarları bölümünden açılır.',1);if(!atfUnit(k))return;
+  const pl=atfPlan(k);const pages=atfPages(pl,o.lbl);if(!pages)return toast('Ürün sayısı bir forma sığmıyor (en çok 3 sayfa). Katalogda bu birimin ürünlerini azalt.',1);
+  AFP={pl,lbl:o.lbl||'',pages};ZPR=null;let el=document.getElementById('zpr');if(!el){el=document.createElement('div');el.id='zpr';el.className='zpr';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.hidden=true;document.body.appendChild(el)}
+  closeM();const u=atfUnit(k);
+  const info=pl.isNew?(pl.hasOld?`Ürün listesi değişti. Basınca <b>yeni sürüm</b> oluşur: <b>${esc(pl.code)}</b>.`:`İlk basım. Form kodu <b>${esc(pl.code)}</b> olarak kaydedilir.`):`Güncel sürüm <b>${esc(pl.code)}</b>.`;
+  el.innerHTML=`<div class="zbar"><span class="zbt">Satın alma talep formu · ${esc(o.lbl||u.ad)}</span>${B('Yazdır','atfPrintDo','','pri')}${B('PDF indir','atfPdf')}${B('Kapat','zmPrintClose')}</div><div class="afinfo">${info} ${pl.z.length} ürün, ${pages.length} sayfa. Siyah kareleri ve kutuları kapatmadan yazdır.</div><div class="afwrap">${pages.map(p=>`<div class="afsc">${p}</div>`).join('')}</div>`;
+  el.hidden=false;el.scrollTop=0;document.body.classList.add('zshow');atfScale()}
+ACT.atfOpen=k=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);atfShow(k)};
+ACT.atfMine=()=>{const b=me().birim,u=atfUnitOf(b);atfShow(u.k,{lbl:u.k==='GN'?b:''})};
+const atfBtn=()=>atfOn()?B('Boş form yazdır','atfMine'):'';
+function atfRoot(){let r=document.getElementById('afpr');if(!r){r=document.createElement('div');r.id='afpr';document.body.appendChild(r)}return r}
+ACT.atfPrintDo=()=>{if(!AFP)return;atfCommit(AFP.pl);const r=atfRoot();r.innerHTML=AFP.pages.join('');const st=document.createElement('style');st.id='afpage';st.textContent='@media print{@page{size:A4;margin:0}}';document.head.appendChild(st);document.body.classList.add('afprn');
+  const back=()=>{document.body.classList.remove('afprn');r.innerHTML='';st.remove()};window.addEventListener('afterprint',back,{once:true});try{window.print()}catch(e){back();toast('Yazdırma açılamadı',1)}
+  AFP.pl=atfPlan(AFP.pl.k)};
+ACT.atfPdf=async()=>{if(!AFP)return;if(!window.html2canvas||!window.jspdf){toast('PDF aracı yüklenemedi (internet gerekli). "Yazdır" ile yazıcıdan ya da PDF olarak kaydet.',1);return}
+  toast('PDF hazırlanıyor…');const d=AFP;atfCommit(d.pl);const w=document.createElement('div');w.className='afpdfw';w.innerHTML=d.pages.join('');document.body.appendChild(w);
+  try{const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'pt',format:'a4'});const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();const pgs=[...w.querySelectorAll('.afpg')];
+    for(let i=0;i<pgs.length;i++){const c=await html2canvas(pgs[i],{scale:2.5,backgroundColor:'#ffffff'});if(i)pdf.addPage();pdf.addImage(c.toDataURL('image/jpeg',0.93),'JPEG',0,0,pw,ph)}
+    await saveFile(d.pl.code.toLowerCase()+'-bos-form.pdf',pdf.output('blob'));AFP.pl=atfPlan(d.pl.k)}catch(e){toast('PDF oluşturulamadı: '+e.message,1)}finally{w.remove()}};
+/* admin: Form ayarları bölümündeki ATF kartı */
+function atfAdmin(){atfInit();const a=S.formAyar.formlar.find(f=>f.kod==='ATF');if(!a)return'';
+  if(a.aktif===false)return`<div class="admh"><h2 style="font-size:17px">Satın alma talep formu (ATF)</h2></div><div class="card empty">${ico('list',28)}<b>ATF pasif.</b><span>Yukarıdan "Düzenle" ile aktif edince form hazırlanabilir. Eski YTF / KTF / GTF formları okunmaya devam eder.</span></div>`;
+  return`<div class="admh"><h2 style="font-size:17px">Satın alma talep formu (ATF): boş form hazırla</h2></div><div class="card flush">${atfAvail().map(u=>{const pl=atfPlan(u.k),U=S.formAyar.atf.u[u.k];const vs=U?Object.keys(U.s).map(Number).sort((x,y)=>y-x).map(v=>'S'+v).join(', '):'';
+    return`<div class="admr"><div class="admrh"><span class="pkt"><b>${esc(u.ad)}</b><small>${U?esc(atfCode(u.k,U.son))+' · son sürüm':'Henüz basılmadı'} · şimdi ${pl.z.length} ürün${vs?' · sürümler: '+esc(vs):''}</small></span>${pl.isNew&&U?chip('Katalog değişti: yeni sürüm olur','wait'):''}</div><div class="admra">${B('Form hazırla','atfOpen',u.k,'sm')}</div></div>`}).join('')}</div><p class="muted small">Form ürünleri katalogdan gelir (kantin / yemekhane / depo yerine göre). Ürün kartında "Çıktığı form(lar)" altında ATF-K1, ATF-Y2 gibi işaretlenirse ürün sadece işaretli formlarda çıkar. Ürün listesi değişince bir sonraki basımda sürüm kendiliğinden artar; eski sürümle doldurulmuş form yine doğru okunur. Genel formda katalog ürünü yoktur, sadece ATF-GN işaretlenenler ve boş satırlar çıkar.</p>`}
 
 /* ---- bir sonraki turda doldurulacak bölümler ---- */
 const admMenu=()=>admSoon('Yemekhane saatleri ve menü','Yemekhane saatleri ve aylık menü girişi burada olacak.');
