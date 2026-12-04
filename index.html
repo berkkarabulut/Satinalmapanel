@@ -948,7 +948,7 @@ html{scroll-padding-top:64px}
 #bnav button,#bnav button span{font-size:13px;font-weight:600}
 #bnav .ico{width:24px;height:24px}
 #bnav .dot{font-size:13px;line-height:17px;top:4px}
-.toast{bottom:calc(var(--m-bot) + 20px + env(safe-area-inset-bottom,0px))}
+.toast{top:auto;bottom:calc(var(--m-bot) + 20px + env(safe-area-inset-bottom,0px));height:auto;max-height:40vh}
 /* sayfa kabuğu */
 main{padding:10px var(--m-pad) calc(var(--m-bot) + env(safe-area-inset-bottom,0px) + 28px)!important}
 main:has(.fab){padding-bottom:calc(var(--m-bot) + env(safe-area-inset-bottom,0px) + 84px)!important}
