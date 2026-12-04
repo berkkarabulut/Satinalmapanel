@@ -1914,7 +1914,7 @@ const ocrNorm=t=>String(t||'').toLocaleLowerCase('tr').replace(/[^a-zçğıöş�
 async function ocrOffline(url,atfOnly){
  const I=await ocrLoad(url);const b=ocrBin(I);const c=ocrCorners(I,b);if(!c)return{err:'Formun köşelerindeki siyah kareler bulunamadı. Kâğıdın tamamı görünecek şekilde, düz ve aydınlık çek.'};
  let best=null,aid=null;{const ctr=q=>[q[0]+q[2]/2,q[1]+q[3]/2],cm=atfCmFr();const T0=ocrHomog([ctr(cm.tl),ctr(cm.tr),ctr(cm.bl),ctr(cm.br)],[[c.tl.x,c.tl.y],[c.tr.x,c.tr.y],[c.bl.x,c.bl.y],[c.br.x,c.br.y]]);
-  aid=atfReadId(I,T0);if(aid){const tp=atfTpl(aid.k,aid.ver);if(!tp)return{err:'Bu form ('+atfCode(aid.k,aid.ver)+') bu panelde kayıtlı değil. Formu bu panelden yeniden bas ya da kalemleri elle gir.'};const gg=atfGeo(tp.z,aid.page);
+  aid=atfReadId(I,T0);if(aid){if(!atfTpl(aid.k,aid.ver)&&aid.ver===1){const pl0=atfPlan(aid.k);if(pl0.isNew&&pl0.ver===1){atfInit();const A0=S.formAyar.atf;A0.u[aid.k]={son:1,s:{1:{t:TODAY,by:S.me,z:pl0.z.map(x=>x.slice()),bas:0}}};L('Form: '+pl0.code+' sürümü dışarıda basılmış formdan kaydedildi','form');save()}}const tp=atfTpl(aid.k,aid.ver);if(!tp)return{err:'Bu form ('+atfCode(aid.k,aid.ver)+') bu panelde kayıtlı değil. Formu bu panelden yeniden bas ya da kalemleri elle gir.'};const gg=atfGeo(tp.z,aid.page);
    if(gg){let sc=0,n=0;for(const h of gg.G.heads){const s=ocrSamp(I,T0,h,40,3,[0.01,0.25]);const p=ocrPaper(I,T0,[h[0],h[1]-0.03,h[2],0.02]);for(const v of s){sc+=v<p*0.55?1:0;n++}}sc/=n;if(sc>=0.6)best={k:'ATF',G:gg.G,T:T0,sc,aid}}}}
  if(atfOnly&&!best)return null;
  if(!best)for(const k in OCR_GEO){const G=OCR_GEO[k];const ctr=q=>[q[0]+q[2]/2,q[1]+q[3]/2];const T=ocrHomog([ctr(G.cm.tl),ctr(G.cm.tr),ctr(G.cm.bl),ctr(G.cm.br)],[[c.tl.x,c.tl.y],[c.tr.x,c.tr.y],[c.bl.x,c.bl.y],[c.br.x,c.br.y]]);
