@@ -1551,6 +1551,166 @@ button.ymgp{cursor:pointer}button.ymgp::after{content:"";position:absolute;inset
 .yqn{font-size:8pt;margin:1.5mm 0 0;color:#3d3a31}
 .yqsg{display:grid;gap:6mm;margin-top:5mm}.yqsg>div{border-top:.3mm solid #1f1d17;padding-top:.8mm;text-align:center;line-height:1.15}.yqsg b{display:block;font-size:8.5pt}.yqsg span{font-size:8pt;color:#3d3a31}
 @media print{body.zprn .zsheet.zl{zoom:1!important;width:auto}body.zprn .yqpg{margin:0;box-shadow:none;break-after:page;page-break-after:always}body.zprn .yqpg:last-child{break-after:auto;page-break-after:auto}}
+/* ===== ADIM ADIM (Faz 1): tek ekran iskeleti, master-detail, sihirbaz, sebep penceresi, sonuç ===== */
+.tpg{--tpTop:60px;--tpBot:0px;box-sizing:border-box;height:calc(100vh - var(--tpTop) - var(--tpBot));height:calc(100dvh - var(--tpTop) - var(--tpBot));display:flex;flex-direction:column;min-height:0;padding:12px clamp(12px,2vw,24px) 10px;overflow:hidden}
+main:has(>.tpg){padding:0!important;max-width:none!important}
+main:has(>.tpg) .demo{display:none}
+main>.tpg .empty{padding:24px 12px}
+@media(max-width:820px){.tpg:not(.det){--tpBot:calc(68px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:768px){.tpg{--tpTop:52px;padding:8px 12px 0}.tpg:not(.det){--tpBot:calc(64px + env(safe-area-inset-bottom,0px))}}
+@media(max-width:820px){body:has(.tpg.det) #bnav{display:none}.tpg.det{padding-bottom:0}}
+/* master-detail */
+.tpg.md{display:grid;grid-template-columns:minmax(300px,380px) minmax(0,1fr);gap:14px}
+.tpg.md>section{min-height:0;min-width:0;display:flex;flex-direction:column}
+.mdl{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 12px 6px;box-shadow:var(--shadow)}
+.mdd{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+@media(max-width:820px){.tpg.md{display:flex}.tpg.md.det .mdd{border:0;box-shadow:none;border-radius:0;background:transparent}.tpg.md:not(.det) .mdl{border:0;box-shadow:none;background:transparent;padding:0}.tpg.md .mdd{flex:1}}
+.tph{display:flex;align-items:center;justify-content:space-between;gap:8px;flex:none;margin-bottom:8px;flex-wrap:wrap}
+.tph .btns{order:3;flex-basis:100%;justify-content:flex-start}.tph>.btn{order:2}
+@media(max-width:820px){.tph{flex-wrap:nowrap}.tph .btns{order:2;flex-basis:auto;margin-left:auto}.tph>.btn{order:3}}
+.tph h1{margin:0;font-size:22px;line-height:1.2;flex:1;min-width:0}.tph .btn{white-space:nowrap}
+.tph .btns{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+.tph .btn{min-height:44px}
+.tph .btn.pri{white-space:nowrap}
+.tph .tphelp{width:44px;padding:0;justify-content:center;font-weight:700}
+.tph .expb{display:flex;gap:6px;margin:0}
+@media(max-width:820px){.tph .expb .btn{font-size:0;gap:0;padding:0;width:44px;justify-content:center}.tph .expb .btn .ico{margin:0}.tph .btns .btn:not(.pri):not(.expb .btn):not(.tphelp){display:none}}
+.tchips{display:flex;gap:6px;overflow-x:auto;flex:none;padding:0 0 8px;scrollbar-width:none;margin:0}
+.tchips::-webkit-scrollbar{display:none}
+.tchips button{flex:none;font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;min-height:40px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.tchips button i{font-style:normal;font-size:13px;color:var(--mute)}
+.tchips button[aria-pressed=true]{background:var(--char);color:#f3d36b;border-color:var(--char)}.tchips button[aria-pressed=true] i{color:#f3d36b}
+.tsr{display:flex;align-items:center;gap:10px;flex:none;margin-bottom:6px}.tsr .srch{flex:1;min-width:0;min-height:44px}
+.tlist{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;margin:0 -4px;padding:0 4px 6px}
+.tgh{position:sticky;top:0;z-index:1;background:var(--card);font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);padding:8px 4px 4px}
+@media(max-width:820px){.tpg.md:not(.det) .tgh{background:var(--bg)}.tpg.md:not(.det) .tlist .trow{background:var(--card)}}
+.trow{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;width:100%;padding:10px 12px;min-height:56px;border:1px solid var(--line);border-radius:14px;margin:0 0 6px;cursor:pointer;background:var(--card)}
+.trow:hover{background:var(--panel)}.trow.sel{border-color:var(--honey);box-shadow:0 0 0 2px var(--honeysoft);background:var(--brand2)}
+.trow:focus-visible{outline:2px solid var(--honey);outline-offset:2px}
+.trm{min-width:0;display:flex;flex-direction:column}.trm b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}.trm small{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trs{display:flex;flex-direction:column;align-items:flex-end;gap:2px;text-align:right}.trs small{font-size:12px;color:var(--mute)}.trs .you{color:var(--brand)}
+.tra{grid-column:1/-1;font-weight:700;font-size:14px;text-align:right}
+@media(max-width:600px){.trow{grid-template-columns:minmax(0,1fr)}.trs{align-items:flex-start;flex-direction:row;flex-wrap:wrap;gap:4px 8px;text-align:left}.tra{text-align:left}}
+@media(max-width:820px){.tra{grid-column:auto}}
+.mdempty{margin:auto}
+/* detay (tek ekran) */
+.tpd{display:flex;flex-direction:column;min-height:0;flex:1;padding:12px 14px 0;min-width:0}
+@media(max-width:820px){.tpd{padding:0}}
+.tpback{flex:none;min-height:40px;margin:0 0 2px}
+.tpdh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex:none}
+.tpdt{min-width:0}.tpdt small{color:var(--mute);font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tpdt h1{margin:0;font-size:20px;line-height:1.25;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tpdt .chips{display:flex;gap:4px 6px;flex-wrap:wrap;margin-top:4px}
+.tpdr{text-align:right;flex:none}.tpdr small{display:block;color:var(--mute);font-size:12px}.tpdr b{font-size:18px;white-space:nowrap}.tpdr b.nop{color:var(--mute);font-weight:500}
+.tpd .stseg{flex:none;margin:8px 0 4px}.tpd .stseg b{font-size:13px;margin-top:4px;font-weight:600}
+.tptabs{display:flex;gap:4px;overflow-x:auto;flex:none;border-bottom:1px solid var(--line);margin:6px 0 0;scrollbar-width:none}
+.tptabs::-webkit-scrollbar{display:none}
+.tptabs button{all:unset;box-sizing:border-box;flex:none;padding:0 12px;min-height:44px;display:inline-flex;align-items:center;font-size:14px;font-weight:600;color:var(--mute);border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tptabs button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--honey)}
+.tptabs button:focus-visible{outline:2px solid var(--honey);outline-offset:-2px}
+.tpb{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:12px 2px 12px}
+.tpp[hidden],.wzp[hidden]{display:none}
+.tpf{flex:none;display:flex;gap:8px;justify-content:flex-end;flex-wrap:nowrap;padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--card)}
+.tpf .btn{min-height:48px;justify-content:center;white-space:nowrap}
+.tpf .btn.pri{flex:1 1 auto}
+@media(max-width:820px){.tpf{position:relative;margin:0 -12px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}.tpf .btn{flex:1 1 0;padding-inline:8px}.tpf .btn.pri{flex:2 1 0}}
+.tpg.tpw .tpf,.tpg:not(.det):not(.md) .tpf{margin:0 -12px;padding-inline:12px;background:var(--bg)}
+.wzf{display:contents}
+.ptt{margin:0 0 4px;font-size:18px}.pds{margin:0 0 10px;color:var(--mute);font-size:14px}
+.mfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 14px;margin:0 0 10px}
+.mfacts>div{min-width:0}.mfacts dt{font-size:12px;color:var(--mute)}.mfacts dd{margin:0;font-weight:600;font-size:14px;overflow-wrap:anywhere}
+.kmini{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.km{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line);align-items:center;font-size:14px}
+.km:last-child{border-bottom:0}.km b{display:block;overflow:hidden;text-overflow:ellipsis}.km small{display:block;color:var(--mute);font-size:12px}.kmq{white-space:nowrap;color:var(--mute)}.kma{font-weight:700;white-space:nowrap}
+.irk{display:flex;flex-direction:column;gap:6px}
+.irkr{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.irkr.flag{border-color:var(--honey);background:var(--brand2)}.irkr small{display:block;color:var(--mute);font-size:12px}.irkr input{min-height:44px;text-align:right}
+/* sihirbaz */
+.wzbar{margin:0 0 10px}
+.wzbar .segs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px}
+.wzbar .segs i{display:block;height:6px;border-radius:3px;background:var(--line)}.wzbar .segs i.done,.wzbar .segs i.cur{background:var(--honey)}.wzbar .segs i.cur{box-shadow:0 0 0 2px var(--honeysoft)}
+.wzbar b{display:flex;gap:10px;margin-top:6px;font-size:13px;font-weight:500;color:var(--mute);white-space:nowrap;overflow:hidden}
+.wzbar b span.cur{color:var(--ink);font-weight:700}
+.wzbar b span:not(.cur){overflow:hidden;text-overflow:ellipsis}
+.otabs{display:flex;gap:6px;overflow-x:auto;margin:0 0 10px;scrollbar-width:none;align-items:center}
+.otabs::-webkit-scrollbar{display:none}
+.otabs button{flex:none;font:inherit;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 14px;min-height:44px;cursor:pointer;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.otabs button[aria-pressed=true]{background:var(--char);color:#f3d36b;border-color:var(--char)}
+.otabs #tkAddB{border-style:dashed}
+.offers.pg .offer:not(.cur){display:none}
+.tpick{display:flex;flex-direction:column;gap:6px;margin:0 0 12px}
+.tpk{all:unset;box-sizing:border-box;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;min-height:48px;cursor:pointer}
+.tpk b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tpk span{font-weight:700}.tpk i{font-style:normal;font-size:12px;background:var(--okbg);color:var(--okink);border-radius:99px;padding:2px 8px}
+.tpk[aria-pressed=true]{border-color:var(--honey);background:var(--brand2);box-shadow:0 0 0 2px var(--honeysoft)}
+/* sihirbaz penceresi (yeni talep) */
+#modal.wiz{place-items:end center}
+#modal.wiz .mbox{width:100%;height:92vh;height:92dvh;max-height:92dvh}
+#modal.wiz .mb{flex:1;min-height:0}
+@media(min-width:821px){#modal.wiz{place-items:center}#modal.wiz .mbox{width:min(720px,100%);height:min(680px,92dvh);border-radius:20px}}
+@media(max-width:820px){#modal.wiz .mbox{height:100dvh;max-height:100dvh;border-radius:0}}
+/* sebep penceresi */
+#modal.sebep,#modal.sonuc{place-items:center;padding:14px}
+#modal.sebep .mbox,#modal.sonuc .mbox{width:min(460px,100%);height:auto;max-height:90dvh;border-radius:20px}
+@media(max-width:820px){#modal.sebep,#modal.sonuc{place-items:end center;padding:0}#modal.sebep .mbox,#modal.sonuc .mbox{width:100%;border-radius:20px 20px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}}
+.sba{margin:0 0 10px;color:var(--mute);font-size:14px}
+.sbc{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.sbchip{font:inherit;font-size:15px;font-weight:600;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer}
+.sbchip[aria-pressed=true]{background:var(--char);color:#f3d36b;border-color:var(--char)}
+.sbn textarea{width:100%;min-height:80px}.sbadd{margin-top:2px}.sbek{margin-top:12px}
+#modal.sebep .mf .btn,#modal.sonuc .mf .btn{flex:1 1 40%}
+#modal.sebep .mf .btn:not(.danger):not(.pri),#modal.sonuc .mf .btn:not(.pri){background:var(--card)}
+.sno{text-align:center;padding:6px 0 2px}.sno h3{margin:8px 0 4px;font-size:20px}.sno p{margin:4px 0;color:var(--mute)}.sno .snb{font-size:14px;color:var(--ink)}.sno .snb .ico{vertical-align:-3px;color:var(--brand)}
+.snh{display:inline-grid;place-items:center;width:56px;height:52px;background:var(--gold);color:#2a2720;clip-path:var(--hex)}
+#modal.sonuc .mbox::before,#modal.sebep .mbox::before{display:none}
+@media(max-width:820px){#modal.sonuc .mbox::before,#modal.sebep .mbox::before{display:block}}
+
+.tpg.tpw{max-width:860px}
+.mdl .tph .btn{padding:6px 10px;font-size:14px;flex:none}.mdl .tph .btns{gap:4px;flex-wrap:wrap}
+.mdl .tph .expb .btn{padding:6px 10px}
+/* ===== Faz 1 düzeltmeleri ===== */
+@keyframes risef{from{opacity:0}}
+main.enter>.tpg{animation:risef .3s ease-out both}
+.tpb,.tpg,.wzps{position:relative}
+.sno .snb{display:flex;align-items:center;justify-content:center;gap:6px;text-align:left}
+[hidden]{display:none!important}
+.tph{flex-wrap:nowrap!important}
+.tph h1{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tph>.btn{order:0!important;flex:none}
+.tph .tphx{font-size:20px;line-height:1;letter-spacing:1px;padding-bottom:6px}
+.tchips{flex-wrap:wrap;overflow:visible;gap:6px}
+.tchips button{min-height:36px;padding:4px 11px;font-size:14px}
+@media(max-width:820px){.tchips{gap:5px}.tchips button{min-height:34px;padding:3px 10px;font-size:13px}.tchips button i{font-size:12px}}
+.wzf .btn.pri{background:linear-gradient(180deg,#f7d96f,#e3bd4a)!important;color:#2a2720!important;border:0;box-shadow:0 3px 0 #a9801c;font-weight:700}
+.wzf .btn.pri:hover{filter:brightness(1.05);background:linear-gradient(180deg,#f9e083,#ecc659)!important;color:#2a2720!important}
+.wzf .btn.pri:active{transform:translateY(2px);box-shadow:0 1px 0 #a9801c}
+.wzf .btn.pri .ico{color:#2a2720}
+.wzf .btn:not(.pri){background:var(--card);color:var(--ink);border:1.5px solid var(--line)}
+.inv,input.inv,select.inv,textarea.inv{border-color:#c2362b!important;box-shadow:0 0 0 2px rgb(194 54 43/.18)!important}
+label.fbtn.inv{border-color:#c2362b!important;color:#c2362b}
+.ferr{color:#b3261e;font-size:13px;font-weight:600;margin:4px 0 0;line-height:1.3}
+:root[data-ari=dark] .ferr{color:#ff9b86}:root[data-ari=dark] .inv{border-color:#ff7a66!important}
+.cfm{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:14px}
+.cfm .cbg{position:absolute;inset:0;background:rgb(20 17 10/.55)}
+.cfm .cbx{position:relative;background:var(--card);color:var(--ink);border-radius:18px;width:min(400px,100%);padding:18px 18px 14px;box-shadow:0 20px 60px rgb(0 0 0/.35);border-top:4px solid var(--honey)}
+.cfm .cbx h3{margin:0 0 6px;font-size:19px}.cfm .cbx p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.cfm .cbf{display:flex;gap:8px}.cfm .cbf .btn{flex:1;min-height:48px;justify-content:center}
+@media(max-width:820px){.cfm{place-items:end center;padding:0}.cfm .cbx{width:100%;border-radius:20px 20px 0 0;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
+.toast .tact{font:inherit;font-weight:700;margin-left:14px;border:0;background:rgb(255 255 255/.16);color:#f3d36b;border-radius:8px;padding:6px 12px;min-height:36px;cursor:pointer}
+.toast{max-width:min(92vw,460px)}
+.tpn{font-style:normal;font-size:11px;font-weight:700;min-width:18px;height:18px;line-height:18px;text-align:center;border-radius:9px;background:var(--honeysoft);color:var(--ink);margin-left:5px;padding:0 5px}
+.tptabs[data-more]{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}
+@media(max-width:600px){.tptabs{gap:0}.tptabs button{padding:0 8px;font-size:13px;flex:1 0 auto;justify-content:center}.tpn{margin-left:4px}}
+@media(max-width:430px){.tptabs button{padding:0 5px;font-size:12.5px}.tpn{margin-left:3px;min-width:16px;height:16px;line-height:16px;font-size:10.5px;padding:0 4px}}
+.cmpc{display:none}
+@media(max-width:820px){.cmpt{display:none}.cmpc{display:flex;flex-direction:column;gap:10px}.tpick{display:none}
+ .cc{border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;background:var(--card);cursor:pointer;text-align:left}
+ .cc.best{border-color:var(--honey)}.cc[aria-pressed=true]{background:var(--brand2);box-shadow:0 0 0 2px var(--honeysoft);border-color:var(--honey)}
+ .cc .cch{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.cc .cch b{font-size:16px;flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+ .cc .cct{display:flex;justify-content:space-between;align-items:baseline;margin:6px 0 4px}.cc .cct small{color:var(--mute);font-size:12px}.cc .cct b{font-size:20px}
+ .cc .ccd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 12px;margin:0 0 6px}.cc .ccd div{min-width:0}.cc .ccd dt{font-size:12px;color:var(--mute)}.cc .ccd dd{margin:0;font-weight:600;font-size:14px}
+ .cc .cci{list-style:none;margin:0;padding:6px 0 0;border-top:1px solid var(--line)}.cc .cci li{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:2px 0}.cc .cci li span{min-width:0;overflow-wrap:anywhere;color:var(--mute)}.cc .cci li b{white-space:nowrap}}
+@media(max-width:820px){.ocr .ocrh small{display:block;font-size:12.5px;line-height:1.35}.ocr .ocrh{margin-bottom:8px}.ocr>.btns{display:flex}.ocr>.btns .btn{width:100%;justify-content:center;min-height:44px;margin:0;position:static}}
+@media(min-width:821px){.ocr .btns .btn,.ocr .btns label.btn{min-height:44px}.ocrdemo .btns .btn{min-height:44px}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2101,17 +2261,18 @@ function render(){
   $('#nav').classList.remove('open');
   {const mn=$('#main'),k=r+'|'+S.me;if(render.k!==k){render.k=k;mn.classList.remove('enter');void mn.offsetWidth;mn.classList.add('enter')}}
   if(document.getElementById('tkCmp'))tkLive();
-  if(expData(r)){const bar=`<div class="btns expb"><button type="button" class="btn sm" data-act="expX">${ico('dl',16)} Excel</button><button type="button" class="btn sm" data-act="expP">${ico('dl',16)} PDF</button></div>`;const hd=$('#main .head');if(hd){const rb=hd.querySelector(':scope>.btns');if(rb)rb.insertAdjacentHTML('afterbegin',bar);else hd.insertAdjacentHTML('beforeend',bar)}else $('#main').insertAdjacentHTML('afterbegin',`<div class="expbar">${bar}</div>`)}
+  if(expData(r)&&!document.querySelector('#main .tph [data-act=saExp]')){const bar=`<div class="btns expb"><button type="button" class="btn sm" data-act="expX">${ico('dl',16)} Excel</button><button type="button" class="btn sm" data-act="expP">${ico('dl',16)} PDF</button></div>`;const hd=$('#main .head')||$('#main .tph');if(hd){const rb=hd.querySelector(':scope>.btns');if(rb)rb.insertAdjacentHTML('afterbegin',bar);else hd.insertAdjacentHTML('beforeend',bar)}else if(!$('#main>.tpg'))$('#main').insertAdjacentHTML('afterbegin',`<div class="expbar">${bar}</div>`)}
   for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,q=c;while(q=q.previousElementSibling)i+=q.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?h.textContent:''}
   try{mPost()}catch(e){console.error(e)}
   try{d3Post()}catch(e){console.error(e)}
+  try{wzPost()}catch(e){console.error(e)}
 }
 const notFound=lab=>backBar(lab)+`<div class="card empty">${ico('search',28)}<b>Bu kayıt bulunamadı.</b><span>Silinmiş ya da başka kullanıcıya ait olabilir.</span></div>`;
 function renderNP(){const myN=(S.notif||[]).filter(n=>n.to===S.me).slice(0,30);let g='';const shortT=t=>{t=String(t||'');return /^\d{4}-\d{2}-\d{2}/.test(t)?(t.slice(0,10)===TODAY?'Bugün'+(t.length>=16?' '+t.slice(11,16):''):trD(t.slice(0,10)).replace(/\s\d{4}$/,'')):t};const lst=myN.map(n=>{const gg=String(n.t||'').slice(0,10)===TODAY?'Bugün':'Daha önce';let h='';if(gg!==g){g=gg;h=`<div class="mob ngh">${gg}</div>`}return h+`<button type="button" class="nrow${n.read?'':' un'}" data-act="nOpen" data-id="${esc(n.id)}"><i class="ndot" aria-hidden="true"></i><span>${esc(n.msg)}</span><small><span class="dsk">${esc(trS(n.t))}</span><span class="mob">${esc(shortT(n.t))}</span></small></button>`}).join('');$('#npanel').innerHTML=`<div class="nph"><b>Bildirimler</b>${myN.some(n=>!n.read)?`<button type="button" class="btn sm" data-act="nAll">Tümünü okundu say</button>`:''}</div><div class="npl">${myN.length?lst:emptyS('bell','Yeni bildirim yok','Yeni bir şey olunca burada görünür.','','flat')}</div><p class="npf">Canlıda her bildirim ilgili kişinin e-postasına da gider.</p>`}
-function toast(m,err){const zp=document.getElementById('zpr');if(zp&&!zp.hidden){const zb=zp.querySelector('.zbar');if(zb){let zt=zb.querySelector('.ztoast');if(!zt){zt=document.createElement('div');zt.className='ztoast';zt.setAttribute('role','status');zb.appendChild(zt)}zt.textContent=m;zt.classList.toggle('err',!!err);clearTimeout(toast.zh);toast.zh=setTimeout(()=>{if(zt.parentNode)zt.remove()},err?4500:2800);return}}
-  const t=$('#toast');t.textContent=m;t.className='toast'+(err?' err':'');t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,err?4500:2800)}
-function openM(title,body,foot){$('#modal').classList.remove('sheet');$('#modal').innerHTML=`<div class="mbg" data-act="closeM"></div><div class="mbox" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h3>${esc(title)}</h3><button type="button" class="x" data-act="closeM" aria-label="Kapat">${ico('x',22)}</button></div><div class="mb">${body}</div>${foot?`<div class="mf">${foot}</div>`:''}</div>`;$('#modal').hidden=false}
-function closeM(){const m=$('#modal');if(m&&!m.hidden){m.hidden=true;m.innerHTML='';m.classList.remove('sheet')}}
+function toast(m,err,act){const zp=document.getElementById('zpr');if(zp&&!zp.hidden){const zb=zp.querySelector('.zbar');if(zb){let zt=zb.querySelector('.ztoast');if(!zt){zt=document.createElement('div');zt.className='ztoast';zt.setAttribute('role','status');zb.appendChild(zt)}zt.textContent=m;zt.classList.toggle('err',!!err);clearTimeout(toast.zh);toast.zh=setTimeout(()=>{if(zt.parentNode)zt.remove()},err?4500:2800);return}}
+  const t=$('#toast');t.textContent=m;TOASTACT=null;if(act&&act.fn){TOASTACT=act.fn;const b=document.createElement('button');b.type='button';b.className='tact';b.dataset.act='toastAct';b.textContent=act.label||'Geri al';t.appendChild(b)}t.className='toast'+(err?' err':'');t.hidden=false;clearTimeout(toast.h);toast.h=setTimeout(()=>t.hidden=true,act?5000:err?4500:2800);if(err)try{ferrFor(m)}catch(e){}try{toastPlace(t)}catch(e){}}
+function openM(title,body,foot){if(SBP){const s0=SBP;SBP=null;s0.res(null)}$('#modal').classList.remove('sheet','sebep','wiz','sonuc');$('#modal').innerHTML=`<div class="mbg" data-act="closeM"></div><div class="mbox" role="dialog" aria-modal="true" aria-label="${esc(title)}"><div class="mh"><h3>${esc(title)}</h3><button type="button" class="x" data-act="closeM" aria-label="Kapat">${ico('x',22)}</button></div><div class="mb">${body}</div>${foot?`<div class="mf">${foot}</div>`:''}</div>`;$('#modal').hidden=false}
+function closeM(){const m=$('#modal');if(SBP){const s0=SBP;SBP=null;s0.res(null);if(s0.prev&&!s0.busy&&m){m.innerHTML='';m.className=s0.prev.cls;m.appendChild(s0.prev.fr);m.hidden=false;const dd=s0.prev.dirty;queueMicrotask(()=>{MDIRTY=dd});return}}if(m&&!m.hidden){if(m.classList.contains('wiz')){try{wzDraftClear()}catch(e){}WZD.nr=false}m.hidden=true;m.innerHTML='';m.classList.remove('sheet','sebep','wiz','sonuc')}}
 function closeLb(){const l=$('#lb');if(l&&!l.hidden){l.hidden=true;$('#lbI').removeAttribute('src')}}
 const chip=(t,c)=>`<span class="chip ${c||''}">${esc(t)}</span>`;
 const B=(lab,act,id,cls)=>`<button type="button" class="btn ${cls||''}" data-act="${act}" data-id="${esc(id??'')}">${esc(lab)}</button>`;
@@ -2182,24 +2343,6 @@ function lvTable(arr,act){const own=arr.length&&arr.every(l=>l.u===S.me);const d
   return mob+`<div class="scroll dsk"><table class="stack"><thead><tr><th>Personel</th><th>Tür</th><th>Tarih</th><th class="n">İş günü</th><th>Durum</th><th></th></tr></thead><tbody>${arr.map(l=>`<tr><td>${esc(nm(l.u))}<div class="small muted">${esc(U(l.u).birim)}</div></td><td>${esc(l.tur)}</td><td>${trD(l.a)} – ${trD(l.b)}</td><td class="n">${workdays(l.a,l.b)}</td><td>${chip(LV[l.d],LVC[l.d])}</td><td>${B(act?'İncele':'Detay','lvOpen',l.id,'sm')}</td></tr>`).join('')}</tbody></table></div>`}
 
 const reqBase=()=>{const all=any('satinalma','finans','gm','muhasebe','tesis');return S.reqs.filter(r=>all||(me().birim&&r.birim===me().birim)||r.by===S.me||r.adina===S.me)};
-function kantinReqs(){const q=norm(ui().saQ||'');let arr=S.reqs.filter(r=>r.by===S.me||r.adina===S.me);if(q)arr=arr.filter(r=>norm(r.id+' '+r.acik+' '+r.kal.map(kalAd).join(' ')).includes(q));const cl=x=>CLOSED.includes(x.d)||x.d==='kapandi'?1:0;arr.sort((a,b)=>cl(a)-cl(b)||(a.t<b.t?1:a.t>b.t?-1:0));
-  return head('Taleplerim','Senin açtığın talepler ve şu an kimde olduğu.',atfBtn()+(canNew()?B('+ Yeni talep','saNew','','pri'):''))+`<div class="toolbar"><span class="muted small">${arr.length} talep</span><input type="search" class="srch" id="saQ" value="${esc(ui().saQ||'')}" placeholder="Ara: ürün, talep no" aria-label="Taleplerde ara"></div><div class="card flush">${arr.length?arr.slice(0,40).map(reqRow).join(''):`<div class="empty">${ico('check',26)}<b>Henüz talebin yok.</b></div>`}</div>`}
-function reqListView(key){
-  if(isKan())return kantinReqs();
-  const sb=SUBS.find(x=>x[0]===key);const base=reqBase();const q=norm(ui().saQ||'');
-  let arr=base.filter(r=>sb[2].includes(r.d));if(q)arr=arr.filter(r=>norm(r.id+' '+r.acik+' '+r.birim+' '+r.kal.map(kalAd).join(' ')).includes(q));
-  arr.sort((a,b)=>(canAct(b)-canAct(a))||(a.t<b.t?1:a.t>b.t?-1:0));const mine=arr.filter(r=>canAct(r)&&!CLOSED.includes(r.d)).length;
-  const flow=['Birim ihtiyacını yazar, talep açar.','Birim sorumlusu onaylar (ustalar kâğıtla, satın alma sisteme girer). Ancak bundan sonra "Talepler" listesine düşer.','Satın alma teklif toplar, en uygununu seçer.','Hacı Bey finans onayını kâğıda imzalar, Aykut Bey belgeyi yükleyip sisteme girer. Tutar '+tl(S.ayar.gmLimit)+' ve üstüyse Hacı Bey\'den limit üstü onay da alınır.','Satın alma siparişi verir.','Mal gelince teslim alan kişi irsaliyeyi girer, stok hemen artar.','Satın alma irsaliyeyi fotoğrafla kontrol eder.','Muhasebe faturayı eşleştirir, talep kapanır.'];
-  return `<div class="subnav" aria-label="Talep aşamaları">${SUBS.map(x=>{const n=base.filter(r=>x[2].includes(r.d)).length;return`<button type="button" data-act="nav" data-id="${x[0]}" aria-pressed="${x[0]===key}">${x[0]==='satin'?'Talepler':x[1]} <i>${n}</i></button>`}).join('')}</div>`+
-  head(key==='satin'?'Talepler':sb[1],esc(sb[3])+(mine?` <b>${mine} tanesi seni bekliyor.</b>`:''),atfBtn()+(canNew()?B('+ Yeni talep','saNew','','pri'):''))+
-  (key==='satin'?`<details class="how"><summary>Süreç nasıl işliyor?</summary><ol class="flow">${flow.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`:'')+
-  `<div class="toolbar"><span class="muted small">${arr.length} talep</span><input type="search" class="srch" id="saQ" value="${esc(ui().saQ||'')}" placeholder="Ara: ürün, birim, talep no" aria-label="Taleplerde ara"></div>`+
-  `<div class="card flush">${arr.length?arr.map(reqRow).join(''):`<div class="empty">${ico('check',26)}<b>Bu aşamada talep yok.</b>${q?B('Aramayı temizle','saClr','','sm'):''}</div>`}</div>`;
-}
-VR.satin=()=>reqListView('satin');
-SUBS.slice(1).forEach(x=>{VR[x[0]]=()=>reqListView(x[0])});
-const reqRow=r=>{const n=whoNext(r);const mine=canAct(r)&&!CLOSED.includes(r.d);const c=calc(r);return`<button type="button" class="rrow t2${c?'':' noamt'}" data-act="go" data-id="${esc(r.id)}"><span class="rmain"><b>${esc(r.acik)}</b><small>${esc(r.id)} · ${esc(bAd(r))} · ${r.kal.length} kalem · ${trD(r.t)}</small></span><span class="rst">${r.acil?chip('Siparişsiz','red')+' ':''}${r.kismi?chip('Kısmi geldi','wait')+' ':''}${r.eksik&&r.eksik.some(v=>v>0)?chip('Eksik kapatıldı','wait')+' ':''}${chip(ST[r.d],STC[r.d])}${n?`<small>${mine?'<b class="you">Sırada: sen</b>':'Sırada: '+esc(n.ad+(n.b?' ('+n.b+')':''))}</small>`:''}</span>${c?`<span class="ramt">${tl(c.top)}<small>KDV dahil</small></span>`:'<span class="ramt desk">—</span>'}</button>`};
-
 VR.fiyat=()=>{
   const PM=priceMap();const q=norm(ui().fyQ||'');const d90=addD(TODAY,-90);
   const rows=PAP().map(p=>{const a=PM[p.id]||[];const l=a[a.length-1];const old=a.filter(x=>x.t<=d90).pop()||a[0];const ch=l&&old&&old!==l?(l.f-old.f)/old.f:null;return{p,a,l,old,ch}}).filter(r=>!q||norm(r.p.ad).includes(q)).sort((x,y)=>(y.ch??-9)-(x.ch??-9));
@@ -2333,10 +2476,10 @@ function teklifEditor(r){
   const cards=tk.map((x,j)=>`<div class="offer" id="tkc${j}"${j>=N?' hidden':''}><div class="oh"><span class="onum">${j+1}</span><input id="tk${j}n" list="tkSupList" autocomplete="off" value="${esc(x.td)}" placeholder="Firma adı (yaz, listeden seç)" aria-label="Teklif ${j+1} firma adı"><label class="chk osel"><input type="radio" name="tksec" value="${j}"${r.tek.length&&j===r.sec?' checked':''}> Bunu seç</label></div><div class="suph" id="tk${j}h"></div>
   <div class="otk"><div><label for="tk${j}v">Vade (gün)</label><input id="tk${j}v" inputmode="numeric" value="${esc(x.vade??'')}" placeholder="Örn. 30"></div><div><label for="tk${j}t">Teslim süresi (gün)</label><input id="tk${j}t" inputmode="numeric" value="${esc(x.tes??'')}" placeholder="Örn. 2"></div><div><label for="tk${j}g">Teklif geçerlilik tarihi</label><input type="date" id="tk${j}g" value="${esc(x.gec||'')}"></div><div><label for="tk${j}k">Fiyatlar</label><select id="tk${j}k">${opt('h','KDV hariç',!x.kdvD)}${opt('d','KDV dahil',!!x.kdvD)}</select></div></div>
   ${r.kal.map((k,i)=>`<div class="oline"><div class="on"><b>${esc(kalAd(k))}</b><small>${fmt(k.q,2)} ${esc(kalB(k))}</small></div><label>Birim fiyat<input id="tk${j}f${i}" data-money inputmode="decimal" value="${shown(x,i)}" placeholder="boş = teklif yok"></label><label>İskonto %<input id="tk${j}i${i}" inputmode="decimal" value="${(x.isk||[])[i]||''}" placeholder="0"></label><div class="oout" id="tko${j}_${i}"></div></div>`).join('')}<div class="odoc"><label for="tkd${j}">Teklif belgesi (varsa yükle, isteğe bağlı)</label><input type="file" id="tkd${j}" accept="image/*,application/pdf" data-chg="file"><div id="tkd${j}Pv">${x.belge?docView(x.belge,'Teklif · '+(x.td||'')):''}</div></div><div class="otot" id="tkt${j}"></div><div class="odel"${N<2?' hidden':''}><button type="button" class="btn sm danger" data-act="tkDel" data-id="${j}">Bu teklifi sil</button></div></div>`).join('');
-  return`<details class="mfold mkal" open><summary class="sub">1 · Kalemler ve KDV oranları <span class="muted small">· ${r.kal.length} kalem</span></summary>${kal}</details><h3 class="sub">2 · Teklifler</h3><details class="how"><summary>Nasıl doldururum?</summary><p class="small muted" style="margin:0 0 8px">Fiyatı, firmanın üstte seçtiğin şekliyle (KDV hariç ya da dahil) yaz. Firma bir kalemin fiyatını vermediyse kutuyu boş bırak: o kalem "teklif yok" sayılır. Fiyatı 0 olan kalem de fiyat girilmemiş sayılır.</p></details><div class="offers">${cards}</div><datalist id="tkSupList">${suppliers().map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist><div class="btns" style="margin-top:10px"><button type="button" class="btn sm" data-act="tkAdd" data-id="${esc(r.id)}" id="tkAddB"${N>=5?' hidden':''}>+ Teklif ekle</button></div><h3 class="sub">3 · Karşılaştırma</h3><div id="tkCmp"></div>`;
+  return{kal:`<p class="pds">Kalemlerin KDV oranını kontrol et. Sonraki adımda firmaların fiyatlarını gireceksin.</p>${kal}`,cards:`<div class="otabs"><span id="tkTabs" style="display:contents"></span><button type="button" class="btn sm" data-act="tkAdd" data-id="${esc(r.id)}" id="tkAddB"${N>=5?' hidden':''}>+ Teklif</button></div><div class="offers pg">${cards}</div><datalist id="tkSupList">${suppliers().map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist>`,cmp:`<div id="tkCmp" data-r="${esc(r.id)}"></div><div class="form" style="margin-top:12px"><div class="wide"><label for="tkG">Not (en uygun teklifi seçmediysen nedeni)</label><input id="tkG" placeholder="Örn. teslim süresi daha kısa"></div></div>`};
 }
 function tkLive(){
-  const r=S.reqs.find(x=>x.id===S.route);const cmp=document.getElementById('tkCmp');if(!r||!cmp)return;
+  const cmp=document.getElementById('tkCmp');const r=cmp&&S.reqs.find(x=>x.id===cmp.dataset.r);if(!r||!cmp)return;tkTabs();
   const kv=r.kal.map((k,i)=>{const v=num(val('tkk'+i));return isNaN(v)?kdvOf(k):v});const offers=[];const N=r.kal.length;
   for(let j=0;j<5;j++){const card=document.getElementById('tkc'+j);if(!card||card.hidden)continue;
     const kdvD=val('tk'+j+'k')==='d';
@@ -2356,84 +2499,14 @@ function tkLive(){
   const sel=+((document.querySelector('input[name=tksec]:checked')||{}).value??best.j);const so=offers.find(o=>o.j===sel);
   const trm=o=>[o.vade!==''?'Vade '+o.vade+' gün':'',o.tes!==''?'Teslim '+o.tes+' gün':''].filter(Boolean).join(' · ');
   const trow=(lab,fn)=>`<tr class="terms"><td>${lab}</td>${offers.map(o=>`<td class="n">${fn(o)}</td>`).join('')}</tr>`;
-  cmp.innerHTML=`<div class="scroll"><table class="cmp"><thead><tr><th>Kalem</th>${offers.map(o=>`<th class="n">${esc(o.td)}${o.j===best.j?'<div><span class="chip ok">En uygun</span></div>':''}${o.miss.length?`<div><span class="chip wait">${o.n}/${N} kalem</span></div>`:''}${trm(o)?`<div class="small muted" style="font-weight:400;text-transform:none;letter-spacing:0">${esc(trm(o))}</div>`:''}</th>`).join('')}</tr></thead><tbody>${r.kal.map((k,i)=>`<tr><td>${esc(kalAd(k))}<div class="small muted">net birim fiyat</div></td>${offers.map(o=>{const x=o.L[i];if(!x)return'<td class="n"><span class="muted">teklif yok</span></td>';const b=cnt[i]>1&&Math.abs(x.nf-minI[i])<0.005;return`<td class="n${b?' bestc':''}">${tl(x.nf)}${x.ip?`<div class="small muted">%${fmt(x.ip,2)} isk. sonrası</div>`:''}${b?`<div class="small">en ucuz${trm(o)?' · '+esc(trm(o)):''}</div>`:''}</td>`}).join('')}</tr>`).join('')}<tr><td>KDV hariç</td>${offers.map(o=>`<td class="n">${tl(o.c.net)}</td>`).join('')}</tr><tr><td>KDV</td>${offers.map(o=>`<td class="n">${tl(o.c.kdv)}</td>`).join('')}</tr><tr class="gt"><td>Toplam (KDV dahil)</td>${offers.map(o=>`<td class="n${o.j===best.j?' bestc':''}">${tl(o.c.top)}${o.miss.length?`<div class="small">yalnız ${o.n}/${N} kalem</div>`:''}</td>`).join('')}</tr>${trow('Vade',o=>o.vade!==''?esc(o.vade)+' gün':'—')}${trow('Teslim süresi',o=>o.tes!==''?esc(o.tes)+' gün':'—')}${trow('Teklif geçerlilik',o=>o.gec?trD(o.gec)+(o.gec<TODAY?' (geçmiş)':''):'—')}${trow('Fiyat girişi',o=>o.kdvD?'KDV dahil girildi':'KDV hariç')}</tbody></table></div>`+
+  cmp.innerHTML=`<div class="tpick">${offers.map(o=>`<button type="button" class="tpk" data-act="tkSel" data-id="${o.j}" aria-pressed="${o.j===sel}"><b>${esc(o.td)}</b><span>${tl(o.c.top)}</span>${o.j===best.j?'<i>En uygun</i>':'<i style="visibility:hidden">-</i>'}</button>`).join('')}</div><div class="scroll cmpt"><table class="cmp"><thead><tr><th>Kalem</th>${offers.map(o=>`<th class="n">${esc(o.td)}${o.j===best.j?'<div><span class="chip ok">En uygun</span></div>':''}${o.miss.length?`<div><span class="chip wait">${o.n}/${N} kalem</span></div>`:''}${trm(o)?`<div class="small muted" style="font-weight:400;text-transform:none;letter-spacing:0">${esc(trm(o))}</div>`:''}</th>`).join('')}</tr></thead><tbody>${r.kal.map((k,i)=>`<tr><td>${esc(kalAd(k))}<div class="small muted">net birim fiyat</div></td>${offers.map(o=>{const x=o.L[i];if(!x)return'<td class="n"><span class="muted">teklif yok</span></td>';const b=cnt[i]>1&&Math.abs(x.nf-minI[i])<0.005;return`<td class="n${b?' bestc':''}">${tl(x.nf)}${x.ip?`<div class="small muted">%${fmt(x.ip,2)} isk. sonrası</div>`:''}${b?`<div class="small">en ucuz${trm(o)?' · '+esc(trm(o)):''}</div>`:''}</td>`}).join('')}</tr>`).join('')}<tr><td>KDV hariç</td>${offers.map(o=>`<td class="n">${tl(o.c.net)}</td>`).join('')}</tr><tr><td>KDV</td>${offers.map(o=>`<td class="n">${tl(o.c.kdv)}</td>`).join('')}</tr><tr class="gt"><td>Toplam (KDV dahil)</td>${offers.map(o=>`<td class="n${o.j===best.j?' bestc':''}">${tl(o.c.top)}${o.miss.length?`<div class="small">yalnız ${o.n}/${N} kalem</div>`:''}</td>`).join('')}</tr>${trow('Vade',o=>o.vade!==''?esc(o.vade)+' gün':'—')}${trow('Teslim süresi',o=>o.tes!==''?esc(o.tes)+' gün':'—')}${trow('Teklif geçerlilik',o=>o.gec?trD(o.gec)+(o.gec<TODAY?' (geçmiş)':''):'—')}${trow('Fiyat girişi',o=>o.kdvD?'KDV dahil girildi':'KDV hariç')}</tbody></table></div>`+
+  `<div class="cmpc">${offers.map(o=>`<div class="cc${o.j===best.j?' best':''}" role="button" tabindex="0" data-act="tkSel" data-id="${o.j}" aria-pressed="${o.j===sel}"><div class="cch"><b>${esc(o.td)}</b>${o.j===best.j?'<span class="chip ok">En uygun</span>':''}${o.miss.length?`<span class="chip wait">${o.n}/${N} kalem</span>`:''}</div><div class="cct"><small>Toplam (KDV dahil)</small><b>${tl(o.c.top)}</b></div><dl class="ccd"><div><dt>KDV hariç</dt><dd>${tl(o.c.net)}</dd></div><div><dt>KDV</dt><dd>${tl(o.c.kdv)}</dd></div><div><dt>Vade</dt><dd>${o.vade!==''?esc(o.vade)+' gün':'—'}</dd></div><div><dt>Teslim</dt><dd>${o.tes!==''?esc(o.tes)+' gün':'—'}</dd></div><div><dt>Geçerlilik</dt><dd>${o.gec?trD(o.gec)+(o.gec<TODAY?' (geçmiş)':''):'—'}</dd></div><div><dt>Fiyat girişi</dt><dd>${o.kdvD?'KDV dahil':'KDV hariç'}</dd></div></dl><ul class="cci">${r.kal.map((k,i)=>{const x=o.L[i];return`<li><span>${esc(kalAd(k))}</span><b>${x?tl(x.nf):'teklif yok'}</b></li>`}).join('')}</ul></div>`).join('')}</div>`+
   `<div class="callout info" style="margin-top:12px">${offers.length>1?`<b>${esc(best.td)}</b> en uygun teklif: ${tl(best.c.top)}${trm(best)?' ('+esc(trm(best))+')':''}. Diğerlerine göre fark ${offers.filter(o=>o!==best).map(o=>esc(o.td)+' '+tl(o.c.top-best.c.top)+(o.miss.length?' (eksik kalemli)':'')).join(', ')}.`:'Tek teklif var. Karşılaştırma için başka firma ekleyebilirsin.'}${split!=null&&offers.length>1&&r.kal.length>1&&split<best.c.top-0.01?` <br>Kalemleri ayrı ayrı en ucuz firmadan alsan toplam <b>${tl(split)}</b> olurdu (${tl(best.c.top-split)} daha az).`:''}${so&&sel!==best.j?`<br><b>Dikkat:</b> en uygun olmayan teklifi seçtin. Gerekçeyi talebin notuna yazmayı unutma.`:''}</div>`+
   (so?(so.miss.length?`<div class="callout"><b>Dikkat:</b> seçtiğin <b>${esc(so.td)}</b> şu kalemlere fiyat vermedi: ${esc(so.miss.join(', '))}. Bu haliyle finans onayına gönderilemez. Fiyatı iste ya da fiyatı tam olan teklifi seç.</div>`:'')+(so.gec&&so.gec<TODAY?`<div class="callout"><b>Dikkat:</b> ${esc(so.td)} teklifinin geçerlilik tarihi geçmiş (${trD(so.gec)}).</div>`:''):`<div class="callout"><b>Dikkat:</b> seçtiğin teklifte hiç fiyat yok.</div>`);
 }
 function revCall(r){const ix=(re)=>r.h.map((x,i)=>re.test(x.a)?i:-1).filter(i=>i>=0).pop();const hi=ix(/geri gönderdi \(revize/);if(hi===undefined)return'';const ti=ix(/teklif girdi/);if(ti!==undefined&&ti>hi)return'';const x=r.h[hi];return`<div class="callout"><b>Revize istendi.</b> ${esc(nmB(x.by))} · ${esc(trS(x.t))}${x.not?'<br>'+esc(x.not):''}</div>`}
 const proxyDocBox=(r,key,lab)=>`<div class="callout info" style="margin-top:12px">${esc(nm(reqApprover(r).u.id))} sisteme girmiyor. Onun adına işlem yaptığın için imzalı belgeyi yükle.</div><div class="btns" style="margin-bottom:8px"><button type="button" class="btn sm" data-act="demoDoc" data-id="${esc(r.id)}" data-key="${key}">Demo: örnek imzalı formu ekle</button></div><div class="form">${fileField(key,lab)}</div>`;
-function actionCard(r){
-  const ap=reqApprover(r),px=isProxy(r);let t='',d='',body='',btn='';
-  if(['birim_onay','finans_onay','gm_onay'].includes(r.d)){const who={birim_onay:'Birim yöneticisi',finans_onay:'Finans',gm_onay:'Genel müdür'}[r.d];
-    if(px){t=nmB(ap.u.id)+' adına onay';d=nm(ap.u.id)+' sisteme girmiyor. Islak imzalı onay formunun fotoğrafını yükle, sonra onayla.';body=`<div class="btns" style="margin-bottom:12px">${B('Demo: örnek imzalı formu ekle','demoDoc',r.id,'sm')}</div><div class="form">${fileField('apDoc','İmzalı belge (fotoğraf veya PDF)')}<div><label for="apT">Belgedeki onay tarihi</label><input type="date" id="apT" value="${TODAY}"></div></div>`}
-    else{t='Bu talebi onaylıyor musun?';d=(r.d==='birim_onay'&&!ap.u?r.birim+' biriminin sorumlusu atanmadı, birim onayı satın almada. ':'')+who+' onayı olarak senden bekleniyor. Aşağıda kalemleri ve tutarı kontrol et.'}
-    btn=B('Reddet','saRed',r.id,'danger')+(r.d==='birim_onay'?'':B('Satın almaya geri gönder (revize)','saRev',r.id,''))+B(px?'İmzalı belgeyle onayla':'Onayla','saOk',r.id,'pri big')}
-  else if(r.d==='arastirma'){t=r.acil?'Malı getiren firmanın fiyatını gir':'Teklifleri gir ve birini seç';d=r.acil?'Mal geldi ve stoğa girdi. Getiren firmanın fiyatını gir; istersen karşılaştırma için başka firmaların fiyatını da ekle.':'Her firmanın teklifini ayrı kutuya gir. En altta hangisinin en uygun olduğunu sistem gösterir.';body=revCall(r)+teklifEditor(r)+`<div class="form" style="margin-top:12px"><div class="wide"><label for="tkG">Not (en uygun teklifi seçmediysen nedeni)</label><input id="tkG" placeholder="Örn. teslim süresi daha kısa"></div></div>`;btn=(r.acil?'':B('Reddet','saRed',r.id,'danger'))+B(r.acil?'Fiyatı kaydet, onaya gönder':'Finans onayına gönder','saTek',r.id,'pri big')}
-  else if(r.d==='siparis'){t='Siparişi ver';d='Tedarikçiyi arayıp siparişi verdikten sonra sipariş numarasını yaz.';body=`<div class="form"><div><label for="spN">Sipariş no</label><input id="spN" value="SP-${esc(r.id.slice(3))}"></div><div><label for="spT">Tahmini teslim</label><input type="date" id="spT" value="${addD(TODAY,3)}"></div></div>`;btn=B('Sipariş verildi','saSip',r.id,'pri big')}
-  else if(r.d==='teslim'){t='Mal geldiğinde irsaliyeyi gir';d='Mal teslim alınınca bu siparişi seçip gelen miktarları ve irsaliyenin fotoğrafını gir.';btn=B('Mal geldi','irsNew',r.id,'pri big')}
-  else if(r.d==='irsaliye_onay'){const bad=r.kal.some((k,i)=>Math.abs(k.q-r.irs.q[i])>0.001);t='İrsaliyeyi kontrol et';d='Fotoğraftaki miktarları girilenlerle karşılaştır. Farklıysa düzelt, stok kendiliğinden düzelir.';
-    body=`<div class="grid2" style="align-items:start"><div class="docs" style="grid-template-columns:minmax(0,220px)">${(r.irsH||[r.irs]).map(x=>docFig(x.foto,'İrsaliye '+x.no)).join('')}</div><div>${bad?'<div class="callout">Gelen miktar siparişten farklı.</div>':''}<div class="scroll irt"><table><thead><tr><th>Kalem</th><th class="n">Sipariş</th><th>İrsaliyedeki</th></tr></thead><tbody>${r.kal.map((k,i)=>`<tr${Math.abs(k.q-r.irs.q[i])>0.001?' class="flag"':''}><td>${esc(kalAd(k))}<small class="mo">Sipariş ${fmt(k.q,2)} ${esc(kalB(k))}${Math.abs(k.q-r.irs.q[i])>0.001?' · <b class="bd">fark var</b>':''}</small></td><td class="n dk">${fmt(k.q,2)} ${esc(kalB(k))}</td><td><input id="fx${i}" inputmode="decimal" value="${r.irs.q[i]}" aria-label="İrsaliyedeki miktar"></td></tr>`).join('')}</tbody></table></div></div></div>`;btn=B('Miktarı düzelt','irsFix',r.id)+B('Kontrol ettim','irsOk',r.id,'pri big')}
-  else if(r.d==='fatura'){const i=r.inv&&S.invs.find(x=>x.id===r.inv);t='Faturayı eşleştir';d=i?'Bu talebin faturası yüklendi. Faturayı açıp kontrol et, sonra kapat.':'Fatura henüz yüklenmedi. Luca\'dan gelince Faturalar ekranından yükle.';btn=i?B('Faturayı aç','go','fatura-'+i.id,'pri big'):B('Faturalar ekranına git','go','fatura','pri big')}
-  return`<section class="action"><div class="ah">${ico('bolt',20)}<div><small>Senin yapman gereken</small><h2>${esc(t)}</h2><p>${esc(d)}</p></div></div>${body}<div class="abtn">${btn}</div></section>`;
-}
-function reqPage(r){
-  const c=calc(r),t=r.tek[r.sec],open=!CLOSED.includes(r.d),ac=open&&canAct(r);const steps=r.acil?ASTEPS:STEPS,names=r.acil?ASTEPN:STEPN,ci=steps.indexOf(r.d);
-  let h=backBar('Geri')+`<div class="card dh"><div class="dhl"><small>${esc(r.id)} · ${esc(bAd(r))} · ${trD(r.t)}</small><h1>${esc(r.acik)}</h1><div class="chips">${r.acil?chip('Siparişsiz (acil) teslimat','red'):''}${chip(ST[r.d],STC[r.d])}</div></div><div class="dhr"><small>Toplam (KDV dahil)</small><b class="${c?'':'nop'}">${c?tl(c.top):'—'}</b><small>${c?'KDV hariç '+tl(c.net):'Fiyat henüz girilmedi'}</small></div></div>`;
-  if(canWithdraw(r))h+=`<div class="btns inmore" style="justify-content:flex-end;margin:-4px 0 12px">${B('Talebi geri çek','saGeri',r.id,'danger sm')}</div>`;
-  if(!['red','geri'].includes(r.d)&&ci>=0)h+=`<div class="stseg" aria-hidden="true"><div class="segs">${steps.map((s,i)=>`<i class="${i<ci?'done':i===ci?'cur':''}"></i>`).join('')}</div><b>Adım ${ci+1}/${steps.length} · ${esc(names[ci])}</b></div>`;
-  if(!['red','geri'].includes(r.d))h+=`<ol class="stepper" aria-label="Aşamalar">${steps.map((s,i)=>`<li class="${i<ci?'done':i===ci?'cur':''}"${i===ci?' aria-current="step"':''}><i>${i<ci?ico('check',14):i+1}</i><span>${names[i]}</span></li>`).join('')}</ol>`;
-  if(r.mukerrer)h+=`<div class="callout" role="status"><b>Mükerrer olabilir.</b> Bu form (${esc(r.formNo||'')}) daha önce yüklenmişti: <button type="button" class="lnk" data-act="go" data-id="${esc(r.mukerrer)}">${esc(r.mukerrer)}</button>. ${any('satinalma')&&open?'Aynı talepse bunu geri çek, değilse devam et.':'Satın alma karar verecek.'}</div>`;
-  if(r.bsec&&!r.birim&&open)h+=`<div class="callout" role="status"><b>Birim talep vermez — satın alma birim seçsin.</b> Bu form talep vermeyen bir birime ait. Talep birimi seçilmeden teklif girilemez.${talepAlim()?`<div class="btns" style="margin-top:8px">${B('Birimi seç','saBirim',r.id,'pri')}</div>`:''}</div>`;
-  if(ac)h+=actionCard(r);
-  else if(open)h+=`<div class="waitbox">${ico('clock',22)}<div><b>Şu an ${esc(nextTxt(r))} bekleniyor.</b><span>Bu talepte senin yapman gereken bir şey yok. Sıra sana gelirse ana sayfanda görünür.</span></div></div>`;
-  else if(r.d==='red'){const last=[...r.h].reverse().find(x=>/Reddetti/.test(x.a));h+=`<div class="callout"><b>Bu talep reddedildi.</b> ${last?esc(nmB(last.by))+' · '+esc(trS(last.t)):''}<br>Gerekçe: ${last&&last.not?esc(last.not):'—'}</div>`+((canNew()&&(r.by===S.me||r.adina===S.me))?`<div class="btns" style="margin:-4px 0 14px">${B('Kopyala, yeni talep aç','saCopy',r.id,'pri')}</div>`:'')}
-  else if(r.d==='geri'){const last=[...r.h].reverse().find(x=>/geri çekti/.test(x.a));h+=`<div class="callout"><b>Bu talep geri çekildi.</b> ${last?esc(nmB(last.by))+' · '+esc(trS(last.t)):''}${last&&last.not?'<br>Neden: '+esc(last.not):''}</div>`}
-  else h+=`<div class="finbox">${ico('check',22)}<div><b>Talep kapandı.</b> Fatura eşleşti, süreç tamamlandı.</div></div>`;
-  h+=`<section class="card"><h2 class="sh">Kalemler ve fiyatlar</h2>${kalemTable(r,c)}${c?`<p class="small muted" style="margin:10px 0 0">Tedarikçi: <b>${esc(t.td)}</b> · birim fiyatlar KDV hariç</p>`+totBox(c):''}${r.tek.length>1&&r.d!=='arastirma'?`<h3 class="sub">Teklif karşılaştırma</h3><div class="list">${r.tek.map((x,j)=>{const cc=calc(r,x);return`<div class="item"><div><b>${esc(x.td)}</b>${x.belge?' '+chip('belgeli','info'):''}${(x.f||[]).some(v=>!(v>0))?' '+chip((x.f||[]).filter(v=>v>0).length+'/'+r.kal.length+' kalem','wait'):''}<span class="small muted">KDV hariç ${tl(cc.net)}${cc.isk?' · iskonto '+tl(cc.isk):''}${x.vade!==''&&x.vade!=null?' · vade '+esc(x.vade)+' gün':''}${x.tes!==''&&x.tes!=null?' · teslim '+esc(x.tes)+' gün':''}</span></div><div><b>${tl(cc.top)}</b> ${j===r.sec?chip('Seçildi','ok'):''}</div></div>`}).join('')}</div>`:''}</section>`;
-  const facts=[['Talep eden',nmB(r.by)+(r.adina?' — '+nmB(r.adina)+' adına':'')],['Birim',bAd(r)],['Gerekçe',r.ger||'—']];if(t)facts.push(['Tedarikçi',t.td]);if(t&&t.vade!==''&&t.vade!=null)facts.push(['Ödeme vadesi',t.vade+' gün']);if(t&&t.tes!==''&&t.tes!=null)facts.push(['Teslim süresi',t.tes+' gün']);if(t&&t.gec)facts.push(['Teklif geçerlilik',trD(t.gec)]);if(r.sip)facts.push(['Sipariş',r.sip.no+' · '+trD(r.sip.t)+' · tahmini teslim '+trD(r.sip.tah)]);if(r.irs)(r.irsH||[r.irs]).forEach((x,ix,arr)=>facts.push([arr.length>1?(ix+1)+'. irsaliye':'İrsaliye',x.no+' · '+nmB(x.by)+' teslim aldı · '+trD(x.t)+' · '+LOC(x.lok).ad+(x.not?' · Not: '+x.not:'')]));if(r.kismi)facts.push(['Teslimat','Kısmi geldi, kalanı bekleniyor: '+r.kal.map((k,i)=>{const kl=k.q-(r.irs?r.irs.q[i]:0);return kl>0.001?fmt(kl,2)+' '+kalB(k)+' '+kalAd(k):''}).filter(Boolean).join(', ')]);if(r.eksik&&r.eksik.some(v=>v>0))facts.push(['Eksik kapatılan',r.kal.map((k,i)=>r.eksik[i]>0?fmt(r.eksik[i],2)+' '+kalB(k)+' '+kalAd(k):'').filter(Boolean).join(', ')+' (gelmeyecek)']);
-  if(r.formNo)facts.push(['Form no',r.formNo+(r.formPg&&r.formPg.length?' · sayfa '+r.formPg.join(', '):'')]);
-  if(canSee('sform')){const sl=sfOf(r.id);if(sl.length)facts.push(['İlgili sipariş formları',sl.map(f=>f.no).join(', ')])}
-  const i=r.inv&&S.invs.find(x=>x.id===r.inv);if(i)facts.push(['Fatura',i.no+' · '+INV[i.durum]]);
-  h+=`<section class="card"><details class="mfold" open><summary class="sh">Bilgiler</summary>${kvH(facts)}${i?`<div class="btns" style="margin-top:12px">${B('Faturayı aç','go','fatura-'+i.id,'sm')}</div>`:''}</details></section>`;
-  const docs=reqDocs(r);if(docs.length)h+=`<section class="card"><details class="mfold" open><summary class="sh">Belgeler <span class="cnt">${docs.length}</span></summary><div class="docs">${docs.map(x=>docFig(x.u,x.c)).join('')}</div><p class="small muted" style="margin:10px 0 0">Büyütmek için belgeye dokun.</p></details></section>`;
-  h+=`<section class="card"><details><summary><b>Geçmiş</b> <span class="muted small">· ${r.h.length} kayıt</span></summary><ul class="tl">${r.h.map(x=>`<li><b>${esc(nmB(x.by))}</b> · ${esc(x.a)} <span class="muted small">${esc(trS(x.t))}</span>${x.not?`<div class="small">${esc(x.not)}</div>`:''}${x.belge?' <span class="chip info">belge ekli</span>':''}</li>`).join('')}</ul></details></section>`;
-  return h;
-}
-
 /* ---------- fatura detay sayfası ---------- */
-function invPage(i){
-  const r=S.reqs.find(x=>x.id===i.req),t=r&&r.tek[r.sec],c=invCalc(i),iade=isIade(i),canInv=any('muhasebe','satinalma'),bi=i.iadeRef&&S.invs.find(x=>x.id===i.iadeRef),pd2=payDiff(i);
-  let h=backBar('Geri')+`<div class="card dh"><div class="dhl"><small><span class="mo">${esc(i.no)} · </span>${esc(i.kaynak)} · ${trD(i.t)} · İrsaliye ${esc(i.irsNo||'—')}</small><h1>${esc(i.td)}</h1><div class="chips">${chip('Fatura '+i.no,'dk')}${chip(FTUR[invTur(i)]||invTur(i),iade?'wait':invTur(i)==='SATIS'?'dk':'info')}${iade?'':chip(INV[i.durum]||i.durum,INVC[i.durum])}${!iade&&invOdendi(i)?chip('Ödendi','ok'):''}${invVadeGecti(i)?chip('Vadesi geçti','red'):''}</div></div><div class="dhr"><small>${iade?'İade tutarı (KDV dahil)':invOdendi(i)?'Ödenen (KDV dahil)':'Ödenecek (KDV dahil)'}</small><b>${tl(c.top)}</b><small>KDV ${tl(c.kdv)}</small></div></div>`;
-  if(iade)h+=`<div class="callout info"><b>Bu bir iade faturası.</b> Ödenecek tutar sayılmaz, talebi kapatmaz ve fiyat geçmişine girmez.${bi?' İlgili fatura: <b>'+esc(bi.no)+'</b>.':' İstersen ilgili alış faturasına bağlayabilirsin.'}</div>`;
-  if(i.fark.length)h+=`<div class="callout"><b>Uyuşmazlık var:</b><br>${i.fark.map(esc).join('<br>')}</div>`;
-  if((i.bilgi||[]).length)h+=`<div class="callout info"><b>Bilgi:</b><br>${i.bilgi.map(esc).join('<br>')}</div>`;
-  if(pd2!=null)h+=`<div class="callout"><b>Tutar uyarısı:</b> Faturadaki ödenecek tutar (${tl(i.pay)}) ile panelin hesapladığı toplam (${tl(c.top)}) arasında ${tl(pd2)} fark var. Tevkifat yoksa satır ve KDV tutarlarını kontrol et.</div>`;
-  if(!iade&&has('muhasebe')&&i.durum!=='kapandi'){
-    if(r&&r.d==='fatura')h+=`<section class="action"><div class="ah">${ico('bolt',20)}<div><small>Senin yapman gereken</small><h2>Faturayı kontrol et ve talebi kapat</h2><p>${i.fark.length?'Fark var. Ne yapıldığını kısaca yaz (iade istendi, fiyat farkı kabul edildi…), sonra kapat.':'Sipariş, irsaliye ve fatura birbirini tutuyor. Onaylayıp kapatabilirsin.'}</p></div></div><div class="form"><div class="wide"><label for="ivN">${i.fark.length?'Fark açıklaması (zorunlu)':'Not (isteğe bağlı)'}</label><input id="ivN"></div></div><div class="abtn">${B('Faturayı sil','invDel',i.id,'danger')}${B('Onayla ve talebi kapat','invClose',i.id,'pri big')}</div></section>`;
-    else if(i.durum==='eslesmedi'&&!r)h+=`<div class="waitbox">${ico('clock',22)}<div><b>Bu faturanın irsaliyesi sistemde yok ya da bağlanamadı.</b><span>Mal teslim alınıp irsaliye girilince otomatik eşleşir. İrsaliye numarası başka yazıldıysa elle bağlayabilirsin.</span></div></div>`;
-    else h+=`<div class="waitbox">${ico('clock',22)}<div><b>${r?'Talep henüz "'+esc(ST[r.d])+'" aşamasında.':'Bu faturanın irsaliyesi sistemde yok.'}</b><span>${r?'İrsaliye kontrol edilince bu fatura kapatılabilir.':'Mal teslim alınıp irsaliye girilince otomatik eşleşir.'}</span></div></div>`}
-  else if(i.durum==='kapandi')h+=`<div class="finbox">${ico('check',22)}<div><b>Fatura kapandı.</b>${i.not?' Not: '+esc(i.not):''}</div></div>`;
-  const ops=[];
-  if(canInv&&!iade&&i.durum==='eslesmedi')ops.push(B('Talebe / irsaliyeye elle bağla','invBind',i.id,'pri'));
-  if(canInv&&iade)ops.push(B(bi?'İlgili faturayı değiştir':'İlgili faturaya bağla','invIade',i.id));
-  if(canInv&&i.durum!=='kapandi'&&!(!iade&&has('muhasebe')&&r&&r.d==='fatura'))ops.push(B('Faturayı sil','invDel',i.id,'danger'));
-  if(ops.length)h+=`<div class="btns" style="margin:0 0 12px">${ops.join('')}</div>`;
-  const facts=[['Fatura türü',FTUR[invTur(i)]||invTur(i)]];if(i.profil)facts.push(['Senaryo',i.profil]);if(i.ettn)facts.push(['ETTN',i.ettn]);
-  if(!iade){facts.push(['Vade',i.vade?trD(i.vade)+(invVadeGecti(i)?' (geçti, '+diffD(i.vade,TODAY)+' gün)':''):'Girilmemiş']);facts.push(['Ödeme',invOdendi(i)?'Ödendi'+(i.odeme&&i.odeme.t?' · '+trD(i.odeme.t):''):'Ödenmedi'])}
-  if(i.pay!=null&&!isNaN(i.pay))facts.push(['XML ödenecek tutar',tl(i.pay)]);
-  if(iade)facts.push(['İlgili fatura',bi?bi.no:(i.iadeNo?i.iadeNo+' (sistemde yok)':'Bağlı değil')]);
-  const fb=[];if(!iade&&has('muhasebe'))fb.push(invOdendi(i)?B('Ödemeyi geri al','invUnpay',i.id,'sm'):B('Ödendi olarak işaretle','invPay',i.id,'sm pri'));
-  if(!iade&&canInv)fb.push(B('Vadeyi düzenle','invVade',i.id,'sm'));
-  if(bi)fb.push(B('İlgili faturayı aç','go','fatura-'+bi.id,'sm'));
-  h+=`<section class="card"><details class="mfold" open><summary class="sh">Fatura bilgileri</summary>${kvH(facts)}${fb.length?`<div class="btns" style="margin-top:12px">${fb.join('')}</div>`:''}</details></section>`;
-  const klm=i.lines.map(Ln=>{const k=r?r.kal.findIndex(x=>{const a=norm(kalAd(x)),b=norm(Ln.ad);return a===b||a.includes(b)||b.includes(a)}):-1;const iq=k>=0&&r&&r.irs?dlvTot(r,(dlvOf(i.irsNo)||{d:r.irs}).d)[k]:null,tn=k>=0&&t?(t.f[k]||0)*(1-((t.isk||[])[k]||0)/100):null;const x=lineCalcI(Ln.q,Ln.f,Ln.isk||0,Ln.kdv??0);const kb=k>=0&&Ln.kdv!=null&&Math.abs(Ln.kdv-kdvOf(r.kal[k]))>0.001;const bad=!iade&&((iq!=null&&Math.abs(iq-Ln.q)>0.001)||(tn!=null&&x.nf-tn>0.005)||(r&&k<0)||kb);return`<div class="ki${bad?' bad':''}"><div><b>${esc(Ln.ad)}</b><small>${fmt(Ln.q,2)} × ${tl4(x.nf)}${Ln.kdv==null?'':' · KDV %'+fmt(Ln.kdv,0)}${x.ip?' · isk %'+fmt(x.ip,2):''}${iq!=null&&Math.abs(iq-Ln.q)>0.001?' · irsaliye '+fmt(iq,2):''}</small>${bad&&tn!=null&&x.nf-tn>0.005?`<small class="bd">Teklifle fark: +${tl4(x.nf-tn)}</small>`:''}</div><b>${tl(x.net)}</b></div>`}).join('');
-  h+=`<section class="card"><h2 class="sh">Kalemler</h2><div class="klist">${klm}</div><div class="scroll ktab"><table class="stack"><thead><tr><th>Kalem</th><th class="n">Miktar</th><th class="n">İrsaliye</th><th class="n">Birim fiyat</th><th class="n">İsk.</th><th class="n">KDV</th><th class="n">Net birim</th><th class="n">Teklif net</th><th class="n">Tutar</th></tr></thead><tbody>${i.lines.map(Ln=>{const k=r?r.kal.findIndex(x=>{const a=norm(kalAd(x)),b=norm(Ln.ad);return a===b||a.includes(b)||b.includes(a)}):-1;const iq=k>=0&&r&&r.irs?dlvTot(r,(dlvOf(i.irsNo)||{d:r.irs}).d)[k]:null,tn=k>=0&&t?(t.f[k]||0)*(1-((t.isk||[])[k]||0)/100):null;const x=lineCalcI(Ln.q,Ln.f,Ln.isk||0,Ln.kdv??0);const kb=k>=0&&Ln.kdv!=null&&Math.abs(Ln.kdv-kdvOf(r.kal[k]))>0.001;const bad=!iade&&((iq!=null&&Math.abs(iq-Ln.q)>0.001)||(tn!=null&&x.nf-tn>0.005)||(r&&k<0)||kb);return`<tr${bad?' class="flag"':''}><td>${esc(Ln.ad)}</td><td class="n">${fmt(Ln.q,2)}</td><td class="n">${iq==null?'—':fmt(iq,2)}</td><td class="n">${tl4(Ln.f)}</td><td class="n">${x.ip?'%'+fmt(x.ip,2):'—'}</td><td class="n">${Ln.kdv==null?'—':'%'+fmt(Ln.kdv,0)}</td><td class="n">${tl4(x.nf)}</td><td class="n">${tn==null?'—':tl4(tn)}</td><td class="n">${tl(x.net)}</td></tr>`}).join('')}</tbody></table></div>${totBox(c)}<p class="small muted" style="margin:10px 0 0">Kırmızı satır: miktar, KDV oranı sipariş/irsaliyeyle tutmuyor ya da fatura fiyatı teklifin üstünde. Teklifin altındaki fiyat fark sayılmaz. Satır tutarları kuruşa yuvarlanır.</p></section>`;
-  const docs=[{u:faturaSvg(i),c:'e-Fatura '+i.no}];if(r)(r.irsH||(r.irs?[r.irs]:[])).forEach(x=>{if(x.foto)docs.push({u:x.foto,c:'İrsaliye '+x.no})});
-  h+=`<section class="card"><h2 class="sh">Belgeler</h2><div class="docs">${docs.map(x=>docFig(x.u,x.c)).join('')}</div></section>`;
-  if(r)h+=`<section class="card"><h2 class="sh">Bağlı talep</h2><button type="button" class="row" style="width:100%" data-act="go" data-id="${esc(r.id)}"><span><b>${esc(r.acik)}</b><small>${esc(r.id)} · ${esc(ST[r.d])}</small></span><span class="nx">Talebi aç →</span></button></section>`;
-  return h;
-}
-
 /* ---------- izin detay sayfası ---------- */
 function leavePage(l){
   const u=U(l.u),ap=lvApprover(l),g=workdays(l.a,l.b);const steps=['Talep','Yönetici onayı','İK onayı','Onaylandı'];const ci=l.d==='yon_onay'?1:l.d==='ik_onay'?2:l.d==='onay'?3:-1;
@@ -2451,33 +2524,6 @@ const suppliers=()=>{supInit();const seen=new Set(),out=[];S.sup.forEach(s=>{if(
 const lokBirim=l=>LOC(l).t==='depo'?'Depo':LOC(l).ad;
 const acilBiOpts=cur=>{const a=talepBirimler();const m=me().birim;const c=a.includes(cur)?cur:a.includes(m)?m:a.includes('Ana Mutfak')?'Ana Mutfak':(a[0]||'');return a.map(b=>opt(b,b,b===c)).join('')};
 let AR=[];
-VR.teslim=()=>{
-  const g=ui().irs||(ui().irs={tab:'sip'});const ml=myLoks();if(!ml.includes(g.l))g.l=ml.find(x=>LOC(x).t!=='yemek')||ml[0];
-  const tab=(k,l)=>`<button type="button" data-act="irTab" data-id="${k}" aria-pressed="${g.tab===k}">${l}</button>`;
-  const lokSel=id=>`<div><label for="${id}">Teslim yeri</label><select id="${id}" data-chg="irL">${ml.map(x=>opt(x,LOC(x).ad,x===g.l)).join('')}</select></div>`;
-  let body='';
-  if(g.tab==='sip'){
-    const open=S.reqs.filter(r=>r.d==='teslim'&&canAct(r));const sups=[...new Set(open.map(r=>r.sip.td))];if(!sups.includes(g.s))g.s=sups[0];
-    const ords=open.filter(r=>r.sip.td===g.s);if(!ords.some(r=>r.id===g.o))g.o=ords[0]&&ords[0].id;const r=S.reqs.find(x=>x.id===g.o);
-    if(r&&g.lFor!==r.id){g.lFor=r.id;const dl=defLoc(r);if(ml.includes(dl))g.l=dl}
-    body=!r?emptyS('truck','Bekleyen sipariş yok','Mal siparişsiz geldiyse aşağıdaki butonu kullan.',B('Siparişsiz geldi','irTab','acil','pri big')):
-    `<div class="card"><h3>1 · Firma ve sipariş</h3><div class="form f2"><div class="wide"><label for="irS">Malı getiren firma</label><select id="irS" data-chg="irS">${sups.map(x=>opt(x,x,x===g.s)).join('')}</select></div><div><label for="irO">Sipariş</label><select id="irO" data-chg="irO">${ords.map(x=>opt(x.id,x.sip.no+' · '+x.acik.replace(/\s+alımı$/i,''),x.id===g.o)).join('')}</select></div>${lokSel('irL')}</div><p class="small muted irmeta">${esc(r.sip.no)} · ${esc(r.acik)}${r.kismi?' · kısmi geldi':''}<br>Talep eden: ${esc(r.birim)} · Tahmini teslim ${trD(r.sip.tah)}</p><div id="irWarn">${irWarnHtml(r.kal,g.l)}</div></div>
-    <div class="card"><h3>2 · Gelen miktarlar</h3>${(()=>{const prev=r.irs?r.irs.q:r.kal.map(()=>0);return`<div class="scroll irt"><table><thead><tr><th>Kalem</th><th class="n">Sipariş</th>${r.irs?'<th class="n">Önce gelen</th><th class="n">Kalan</th>':''}<th>Bu irsaliyede gelen</th></tr></thead><tbody>${r.kal.map((k,i)=>{const kl=Math.max(0,k.q-prev[i]);return`<tr><td>${esc(kalAd(k))}<small class="mo">Sipariş ${fmt(k.q,2)}${r.irs?' · önce '+fmt(prev[i],2)+' · kalan <b>'+fmt(kl,2)+'</b>':''} ${esc(kalB(k))}</small></td><td class="n dk">${fmt(k.q,2)} ${esc(kalB(k))}</td>${r.irs?`<td class="n dk">${fmt(prev[i],2)}</td><td class="n dk"><b>${fmt(kl,2)}</b></td>`:''}<td style="min-width:120px"><input id="irQ${i}" inputmode="decimal" value="${kl}" aria-label="Gelen miktar" data-chg="irQ" data-o="${kl}"></td></tr>`}).join('')}</tbody></table></div>`})()}<div class="kbox"><p style="margin:0 0 6px"><b>Siparişin tamamı gelmediyse ne olsun?</b></p><label class="chk"><input type="radio" name="irK" value="bekle" checked> Kalanı sonra gelecek, sipariş açık kalsın</label><label class="chk"><input type="radio" name="irK" value="eksik"> Kalan gelmeyecek, eksik olarak kapat</label><p class="small muted" style="margin:6px 0 0">Hepsi geldiyse bu seçim önemli değil.</p></div></div>
-    <div class="card"><h3>3 · İrsaliye</h3><div class="form f2"><div><label for="irN">İrsaliye no</label><input id="irN" placeholder="IRS-…"></div><div><label for="irT">Teslim tarihi</label><input type="date" id="irT" value="${TODAY}"></div>${fileField('irF','İrsaliye fotoğrafı (zorunlu)')}${mobN()?`<div class="wide"><details class="zmore"><summary>Not ekle (eksik, hasarlı…)</summary><input id="irX" aria-label="Not"></details></div>`:`<div class="wide"><label for="irX">Not (eksik, hasarlı…)</label><input id="irX"></div>`}</div></div><div class="btns stbar">${B('Kaydet, stoğa al','irsSave',r.id,'pri big')}</div>`;
-  }else{
-    if(!AR.length)AR=[{u:'',ad:'',q:'',b:'adet'}];
-    body=`<div class="callout">Talep ve sipariş olmadan acil gelen mal için. Kaydedince stoğa girer ve satın almaya <b>"siparişsiz teslimat"</b> olarak düşer. Fiyat ve onaylar sonradan tamamlanır.</div>
-    <div class="card"><h3>1 · Ne geldi?</h3><div class="form">${lokSel('aL')}<div><label for="aS">Malı getiren firma</label><input id="aS" list="supList" placeholder="Firma adı"><datalist id="supList">${suppliers().map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist></div><div><label for="aB">Kimin ihtiyacı</label><select id="aB">${acilBiOpts(lokBirim(g.l))}</select></div></div>
-    <div class="scroll rwt"><table><thead><tr><th>Kalem</th><th>Miktar</th><th>Birim</th><th></th></tr></thead><tbody id="arRows">${rowsHtml(AR,'ar')}</tbody></table></div><div id="irWarn">${irWarnHtml(AR,g.l)}</div><div class="btns" style="margin-top:8px">${B('Kalem ekle','rowAdd','ar')}</div></div>
-    <div class="card"><h3>2 · Neden siparişsiz geldi?</h3><div class="form"><div class="wide"><label for="aW">Açıklama (zorunlu)</label><input id="aW" placeholder="Örn. sabah simit gelmedi, fırından acil alındı"></div></div></div>
-    <div class="card"><h3>3 · İrsaliye</h3><div class="form f2"><div><label for="aN">İrsaliye / fiş no</label><input id="aN"></div><div><label for="aT">Teslim tarihi</label><input type="date" id="aT" value="${TODAY}"></div>${fileField('aF','İrsaliye / fiş fotoğrafı (zorunlu)')}</div></div><div class="btns stbar">${B('Kaydet, stoğa al','acilSave','','pri big')}</div>`;
-  }
-  const kont=S.reqs.filter(r=>r.d==='irsaliye_onay'||(r.acil&&r.d==='arastirma'));const mine=S.reqs.filter(r=>r.irs&&r.irs.by===S.me).slice(0,6);
-  return head('Mal geldi','İrsaliye girişi. Stok hemen artar, satın alma sonra kontrol eder.')+`<div class="tabs">${tab('sip','Siparişe bağlı')}${tab('acil','Siparişsiz geldi')}</div>`+body+
-  (has('satinalma')&&kont.length?`${foldH('irKont','Satın alma kontrolü bekleyenler','check',kont.length+' irsaliye',true)}<div class="list">${kont.map(r=>`<button type="button" class="item rowbtn" data-act="saOpen" data-id="${esc(r.id)}"><div><b>${r.acil?'⚠ ':''}${esc(r.irs.no)} · ${esc(r.acik)}</b><span class="small muted">${esc(nm(r.irs.by))} · ${trD(r.irs.t)} · ${esc(LOC(r.irs.lok).ad)}</span></div><span class="hverb">Aç</span></button>`).join('')}</div></div>`:'')+
-  (mine.length?`${foldH('irMine','Son girdiğim irsaliyeler','list','',false)}<div class="list">${mine.map(r=>`<div class="item"><div><b>${esc(r.irs.no)} · ${esc(r.acik)}</b><span class="small muted">${trD(r.irs.t)} · ${esc(LOC(r.irs.lok).ad)}</span></div><div>${r.acil?chip('Siparişsiz','red')+' ':''}${chip(ST[r.d],STC[r.d])}</div></div>`).join('')}</div></div>`:'');
-};
-
 function fvList(){const f=ui().fvF||'acik',o=ui().fv||{},q=norm(o.q||'');
   return S.invs.slice().sort((a,b)=>a.t<b.t?1:a.t>b.t?-1:0).filter(i=>{
     if(!o.d&&f!=='hepsi'&&(i.durum==='kapandi'||(i.durum==='iade'&&i.iadeRef)))return false;
@@ -2659,7 +2705,7 @@ ACT.pwaAdd=()=>{
   openM('Ana ekrana ekle',`<p style="margin-top:0">Paneli telefonuna uygulama gibi ekle, tek dokunuşla açılsın.</p>${pwaIOS()?'<h3 class="sub">iPhone / iPad</h3>'+ios:mob?'<h3 class="sub">Android</h3>'+and:'<h3 class="sub">Bilgisayar</h3>'+pc+'<h3 class="sub">Telefonda</h3><p class="small muted">Android: Chrome menüsü ⋮ → Ana ekrana ekle. iPhone: Safari → Paylaş → Ana Ekrana Ekle.</p>'}`,B('Tamam','closeM','','pri'))};
 ACT.pwaHide=()=>{ui().pwaHide=true;try{localStorage.setItem('ari-pwa-hide','1')}catch(e){}save();render();toast(canSee('ayar')?'Gizlendi. İstersen Ayarlar\'dan ekleyebilirsin':'Gizlendi')};
 ACT.goStok=l=>{ui().lok=l;go('stok')};
-ACT.tkAdd=id=>{for(let j=0;j<5;j++){const c=document.getElementById('tkc'+j);if(c&&c.hidden){c.hidden=false;ui().tkR=id;const n=document.getElementById('tk'+j+'n');if(n)n.focus();break}}tkSync();tkLive()};
+ACT.tkAdd=id=>{for(let j=0;j<5;j++){const c=document.getElementById('tkc'+j);if(c&&c.hidden){c.hidden=false;TKC=j;ui().tkR=id;const n=document.getElementById('tk'+j+'n');if(n)n.focus();break}}tkSync();tkLive()};
 function tkSync(){let n=0;const cs=[...document.querySelectorAll('.offers .offer')].filter(c=>!c.hidden);cs.forEach((c,k)=>{const o=c.querySelector('.onum');if(o)o.textContent=k+1;const d=c.querySelector('.odel');if(d)d.hidden=cs.length<2});n=cs.length;ui().tkN=n;const b=document.getElementById('tkAddB');if(b)b.hidden=n>=5}
 ACT.tkDel=j=>{const vis=[0,1,2,3,4].filter(k=>{const c=document.getElementById('tkc'+k);return c&&!c.hidden});if(vis.length<2)return;const c=document.getElementById('tkc'+j);if(!c)return;c.querySelectorAll('select').forEach(s=>{s.selectedIndex=0});c.querySelectorAll('input').forEach(x=>{if(x.type==='radio'){if(x.checked){x.checked=false;ui().tkPick=''}}else x.value=''});const pv=document.getElementById('tkd'+j+'Pv');if(pv)pv.innerHTML='';delete TMP['tkd'+j];TMP['tkx'+j]=1;c.hidden=true;c.classList.remove('best');const off=document.querySelector('.offers');if(off)off.appendChild(c);tkSync();tkLive();toast('Teklif silindi')};
 ACT.navT=()=>{const pv=parentOf(S.route||'ozet');if(pv==='satin'){ui().tkOpen=!tkIsOpen(pv);render()}else{ui().tkOpen=true;go('satin')}};
@@ -2672,7 +2718,7 @@ const thmSync=()=>{const d=document.documentElement.dataset.ari==='dark',b=$('#t
 ACT.thmSet=v=>{if(document.documentElement.dataset.ari!==v){ACT.thm();render()}};
 ACT.thm=()=>{const r=document.documentElement;r.dataset.ari=r.dataset.ari==='dark'?'light':'dark';r.style.setProperty('color-scheme',r.dataset.ari,'important');try{localStorage.setItem('ari-tema',r.dataset.ari)}catch(e){}thmSync();toast(r.dataset.ari==='dark'?'Koyu tema açık 🌙':'Açık tema açık ☀️')};
 try{thmSync()}catch(e){}
-try{const RM=matchMedia('(prefers-reduced-motion: reduce)');document.addEventListener('pointerdown',e=>{if(RM.matches)return;const b=e.target.closest('.btn,.qchip,.tabs button,.seg button,.subnav button');if(!b)return;const r=b.getBoundingClientRect(),z=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(sp);setTimeout(()=>sp.remove(),650);if(b.matches('.btn.pri')){for(let i=0;i<10;i++){const h=document.createElement('i'),a=Math.PI*2*i/10+Math.random()*.5,d=50+Math.random()*50;h.className='hexp';h.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d}px;--r:${Math.random()*360}deg`;document.body.appendChild(h);setTimeout(()=>h.remove(),850)}}},{passive:true})}catch(e){}
+try{const RM=matchMedia('(prefers-reduced-motion: reduce)');document.addEventListener('pointerdown',e=>{if(RM.matches)return;const b=e.target.closest('.btn,.qchip,.tabs button,.seg button,.subnav button');if(!b)return;const r=b.getBoundingClientRect(),z=Math.max(r.width,r.height)*2.2,sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${z}px;height:${z}px;left:${e.clientX-r.left-z/2}px;top:${e.clientY-r.top-z/2}px`;if(getComputedStyle(b).position==='static')b.style.position='relative';b.style.overflow='hidden';b.appendChild(sp);setTimeout(()=>sp.remove(),650);if(b.matches('.btn.pri')){for(let i=0;i<10;i++){const h=document.createElement('i'),a=Math.PI*2*i/10+Math.random()*.5,d=50+Math.random()*50;h.className='hexp';h.style.cssText=`left:${e.clientX}px;top:${e.clientY}px;--x:${Math.max(10-e.clientX,Math.min(innerWidth-10-e.clientX,Math.cos(a)*d))}px;--y:${Math.max(10-e.clientY,Math.min(innerHeight-10-e.clientY,Math.sin(a)*d))}px;--r:${Math.random()*360}deg`;document.body.appendChild(h);setTimeout(()=>h.remove(),850)}}},{passive:true})}catch(e){}
 
 /* ---------- Cafe Miel: etkinlik fiyat hesabı (kişi başı / masaya tabak) ---------- */
 const ML_U={g:['kg',0.001],kg:['kg',1],ml:['lt',0.001],lt:['lt',1],adet:['adet',1]};
@@ -2732,15 +2778,14 @@ ACT.lvProxyNew=()=>{openM('Personel adına izin gir',`<div class="callout info">
 ACT.lvProxySave=()=>{const u=U(val('pxU')),a=val('pxA'),b=val('pxB');if(!a||!b||b<a)return toast('Tarihleri kontrol et',1);const id=nid('lv','L');S.leaves.push({id,u:u.id,tur:val('pxT'),a,b,not:'',d:u.yon?'yon_onay':'ik_onay',h:[{t:stamp(),by:S.me,a:nm(u.id)+' adına talep girdi (dilekçe)',belge:TMP.pxD||null}]});L('İzin girdi: '+nm(u.id),id);save();closeM();render();toast('Kaydedildi')};
 ACT.lvOpen=id=>go('izin-'+id);
 ACT.lvOk=id=>{const l=S.leaves.find(x=>x.id===id);if(!canLv(l))return;const px=lvProxy(l);if(px&&!TMP.lvDoc)return toast('İmzalı dilekçeyi yükle',1);const ap=lvApprover(l);if(l.d==='yon_onay'){l.h.push({t:stamp(),by:S.me,a:px?nm(ap.u.id)+' adına imzalı belgeyle yönetici onayı verdi':'Yönetici onayı verdi',belge:px?TMP.lvDoc:null});l.d='ik_onay';if(has('ik')&&!px){}}else{l.h.push({t:stamp(),by:S.me,a:'İK onayladı'});l.d='onay'}L('İzin onayı: '+nm(l.u)+' → '+LV[l.d],l.id);if(l.d==='ik_onay')notify(usersR('ik'),nm(l.u)+' izni İK onayını bekliyor','izin-'+l.id);notify([l.u],'İzin talebin: '+LV[l.d],'izin-'+l.id);save();closeM();render();toast(LV[l.d])};
-ACT.lvRed=id=>{const l=S.leaves.find(x=>x.id===id);openM('Reddet',`<label for="rdN">Sebep</label><textarea id="rdN"></textarea>`,B('Reddet','lvRedOk',l.id,'danger'))};
-ACT.lvRedOk=id=>{const l=S.leaves.find(x=>x.id===id);const n=val('rdN').trim();if(!n)return toast('Sebep yaz',1);l.d='red';l.h.push({t:stamp(),by:S.me,a:'Reddetti: '+n});L('İzin reddetti: '+nm(l.u),l.id);notify([l.u],'İzin talebin reddedildi. Gerekçe: '+n,'izin-'+l.id);save();closeM();render();toast('Reddedildi')};
+ACT.lvRedOk=(id,sb)=>{const l=S.leaves.find(x=>x.id===id);const n=rsn(sb,'rdN');if(!n)return toast('Sebep yaz',1);l.d='red';l.h.push({t:stamp(),by:S.me,a:'Reddetti: '+n});L('İzin reddetti: '+nm(l.u),l.id);notify([l.u],'İzin talebin reddedildi. Gerekçe: '+n,'izin-'+l.id);save();closeM();render();toast('Reddedildi')};
 /* satın alma */
 let NR=[];
 const lstQ=(sel,ph)=>`<input type="search" class="srch lstq" data-lq="${sel}" placeholder="${ph||'Ürün ya da kod ara'}" aria-label="${ph||'Ürün ya da kod ara'}" autocomplete="off">`;
 const pQ=p=>esc(trFold(p.ad+' '+(p.mkod||'')));
 const pMk=p=>p.mkod?`<small class="mkd" style="display:block">${esc(p.mkod)}</small>`:'';
-const rwOpts=k=>{const q=trFold(k._s||'');return opt('','Katalog dışı',!k.u)+PA().filter(x=>!q||x.id===k.u||trFold(x.ad+' '+(x.mkod||'')+' '+(x.kod||'')).includes(q)).map(x=>opt(x.id,x.ad+' ('+x.b+')'+(x.mkod?' · '+x.mkod:''),k.u===x.id)).join('')};
-const rowsHtml=(arr,p)=>arr.map((k,i)=>`<tr${k.chk?' class="ocrchk"':''}><td>${PA().length>40?`<input type="search" class="rwq" data-rwq="1" data-p="${p}" data-i="${i}" value="${esc(k._s||'')}" placeholder="Ürün ara: ad ya da muhasebe kodu" aria-label="Ürün ara" autocomplete="off">`:''}<select data-chg="rwU" data-p="${p}" data-i="${i}" aria-label="Ürün">${rwOpts(k)}</select>${k.u?'':`<input style="margin-top:6px" data-chg="rwA" data-p="${p}" data-i="${i}" value="${esc(k.ad||'')}" placeholder="Ürün / hizmet adı" aria-label="Ad">`}</td><td style="width:110px"><input inputmode="decimal" data-chg="rwQ" data-p="${p}" data-i="${i}" value="${esc(k.q??'')}" placeholder="Miktar" aria-label="Miktar"></td><td style="width:100px">${k.u?esc(P(k.u).b):`<input data-chg="rwB" data-p="${p}" data-i="${i}" value="${esc(k.b||'adet')}" aria-label="Birim">`}</td><td>${arr.length>1?`<button type="button" class="btn sm" data-act="rowDel" data-id="${p}|${i}" aria-label="Sil">×</button>`:''}</td></tr>`).join('');
+const rwOpts=(k,lz)=>{const q=trFold(k._s||'');const pl=x=>opt(x.id,x.ad+' ('+x.b+')'+(x.mkod?' · '+x.mkod:''),true);if(lz&&!q&&PA().length>60){const p=k.u&&PA().find(x=>x.id===k.u);return opt('','Katalog dışı',!k.u)+(p?pl(p):'')}return opt('','Katalog dışı',!k.u)+PA().filter(x=>!q||x.id===k.u||trFold(x.ad+' '+(x.mkod||'')+' '+(x.kod||'')).includes(q)).map(x=>opt(x.id,x.ad+' ('+x.b+')'+(x.mkod?' · '+x.mkod:''),k.u===x.id)).join('')};
+const rowsHtml=(arr,p)=>arr.map((k,i)=>`<tr${k.chk?' class="ocrchk"':''}><td>${PA().length>40?`<input type="search" class="rwq" data-rwq="1" data-p="${p}" data-i="${i}" value="${esc(k._s||'')}" placeholder="Ürün ara: ad ya da muhasebe kodu" aria-label="Ürün ara" autocomplete="off">`:''}<select data-chg="rwU" data-p="${p}" data-i="${i}" aria-label="Ürün"${PA().length>60&&!k._s?' data-lz="1"':''}>${rwOpts(k,true)}</select>${k.u?'':`<input style="margin-top:6px" data-chg="rwA" data-p="${p}" data-i="${i}" value="${esc(k.ad||'')}" placeholder="Ürün / hizmet adı" aria-label="Ad">`}</td><td style="width:110px"><input inputmode="decimal" data-chg="rwQ" data-p="${p}" data-i="${i}" value="${esc(k.q??'')}" placeholder="Miktar" aria-label="Miktar"></td><td style="width:100px">${k.u?esc(P(k.u).b):`<input data-chg="rwB" data-p="${p}" data-i="${i}" value="${esc(k.b||'adet')}" aria-label="Birim">`}</td><td>${arr.length>1?`<button type="button" class="btn sm" data-act="rowDel" data-id="${p}|${i}" aria-label="Sil">×</button>`:''}</td></tr>`).join('');
 const RW=p=>p==='ar'?AR:NR;
 const rowsRe=p=>{const e=document.getElementById(p+'Rows');if(e)e.innerHTML=rowsHtml(RW(p),p);if(p==='ar')irWarnUpd()};
 const cleanRows=arr=>arr.map(k=>k.u?{u:k.u,q:num(k.q)}:{ad:String(k.ad||'').trim(),q:num(k.q),b:k.b||'adet'}).filter(k=>(k.u||k.ad)&&k.q>0);
@@ -2860,7 +2905,6 @@ function ocrApply(res,url,note){
 ACT.ocrDemo=k=>ocrRun(OCR_IMG[k],k);
 const ocrXCls=k=>k==='_x';
 
-ACT.saNew=()=>{if(!canNew())return toast('Bu işlem için yetkin yok',1);NR=[{u:'',ad:'',q:'',b:'adet'}];TMP.nrDoc=null;TMP.atfMp=null;TMP.nrSrc=null;TMP.nrSigned=null;TMP.nrCopy=null;TMP.nrBsec=false;TMP.nrFormNo=null;TMP.nrFormPg=null;TMP.nrDup=null;const u=me();openM('Yeni satın alma talebi',`${ocrBox()}<div class="form"><div><label for="nrBi">Talep eden birim</label><select id="nrBi" data-chg="nrBi">${nrBiOpts()}</select></div><div><label for="nrAd">Kim adına</label><select id="nrAd">${opt('','Kendim')}${S.users.filter(x=>x.id!==u.id&&!x.pasif).map(x=>opt(x.id,nmB(x.id))).join('')}</select></div><div class="wide"><label for="nrT">Başlık</label><input id="nrT" placeholder="Örn. Aralık kuru gıda"></div><div class="wide"><label for="nrG">Gerekçe</label><input id="nrG"></div></div><div class="scroll rwt"><table><thead><tr><th>Kalem</th><th>Miktar</th><th>Birim</th><th></th></tr></thead><tbody id="nrRows">${rowsHtml(NR,'nr')}</tbody></table></div><div class="btns" style="margin-top:8px">${B('Kalem ekle','rowAdd','nr')}</div><p class="small muted">Ustalar ve sisteme girmeyenler için talebi "Kim adına" seçerek sen aç.</p>`,B('Talebi gönder','saSave','','pri'))};
 ACT.saSave=()=>{if(!canNew())return toast('Bu işlem için yetkin yok',1);const bsec=!!TMP.nrBsec&&!talepAlim();const t=val('nrT').trim(),bi=bsec?'':val('nrBi'),ad=val('nrAd');const kal=cleanRows(NR);if(!bsec&&!myTalepB().includes(bi))return toast('Talep eden birimi seç',1);if(!t)return toast('Başlık yaz',1);if(!kal.length)return toast('En az bir kalem ve miktar gir',1);
   const id='SA-2026-'+String(++S.seq.sa).padStart(4,'0');const yon=birimYonOf(bi);const r={id,t:TODAY,by:S.me,adina:ad||null,birim:bi,acik:t,ger:val('nrG'),kal,tek:[],sec:0,d:'birim_onay',bsec:bsec||undefined,h:[{t:stamp(),by:S.me,a:'Talebi oluşturdu'+(ad?' ('+nm(ad)+' adına)':'')+(TMP.nrCopy?' · '+TMP.nrCopy+' talebinden kopyalandı':'')+(TMP.nrDoc?' · kâğıttan okundu: '+(TMP.nrSrc||'kâğıt'):''),belge:TMP.nrDoc||null}]};
   if(TMP.nrDoc&&TMP.nrFormNo){r.formNo=TMP.nrFormNo;r.formPg=(TMP.nrFormPg||[]).slice();const dp=S.reqs.find(x=>x.formNo===TMP.nrFormNo&&!x.imzasiz&&x.formPg&&(TMP.nrFormPg||[]).some(p=>x.formPg.includes(p)));
@@ -2868,25 +2912,21 @@ ACT.saSave=()=>{if(!canNew())return toast('Bu işlem için yetkin yok',1);const 
   if(r.d==='birim_onay'&&TMP.nrDoc&&TMP.nrSigned){r.d='arastirma';r.h.push({t:stamp(),by:S.me,a:'Birim onayı: formda '+(yon?nm(yon.id)+' ('+bi+') ':'birim sorumlusu ')+'imzası var, imzalı formla onaylandı',belge:TMP.nrDoc})}
   else if(!yon||yon.id===S.me||(has('birim_yon')&&me().birim===r.birim)){r.d='arastirma';r.h.push({t:stamp(),by:S.me,a:yon?'Birim onayı (kendi talebi)':'Birim yöneticisi tanımlı değil, araştırmaya geçti'})}
   if(bsec){r.d='arastirma';r.h.push({t:stamp(),by:S.me,a:'Form talep vermeyen birime ait: satın alma talep birimini seçecek'});notify(usersR('satinalma'),id+' · '+t+': birim talep vermez, talep birimini seçmen gerekiyor.',id)}
-  S.reqs.unshift(r);L('Satın alma talebi açtı: '+t,id);notifyStep(r);save();closeM();render();toast(id+' → '+ST[r.d])};
+  S.reqs.unshift(r);L('Satın alma talebi açtı: '+t,id);notifyStep(r);save();closeM();render();toast(id+' → '+ST[r.d]);ui().saSel=id;delete WZ.nr;sonuc({r,baslik:'Talep gönderildi',acik:t+' · '+id+' → '+ST[r.d],kime:stepTargets(r),geri:false})};
 ACT.saOpen=id=>go(id);
 ACT.saBirim=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||!r.bsec||r.birim||!talepAlim())return toast('Bu işlem için yetkin yok',1);openM('Talep birimini seç',`<p style="margin-top:0">Bu form talep vermeyen bir birime ait. Talebi hangi birim adına işleyeceğini seç.</p><div class="form"><div class="wide"><label for="sbB">Talep birimi</label><select id="sbB">${opt('','Birim seç…',true)}${talepBirimler().map(b=>opt(b,b)).join('')}</select></div></div>`,B('Vazgeç','closeM')+B('Kaydet','saBirimGo',id,'pri'))};
 ACT.saBirimGo=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||!r.bsec||r.birim||!talepAlim())return toast('Bu işlem için yetkin yok',1);const b=val('sbB');if(!talepBirimler().includes(b))return toast('Birimi seç',1);r.birim=b;delete r.bsec;r.h.push({t:stamp(),by:S.me,a:'Talep birimini seçti: '+b});L('Talep birimini seçti: '+b,r.id);notify([r.by,r.adina],r.id+' talebinin birimi '+b+' olarak işlendi.',r.id);save();closeM();render();toast('Birim kaydedildi')};
-ACT.saOk=id=>{const r=S.reqs.find(x=>x.id===id);if(!canAct(r))return;const px=isProxy(r);if(px&&!TMP.apDoc)return toast('İmzalı belgeyi yükle',1);const ap=reqApprover(r);const lab={birim_onay:'birim',finans_onay:'finans',gm_onay:'limit üstü'}[r.d];
+ACT.saOk=id=>{const r=S.reqs.find(x=>x.id===id);if(!canAct(r))return;snapR(r);const px=isProxy(r);if(px&&!TMP.apDoc)return toast('İmzalı belgeyi yükle',1);const ap=reqApprover(r);const lab={birim_onay:'birim',finans_onay:'finans',gm_onay:'limit üstü'}[r.d];
   r.h.push({t:stamp(),by:S.me,a:px?nm(ap.u.id)+' adına imzalı belgeyle '+lab+' onayı verdi ('+trD(val('apT'))+')':lab.charAt(0).toUpperCase()+lab.slice(1)+' onayı verdi',belge:px?TMP.apDoc:null});
   const after=r.acil?'fatura':'siparis';if(r.d==='birim_onay')r.d=r.acil?'finans_onay':'arastirma';else if(r.d==='finans_onay'){if(tot(r)<S.ayar.gmLimit){r.d=after;r.h.push({t:stamp(),by:S.me,a:'KDV hariç tutar onay limitinin altında ('+tl(S.ayar.gmLimit)+'), limit üstü onay gerekmedi'})}else r.d='gm_onay'}else if(r.d==='gm_onay')r.d=after;if(r.d==='fatura'&&r.irs)rematch(r.irs.no);
-  L(lab+' onayı'+(px?' (imzalı belgeyle, '+nm(ap.u.id)+' adına)':''),r.id);notifyStep(r);save();closeM();render();toast(r.id+' → '+ST[r.d])};
-ACT.saGeri=id=>openM('Talebi geri çek','<p style="margin-top:0">Talep onay sürecinden çıkar ve "Reddedilen / geri çekilen" listesine taşınır.</p><label for="rdG">Neden geri çekiyorsun? (isteğe bağlı)</label><textarea id="rdG"></textarea>',B('Vazgeç','closeM','')+B('Geri çek','saGeriOk',id,'danger'));
-ACT.saGeriOk=id=>{const r=S.reqs.find(x=>x.id===id);if(!canWithdraw(r))return;const n=val('rdG').trim();r.h.push({t:stamp(),by:S.me,a:'Talebi geri çekti ('+ST[r.d]+' aşamasındayken)',not:n});const ppl=r.h.map(x=>x.by);r.d='geri';L('Talebi geri çekti',r.id);notify(ppl,r.id+' · '+r.acik+' talep sahibi tarafından geri çekildi'+(n?': '+n:''),r.id);save();closeM();render();toast('Talep geri çekildi')};
-ACT.saRed=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||!canAct(r))return;TMP.rdDoc=null;const px=isProxy(r);openM('Talebi reddet',`<p style="margin-top:0">Talep sahibine gerekçenle birlikte bildirim gider.</p><label for="rdN">Reddetme gerekçesi (zorunlu)</label><textarea id="rdN"></textarea>${px?proxyDocBox(r,'rdDoc','İmzalı belge (zorunlu)'):''}`,B('Vazgeç','closeM','')+B('Reddet','saRedOk',id,'danger'))};
-ACT.saRedOk=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||!canAct(r))return;const n=val('rdN').trim();if(!n)return toast('Sebep yaz',1);const px=isProxy(r);if(px&&!TMP.rdDoc)return toast('Vekaleten reddetmek için imzalı belgeyi yükle',1);const ap=reqApprover(r);r.h.push({t:stamp(),by:S.me,a:'Reddetti ('+ST[r.d]+')'+(px?' · '+nm(ap.u.id)+' adına imzalı belgeyle':''),not:n,belge:px?TMP.rdDoc:null});TMP.rdDoc=null;r.d='red';L('Talebi reddetti',r.id);notify([r.by,r.adina],'Talebin reddedildi: '+r.acik+'. Gerekçe: '+n,r.id);save();closeM();render();toast('Reddedildi')};
-ACT.saRev=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||!['finans_onay','gm_onay'].includes(r.d)||!canAct(r))return;TMP.rvDoc=null;const px=isProxy(r);
-  openM('Satın almaya geri gönder (revize)',`<p style="margin-top:0">Talep teklif aşamasına döner. Satın alma yazdığın gerekçeyi görür, teklifleri düzeltip yeniden gönderir.</p><label for="rvN">Ne düzeltilsin? (zorunlu)</label><textarea id="rvN" placeholder="Örn. başka bir firmadan daha teklif al"></textarea>${px?proxyDocBox(r,'rvDoc','İmzalı belge (isteğe bağlı)'):''}`,B('Vazgeç','closeM','')+B('Geri gönder','saRevOk',id,'pri'))};
-ACT.saRevOk=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||!['finans_onay','gm_onay'].includes(r.d)||!canAct(r))return;const n=val('rvN').trim();if(!n)return toast('Gerekçeyi yaz',1);const px=isProxy(r),ap=reqApprover(r);const lab=r.d==='gm_onay'?'limit üstü':'finans';
+  L(lab+' onayı'+(px?' (imzalı belgeyle, '+nm(ap.u.id)+' adına)':''),r.id);notifyStep(r);save();closeM();render();toast(r.id+' → '+ST[r.d]);sonuc({r,baslik:'Onaylandı',acik:r.acik+' → '+ST[r.d],kime:stepTargets(r).concat([r.by,r.adina]),geri:true})};
+ACT.saGeriOk=(id,sb)=>{const r=S.reqs.find(x=>x.id===id);if(!canWithdraw(r))return;const n=rsn(sb,'rdG');snapR(r);r.h.push({t:stamp(),by:S.me,a:'Talebi geri çekti ('+ST[r.d]+' aşamasındayken)',not:n});const ppl=r.h.map(x=>x.by);r.d='geri';L('Talebi geri çekti',r.id);notify(ppl,r.id+' · '+r.acik+' talep sahibi tarafından geri çekildi'+(n?': '+n:''),r.id);save();closeM();render();toast('Talep geri çekildi');sonuc({r,baslik:'Talep geri çekildi',acik:r.acik,kime:ppl,geri:true})};
+ACT.saRedOk=(id,sb)=>{const r=S.reqs.find(x=>x.id===id);if(!r||!canAct(r))return;snapR(r);const n=rsn(sb,'rdN');if(!n)return toast('Sebep yaz',1);const px=isProxy(r);if(px&&!TMP.rdDoc)return toast('Vekaleten reddetmek için imzalı belgeyi yükle',1);const ap=reqApprover(r);r.h.push({t:stamp(),by:S.me,a:'Reddetti ('+ST[r.d]+')'+(px?' · '+nm(ap.u.id)+' adına imzalı belgeyle':''),not:n,belge:px?TMP.rdDoc:null});TMP.rdDoc=null;r.d='red';L('Talebi reddetti',r.id);notify([r.by,r.adina],'Talebin reddedildi: '+r.acik+'. Gerekçe: '+n,r.id);save();closeM();render();toast('Reddedildi');sonuc({r,baslik:'Talep reddedildi',acik:r.acik,kime:[r.by,r.adina],geri:true})};
+ACT.saRevOk=(id,sb)=>{const r=S.reqs.find(x=>x.id===id);if(!r||!['finans_onay','gm_onay'].includes(r.d)||!canAct(r))return;const n=rsn(sb,'rvN');snapR(r);if(!n)return toast('Gerekçeyi yaz',1);const px=isProxy(r),ap=reqApprover(r);const lab=r.d==='gm_onay'?'limit üstü':'finans';
   r.h.push({t:stamp(),by:S.me,a:'Satın almaya geri gönderdi (revize, '+lab+' aşaması)'+(px?' · '+nm(ap.u.id)+' adına'+(TMP.rvDoc?' imzalı belgeyle':''):''),not:n,belge:TMP.rvDoc||null});TMP.rvDoc=null;r.d='arastirma';r.rev=(r.rev||0)+1;
-  L('Revizyona geri gönderdi ('+lab+')',r.id);notify(usersR('satinalma'),r.id+' · '+r.acik+': '+lab+' aşamasından revize için geri geldi. Gerekçe: '+n,r.id);notify([r.by,r.adina],'Talebin revizyona gönderildi: '+r.acik+' (satın alma teklifleri güncelleyecek)',r.id);save();closeM();render();toast('Satın almaya geri gönderildi')};
+  L('Revizyona geri gönderdi ('+lab+')',r.id);notify(usersR('satinalma'),r.id+' · '+r.acik+': '+lab+' aşamasından revize için geri geldi. Gerekçe: '+n,r.id);notify([r.by,r.adina],'Talebin revizyona gönderildi: '+r.acik+' (satın alma teklifleri güncelleyecek)',r.id);save();closeM();render();toast('Satın almaya geri gönderildi');sonuc({r,baslik:'Satın almaya geri gönderildi',acik:r.acik,kime:usersR('satinalma').concat([r.by,r.adina]),geri:true})};
 ACT.saCopy=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||!canReq(r)||!canNew())return;ACT.saNew();NR=r.kal.map(k=>k.u?{u:k.u,q:k.q}:{ad:k.ad||'',q:k.q,b:k.b||'adet'});rowsRe('nr');const set=(i,v)=>{const e=document.getElementById(i);if(e)e.value=v};set('nrT',r.acik);set('nrG',r.ger||'');if(myTalepB().includes(r.birim))set('nrBi',r.birim);if(r.adina&&r.adina!==S.me)set('nrAd',r.adina);TMP.nrCopy=r.id;toast('Kalemler dolu geldi. Kontrol edip gönder')};
-ACT.saTek=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||r.d!=='arastirma'||!canAct(r))return;if(r.bsec&&!r.birim)return toast('Önce talep birimini seç (talep sayfasında)',1);const tk=[];
+ACT.saTek=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||r.d!=='arastirma'||!canAct(r))return;snapR(r);if(r.bsec&&!r.birim)return toast('Önce talep birimini seç (talep sayfasında)',1);const tk=[];
   for(let j=0;j<5;j++){const cd=document.getElementById('tkc'+j);if(cd&&cd.hidden)continue;const td=val('tk'+j+'n').trim().replace(/\s+/g,' ');const raw=r.kal.map((_,i)=>num(val('tk'+j+'f'+i)));if(!td&&raw.every(isNaN))continue;if(!td)return toast('Tedarikçi '+(j+1)+' adını yaz',1);
     if(raw.some(x=>!isNaN(x)&&x<0))return toast(td+': fiyat eksi olamaz',1);
     const fg=raw.map(x=>isNaN(x)||x<=0?0:x);if(fg.every(x=>!x))return toast(td+' için en az bir kalemin fiyatını gir. Hiç fiyatı olmayan (boş ya da 0 ₺) teklif kaydedilmez',1);
@@ -2902,8 +2942,8 @@ ACT.saTek=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||r.d!=='arastirma'||!canA
   r.kal.forEach((k,i)=>{k.kdv=kvv[i]});tk.forEach(x=>{x.belge=TMP['tkd'+x.j]||(TMP['tkx'+x.j]?null:(r.tek[x.j]||{}).belge)||null});
   r.tek=tk.map(x=>({td:x.td,f:x.f,isk:x.isk,belge:x.belge,vade:x.vade,tes:x.tes,gec:x.gec,kdvD:x.kdvD,fg:x.kdvD?x.fg:null}));r.sec=sec;
   tk.forEach(x=>{if(!supFind(x.td)){const s=supAdd(x.td);if(s)L('Tedarikçi ekledi (teklifle): '+s.ad,s.id)}});
-  const c=calc(r);const yb=birimYonOf(r.birim);r.d=r.acil&&yb&&yb.id!==S.me?'birim_onay':'finans_onay';r.h.push({t:stamp(),by:S.me,a:tk.length+' teklif girdi, '+r.tek[sec].td+' seçildi ('+tl(c.net)+' + KDV '+tl(c.kdv)+' = '+tl(c.top)+')',not:val('tkG').trim()});ui().tkPick='';L('Teklif girdi',r.id);notifyStep(r);save();closeM();render();toast(ST[r.d])};
-ACT.saSip=id=>{const r=S.reqs.find(x=>x.id===id);const no=val('spN').trim();if(!no)return toast('Sipariş no yaz',1);r.sip={no,t:TODAY,tah:val('spT'),td:r.tek[r.sec].td};r.d='teslim';r.h.push({t:stamp(),by:S.me,a:'Sipariş verdi: '+no});L('Sipariş verdi: '+no,r.id);notifyStep(r);save();closeM();render();toast('Teslimat bekleniyor')};
+  const c=calc(r);const yb=birimYonOf(r.birim);r.d=r.acil&&yb&&yb.id!==S.me?'birim_onay':'finans_onay';r.h.push({t:stamp(),by:S.me,a:tk.length+' teklif girdi, '+r.tek[sec].td+' seçildi ('+tl(c.net)+' + KDV '+tl(c.kdv)+' = '+tl(c.top)+')',not:val('tkG').trim()});ui().tkPick='';L('Teklif girdi',r.id);notifyStep(r);save();closeM();render();toast(ST[r.d]);delete WZ.tk;sonuc({r,baslik:'Teklifler gönderildi',acik:r.acik+' → '+ST[r.d],kime:stepTargets(r).concat([r.by,r.adina]),geri:true})};
+ACT.saSip=id=>{const r=S.reqs.find(x=>x.id===id);snapR(r);const no=val('spN').trim();if(!no)return toast('Sipariş no yaz',1);r.sip={no,t:TODAY,tah:val('spT'),td:r.tek[r.sec].td};r.d='teslim';r.h.push({t:stamp(),by:S.me,a:'Sipariş verdi: '+no});L('Sipariş verdi: '+no,r.id);notifyStep(r);save();closeM();render();toast('Teslimat bekleniyor');sonuc({r,baslik:'Sipariş verildi',acik:r.acik+' · '+r.sip.no,kime:stepTargets(r).concat([r.by,r.adina]),geri:true})};
 ACT.irTab=t=>{ui().irs.tab=t;render()};
 ACT.irGo=t=>{ui().irs=Object.assign(ui().irs||{},{tab:t});go('teslim')};
 ACT.irsNew=id=>{const r=S.reqs.find(x=>x.id===id);ui().irs={tab:'sip',s:r.sip.td,o:id};go('teslim')};
@@ -2913,7 +2953,7 @@ const irsDup=no=>S.reqs.some(x=>(x.irsH||(x.irs?[x.irs]:[])).some(d=>norm(d.no)=
 const dlvTot=(r,dl)=>{const h=r.irsH||[];if(h.length>1){const t=r.kal.map(()=>0);h.forEach(d=>d.q.forEach((v,i)=>{t[i]=Math.round(((t[i]||0)+v)*1000)/1000}));return t}return dl.q};
 const dlvOf=no=>{for(const r of S.reqs)for(const d of (r.irsH||(r.irs?[r.irs]:[])))if(norm(d.no)===norm(no))return{r,d};return null};
 /* varsayılan teslim yeri ve yer uyarısı */
-const defLoc=r=>{const l=LOCS.find(x=>x.ad===r.birim);if(l)return l.id;const k=r.kal.find(x=>x.u);const p=k&&P(k.u);return p&&p.kat==='taze'?'D1':'D2'};
+const defLoc=r=>{const base=LOCS.find(x=>x.ad===r.birim);const it=r.kal.filter(k=>k.u);if(it.length){const ks=it.map(k=>P(k.u)).filter(Boolean);if(ks.length===it.length&&ks.every(p=>p.kat==='kantin')&&base&&base.t==='kantin')return base.id;const dp=['D1','D2'].filter(d=>it.every(k=>prodsFor(d).some(p=>p.id===k.u)));if(dp.length===1)return dp[0]}if(base)return base.id;const k=r.kal.find(x=>x.u);const p=k&&P(k.u);return p&&p.kat==='taze'?'D1':'D2'};
 const irWarnHtml=(kal,l)=>{const ps=prodsFor(l).map(p=>p.id);const bad=[...new Set((kal||[]).filter(k=>k.u&&!ps.includes(k.u)).map(k=>P(k.u).ad))];return bad.length?`<div class="callout" style="margin:10px 0 0"><b>Dikkat:</b> ${esc(bad.join(', '))} ürünü <b>${esc(LOC(l).ad)}</b> yerinde listelenmiyor. Yanlış yeri seçmiş olabilirsin, bir daha bak.</div>`:''};
 function irWarnUpd(){const e=document.getElementById('irWarn');if(!e)return;const g=ui().irs||{};const r=g.tab==='sip'?S.reqs.find(x=>x.id===g.o):null;e.innerHTML=irWarnHtml(r?r.kal:AR,val('irL')||val('aL')||g.l)}
 /* irsaliye miktar kontrolü: sipariş kalanını aşarsa uyarı, 2 katını aşarsa engel */
@@ -2934,13 +2974,13 @@ function irsDo(id,force){const r=S.reqs.find(x=>x.id===id);if(!r||r.d!=='teslim'
   if(anyK&&mode==='bekle'){r.kismi=true;r.h.push({t:stamp(),by:S.me,a:'Kısmi teslim aldı, irsaliye '+no+(n?', stoğa girdi ('+LOC(l).ad+')':'')+'. Kalan bekleniyor: '+kTxt,not:xN});L('Kısmi teslim: '+no,r.id);notify(usersR('satinalma'),r.id+' · '+r.acik+': kısmi teslim alındı, kalan bekleniyor ('+kTxt+')',r.id);toast('Kısmi teslim kaydedildi, sipariş açık kaldı')}
   else{r.kismi=false;if(anyK)r.eksik=kalan;r.d='irsaliye_onay';r.h.push({t:stamp(),by:S.me,a:'Teslim aldı, irsaliye '+no+' girdi'+(n?', '+n+' kalem stoğa girdi ('+LOC(l).ad+')':'')+(anyK?'. Eksik kapatıldı, gelmeyecek: '+kTxt:''),not:xN});L('İrsaliye girdi: '+no,r.id);notifyStep(r);toast(anyK?'Eksik olarak kapatıldı, satın alma kontrol edecek':'Stoğa girdi, satın alma kontrol edecek')}
   if(chk.over.length)notify(usersR('satinalma'),r.id+' · '+r.acik+': siparişten fazla geldi ('+chk.over.map(o=>kalAd(o.k)+' +'+fmt(o.prev+o.v-o.k.q,2)).join(', ')+')',r.id);
-  rematch(no);TMP={};ui().irs={tab:'sip'};save();render()}
+  rematch(no);TMP={};ui().irs={tab:'sip'};delete WZ.ir;WZD.ir=false;wzDraftClear();save();render();sonuc({r,baslik:r.d==='irsaliye_onay'?'İrsaliye kaydedildi, stoğa girdi':'Kısmi teslim kaydedildi',acik:r.acik+' · '+no,kime:r.d==='irsaliye_onay'?stepTargets(r):usersR('satinalma'),geri:false})}
 ACT.acilSave=()=>{const l=val('aL'),td=val('aS').trim(),no=val('aN').trim(),w=val('aW').trim(),bi=val('aB');if(!talepBirimler().includes(bi))return toast('Kimin ihtiyacı olduğunu seç',1);const kal=cleanRows(AR);if(!td)return toast('Firmayı yaz',1);if(!kal.length)return toast('En az bir kalem ve miktar gir',1);if(!w)return toast('Neden siparişsiz geldiğini yaz',1);if(!no)return toast('İrsaliye / fiş no yaz',1);if(irsDup(no))return toast('Bu irsaliye no zaten kayıtlı',1);if(!TMP.aF)return toast('İrsaliyenin fotoğrafını ekle',1);
   const t=val('aT')||TODAY;const id='SA-2026-'+String(++S.seq.sa).padStart(4,'0');const r={id,t,by:S.me,birim:bi,acil:true,acik:'Siparişsiz teslimat: '+td,ger:w,kal,tek:[],sec:0,irs:{no,t,lok:l,q:kal.map(k=>k.q),foto:TMP.aF,by:S.me,not:'',td},d:'arastirma',h:[]};
   let n=0;kal.forEach(k=>{if(k.u){S.mv.push({id:'m'+(++S.seq.mv),t,k:'g',l,u:k.u,q:k.q,by:S.me,ref:id,n:'Siparişsiz irsaliye '+no});n++}});r.h.push({t:stamp(),by:S.me,a:'Siparişsiz teslim aldı, irsaliye '+no+' girdi'+(n?', stoğa girdi ('+LOC(l).ad+')':'')});
-  r.irsH=[{...r.irs}];r.irs.nos=[no];S.reqs.unshift(r);L('Siparişsiz teslimat girdi: '+td+' / '+no,id);rematch(no);notifyStep(r);AR=[];TMP={};save();render();toast(id+' açıldı, satın almaya düştü')};
+  r.irsH=[{...r.irs}];r.irs.nos=[no];S.reqs.unshift(r);L('Siparişsiz teslimat girdi: '+td+' / '+no,id);rematch(no);notifyStep(r);AR=[];TMP={};delete WZ.ar;WZD.ar=false;wzDraftClear();save();render();toast(id+' açıldı, satın almaya düştü');sonuc({r,baslik:'Siparişsiz teslimat kaydedildi, stoğa girdi',acik:r.acik+' · '+id+' → satın almaya düştü',kime:stepTargets(r),geri:false})};
 ACT.irsFix=id=>{const r=S.reqs.find(x=>x.id===id);const q=r.kal.map((_,i)=>num(val('fx'+i)));if(q.some(x=>isNaN(x)||x<0))return toast('Miktarları kontrol et',1);let n=0;q.forEach((v,i)=>{const d=Math.round((v-r.irs.q[i])*1000)/1000;if(!d)return;const k=r.kal[i];if(k.u)S.mv.push({id:'m'+(++S.seq.mv),t:TODAY,k:'g',l:r.irs.lok,u:k.u,q:d,by:S.me,ref:r.id,n:'İrsaliye düzeltmesi '+r.irs.no});r.h.push({t:stamp(),by:S.me,a:'İrsaliye miktarını düzeltti: '+kalAd(k)+' '+fmt(r.irs.q[i],2)+' → '+fmt(v,2)});r.irs.q[i]=v;if(r.irsH&&r.irsH.length){const ld=r.irsH[r.irsH.length-1];ld.q[i]=Math.max(0,ld.q[i]+d)}n++});if(!n)return toast('Değişiklik yok');L('İrsaliye düzeltti: '+r.irs.no,r.id);rematch(r.irs.no);save();render();toast('Düzeltildi, stok güncellendi')};
-ACT.irsOk=id=>{const r=S.reqs.find(x=>x.id===id);if(!has('satinalma'))return;r.d='fatura';r.h.push({t:stamp(),by:S.me,a:'İrsaliyeyi kontrol etti'});L('İrsaliye kontrol etti: '+r.irs.no,r.id);(r.irs.nos||[r.irs.no]).forEach(rematch);notifyStep(r);save();closeM();render();toast('Fatura bekleniyor')};
+ACT.irsOk=id=>{const r=S.reqs.find(x=>x.id===id);if(!has('satinalma'))return;snapR(r);r.d='fatura';r.h.push({t:stamp(),by:S.me,a:'İrsaliyeyi kontrol etti'});L('İrsaliye kontrol etti: '+r.irs.no,r.id);(r.irs.nos||[r.irs.no]).forEach(rematch);notifyStep(r);save();closeM();render();toast('Fatura bekleniyor');sonuc({r,baslik:'İrsaliye kontrol edildi',acik:r.acik+' → '+ST[r.d],kime:stepTargets(r).concat([r.by,r.adina]),geri:true})};
 /* fatura */
 ACT.invOpen=id=>go('fatura-'+id);
 ACT.invSample=()=>{try{addInvs([parseUBL(sampleXML())],'Luca XML')}catch(e){toast(e.message,1)}};
@@ -2954,15 +2994,13 @@ ACT.invManSave=()=>{if(!any('muhasebe','satinalma'))return;
   if(lines.length<rows.length)return toast((rows.length-lines.length)+' satır okunamadı. Her satır: ürün;miktar;birim fiyat;iskonto;KDV',1);
   const n0=S.invs.length;addInvs([{no,t,td,irsNo,vade,tur,lines}],'Elle');
   if(S.invs.length>n0){closeM();toast('Fatura eklendi')}};
-ACT.invClose=id=>{const i=S.invs.find(x=>x.id===id);if(!i||!has('muhasebe')||isIade(i))return;const r=S.reqs.find(x=>x.id===i.req);if(!r||r.d!=='fatura')return toast('Talep fatura aşamasında değil',1);const n=val('ivN').trim();if(i.fark.length&&!n)return toast('Fark açıklaması yaz',1);i.not=n;i.durum='kapandi';r.d='kapandi';r.inv=i.id;r.h.push({t:stamp(),by:S.me,a:'Faturayı ('+i.no+') eşleştirip kapattı'+(i.fark.length?' — farkla':''),not:n});L('Fatura kapattı: '+i.no,r.id);save();closeM();render();toast('Talep kapandı')};
-ACT.invDel=id=>{if(!any('muhasebe','satinalma'))return;const i=S.invs.find(x=>x.id===id);if(!i||i.durum==='kapandi')return;openM('Faturayı sil',`<p style="margin-top:0"><b>${esc(i.no)}</b> · ${esc(i.td)} · ${tl(invCalc(i).top)}<br>Fatura silinecek ve bağlı talepten ayrılacak. Bu işlem geri alınamaz; gerekçe hareket loguna yazılır.</p><label for="dlR">Silme gerekçesi (zorunlu)</label><textarea id="dlR" placeholder="Örn: mükerrer yükleme, yanlış tedarikçi, iptal edilen fatura…"></textarea>`,B('Vazgeç','closeM','')+B('Faturayı sil','invDelOk',id,'danger'))};
-ACT.invDelOk=id=>{const why=val('dlR').trim();if(!any('muhasebe','satinalma'))return;const i=S.invs.find(x=>x.id===id);if(!i||i.durum==='kapandi')return closeM();if(why.length<3)return toast('Silme gerekçesini yaz',1);
+ACT.invClose=id=>{const i=S.invs.find(x=>x.id===id);if(!i||!has('muhasebe')||isIade(i))return;const r=S.reqs.find(x=>x.id===i.req);if(!r||r.d!=='fatura')return toast('Talep fatura aşamasında değil',1);const n=val('ivN').trim();if(i.fark.length&&!n)return toast('Fark açıklaması yaz',1);i.not=n;i.durum='kapandi';r.d='kapandi';r.inv=i.id;r.h.push({t:stamp(),by:S.me,a:'Faturayı ('+i.no+') eşleştirip kapattı'+(i.fark.length?' — farkla':''),not:n});L('Fatura kapattı: '+i.no,r.id);save();closeM();render();toast('Talep kapandı');sonuc({r,baslik:'Talep kapandı',acik:r.acik+' · fatura '+i.no+(i.fark.length?' (farkla)':''),kime:[r.by,r.adina],geri:false})};
+ACT.invDelOk=(id,sb)=>{const why=rsn(sb,'dlR');if(!any('muhasebe','satinalma'))return;const i=S.invs.find(x=>x.id===id);if(!i||i.durum==='kapandi')return closeM();if(why.length<3)return toast('Silme gerekçesini yaz',1);
   const r=S.reqs.find(x=>x.id===i.req);S.invs=S.invs.filter(x=>x.id!==id);S.reqs.forEach(q=>{if(q.inv===id)q.inv=null});S.invs.forEach(x=>{if(x.iadeRef===id)x.iadeRef=''});
   if(r)r.h.push({t:stamp(),by:S.me,a:'Bağlı faturayı ('+i.no+') sildi',not:why});
   L('Fatura sildi: '+i.no+' — gerekçe: '+why,i.req||'');if(i.irsNo)rematch(i.irsNo);save();closeM();go('fatura');toast('Fatura silindi')};
 ACT.invPay=id=>{if(!has('muhasebe'))return;const i=S.invs.find(x=>x.id===id);if(!i||isIade(i))return;openM('Ödendi olarak işaretle',`<p style="margin-top:0"><b>${esc(i.no)}</b> · ${esc(i.td)} · ${tl(invCalc(i).top)}</p><div class="form"><div><label for="pyT">Ödeme tarihi</label><input type="date" id="pyT" value="${TODAY}"></div></div>`,B('Vazgeç','closeM','')+B('Ödendi','invPayOk',id,'pri'))};
-ACT.invPayOk=id=>{const t=val('pyT');if(!has('muhasebe'))return;const i=S.invs.find(x=>x.id===id);if(!i||isIade(i))return;if(!t)return toast('Ödeme tarihini seç',1);if(t>TODAY)return toast('Ödeme tarihi ileri bir gün olamaz',1);i.odeme={d:'odendi',t,by:S.me};L('Fatura ödendi: '+i.no+' ('+t+')',i.req||'');save();closeM();render();toast('Ödendi olarak işaretlendi')};
-ACT.invUnpay=id=>{if(!has('muhasebe'))return;const i=S.invs.find(x=>x.id===id);if(!i||!invOdendi(i))return;i.odeme={d:'odenmedi',t:''};L('Fatura ödeme işareti geri alındı: '+i.no,i.req||'');save();render();toast('Ödenmedi olarak geri alındı')};
+ACT.invPayOk=id=>{const t=val('pyT');if(!has('muhasebe'))return;const i=S.invs.find(x=>x.id===id);if(!i||isIade(i))return;if(!t)return toast('Ödeme tarihini seç',1);if(t>TODAY)return toast('Ödeme tarihi ileri bir gün olamaz',1);i.odeme={d:'odendi',t,by:S.me};L('Fatura ödendi: '+i.no+' ('+t+')',i.req||'');save();closeM();render();toast('Ödendi olarak işaretlendi');sonuc({r:null,baslik:'Ödeme işlendi',acik:i.no+' · '+tl(invCalc(i).top)+' · '+trD(t),kime:[],geri:false})};
 ACT.invVade=id=>{if(!any('muhasebe','satinalma'))return;const i=S.invs.find(x=>x.id===id);if(!i||isIade(i))return;openM('Vade tarihi',`<p style="margin-top:0"><b>${esc(i.no)}</b> · ${esc(i.td)}</p><div class="form"><div><label for="vdT">Vade tarihi</label><input type="date" id="vdT" value="${esc(i.vade||'')}"></div></div><p class="small muted">Boş bırakırsan vade kaldırılır.</p>`,B('Vazgeç','closeM','')+B('Kaydet','invVadeOk',id,'pri'))};
 ACT.invVadeOk=id=>{const v=val('vdT');if(!any('muhasebe','satinalma'))return;const i=S.invs.find(x=>x.id===id);if(!i)return;i.vade=v;L('Fatura vadesi '+(v?'girildi: '+v:'kaldırıldı')+' — '+i.no,i.req||'');save();closeM();render();toast('Vade kaydedildi')};
 ACT.invBind=id=>{if(!any('muhasebe','satinalma'))return;const i=S.invs.find(x=>x.id===id);if(!i||isIade(i)||i.durum!=='eslesmedi')return;const cand=[],bekl=[];
@@ -3000,7 +3038,6 @@ ACT.posApply=()=>{const l=ui().lok,t=val('posT')||TODAY,p=ui().pos;if(!p)return;
 ACT.ygFill=()=>{const g=ui().yg;g.k=val('ygK');g.o=val('ygO');g.al=val('ygA');if(!(num(g.k)>=0)&&!(num(g.o)>=0))return toast('Önce kişi sayılarını gir',1);g.fill=true;render();g.fill=false};
 ACT.ygSave=()=>{const g=ui().yg,k=num(val('ygK')),o=num(val('ygO')),al=val('ygA');if(!(k>=0)||!(o>=0))return toast('Kişi sayılarını gir',1);if(!al)return toast('Teslim alan ustayı seç',1);const items=Array.from(document.querySelectorAll('.fq')).map(i=>({u:i.dataset.u,q:num(i.value)})).filter(x=>x.q>0);if(!items.length)return toast('Mutfağa çıkan en az bir ürün gir',1);const th=theo(S.dishes,S.menu[dow(g.t)],k,o);const thr={};for(const u in th)thr[u]=rq(P(u).b,th[u]);
   items.forEach(x=>S.mv.push({id:'m'+(++S.seq.mv),t:g.t,k:'c',n:'tuketim',l:g.l,u:x.u,q:x.q,by:S.me,al}));S.por.push({t:g.t,l:g.l,k,o,th:thr,art:num(val('ygR'))||0,num:$('#ygN').checked,al,by:S.me});L('Yemekhane günü kapattı: '+LOC(g.l).ad+' '+g.t+' ('+(k+o)+' kişi)',LOC(g.l).ad);g.k=g.o='';save();render();toast('Gün kaydedildi')};
-ACT.ygDel=()=>{const g=ui().yg;S.por=S.por.filter(p=>!(p.l===g.l&&p.t===g.t));S.mv=S.mv.filter(x=>!(x.k==='c'&&x.n==='tuketim'&&x.l===g.l&&x.t===g.t));L('Yemekhane gün kaydını sildi: '+g.l+' '+g.t,LOC(g.l).ad);save();render();toast('Silindi, yeniden girebilirsin')};
 ACT.ihReq=()=>{if(!canNew())return toast('Bu işlem için yetkin yok',1);const rows=ui().ihRows||[];if(!rows.length)return toast('Alınacak ürün yok');const k=birimYonOf(LOC('Y1').ad);const id='SA-2026-'+String(++S.seq.sa).padStart(4,'0');S.reqs.unshift({id,t:TODAY,by:S.me,adina:k?k.id:null,birim:LOC('Y1').ad,acik:'Menü ihtiyacı ('+(ui().ihN||14)+' gün)',ger:'Menü planı ve reçetelerden hesaplandı.',kal:rows.map(r=>({u:r.u,q:r.q})),tek:[],sec:0,d:'birim_onay',h:[{t:stamp(),by:S.me,a:'İhtiyaç tahmininden talep oluşturdu'+(k?' ('+nm(k.id)+' adına)':'')}]});L('İhtiyaç tahmininden talep açtı',id);save();go(id);toast(id+' oluşturuldu')};
 ACT.menuEd=w=>{const m=S.menu[w]||{k:[],o:[]};const box=(key)=>S.dishes.map(d=>`<label class="chk"><input type="checkbox" data-mk="${key}" value="${esc(d.id)}"${m[key].includes(d.id)?' checked':''}> ${esc(d.ad)}</label>`).join('');openM(GUN[w]+' menüsü',`<div class="grid"><div><h3 style="margin-bottom:8px">Kahvaltı</h3>${box('k')}</div><div><h3 style="margin-bottom:8px">Öğle</h3>${box('o')}</div></div>`,B('Kaydet','menuSave',w,'pri'))};
 ACT.menuSave=w=>{const g=k=>Array.from(document.querySelectorAll(`input[data-mk="${k}"]:checked`)).map(i=>i.value);S.menu[w]={k:g('k'),o:g('o')};L('Menü güncelledi: '+GUN[w],'');save();closeM();render();toast('Menü kaydedildi')};
@@ -3051,7 +3088,7 @@ function expData0(r){
   if(r==='zimmet')return zmExport();
   if(r==='katalog')return{title:'Ürün kataloğu',sub:trD(TODAY)+' · fiyat kataloğa yazılmaz',sheets:[{name:'Katalog',cols:['Kod','Muhasebe kodu','Ürün adı','Kategori','Birim','KDV %','Kullanıldığı yer','Formlar','Min stok','Durum','Kaynak','Etiket'],rows:S.prods.slice().sort((a,b)=>(a.mkod?1:0)-(b.mkod?1:0)||(a.kod<b.kod?-1:1)).map(p=>[p.kod,p.mkod||'',p.ad,p.kt,p.b,p.kdv,catYerTxt(p),(p.frm||[]).join(', '),p.min==null?'':p.min,p.aktif===false?'Pasif':'Aktif',catSrc(p),(p.etk||[]).join(', ')])}]};
   if(r==='tedarikci'){const dd=x=>x?pd(x):'';return{title:'Tedarikçiler',sub:trD(TODAY),sheets:[{name:'Tedarikçiler',cols:['Firma','Vergi no','Yetkili kişi','Telefon','E-posta','Adres','Ürün grupları','İşletme belgesi','İşletme belgesi geçerlilik','HACCP / ISO 22000','HACCP geçerlilik','Soğuk zincir','Teslimat notu','Vade (gün)','Notlar','Durum','Belge uyarısı','Teklif sayısı','Sipariş sayısı','Fatura sayısı'],rows:supSorted().map(s=>{const st=supStats(s);return[s.ad,s.vergi,s.yetkili,s.tel,s.eposta,s.adres,s.grup,s.isl&&s.isl.var?'Var':'Yok',s.isl&&s.isl.var?dd(s.isl.t):'',s.haccp&&s.haccp.var?'Var':'Yok',s.haccp&&s.haccp.var?dd(s.haccp.t):'',s.soguk?'Var':'Yok',s.tesNot,s.vade===''||s.vade==null?'':+s.vade,s.not,s.aktif===false?'Pasif':'Aktif',supWarn(s).map(x=>x.t).join('; '),st.tk.length,st.sp.length,st.fv.length]})}]}}
-  if(r==='satin'||r.startsWith('satin-')){if(isKan())return null;const sb=SUBS.find(x=>x[0]===r);if(!sb)return null;const q=norm(ui().saQ||'');let arr=reqBase().filter(x=>sb[2].includes(x.d));if(q)arr=arr.filter(x=>norm(x.id+' '+x.acik+' '+x.birim+' '+x.kal.map(kalAd).join(' ')).includes(q));return{title:'Satın alma talepleri — '+(r==='satin'?'Talepler (fiyat bekleyen)':sb[1]),sheets:[{name:'Talepler',cols:['Talep no','Tarih','Talep','Birim','Kalem','Durum','Sırada','KDV hariç (₺)','KDV dahil (₺)'],rows:arr.map(x=>{const c=calc(x);return[x.id,trD(x.t),x.acik,x.birim,x.kal.length,ST[x.d],nextTxt(x),c?c.net:'',c?c.top:'']})}]}}
+  if(r==='satin'||r.startsWith('satin-')){if(isKan())return null;const L0=saCur();const arr=L0.arr;return{title:'Satın alma talepleri — '+L0.lab,sheets:[{name:'Talepler',cols:['Talep no','Tarih','Talep','Birim','Kalem','Durum','Sırada','KDV hariç (₺)','KDV dahil (₺)'],rows:arr.map(x=>{const c=calc(x);return[x.id,trD(x.t),x.acik,x.birim,x.kal.length,ST[x.d],nextTxt(x),c?c.net:'',c?c.top:'']})}]}}
   if(r==='fatura'){const arr=fvList();const o=ui().fv||{};const flt=!!(o.q||o.s||o.d||o.a||o.b);const dd=x=>x?pd(x):'';
     const pst=i=>isIade(i)?'İade (ödenmez)':invOdendi(i)?'Ödendi':invVadeGecti(i)?'Ödenmedi (vadesi geçti)':'Ödenmedi';
     return{title:'Faturalar',sub:((ui().fvF||'acik')==='hepsi'?'Tüm faturalar':'Bekleyen / farklı')+(flt?' · filtreli':''),sheets:[{name:'Faturalar',cols:['Fatura no','Tarih','Tür','Tedarikçi','İrsaliye','Talep','KDV hariç (₺)','KDV (₺)','KDV dahil (₺)','Durum','Vade','Ödeme durumu','Ödeme tarihi','ETTN'],rows:arr.map(i=>{const c=invCalc(i);return[i.no,dd(i.t),FTUR[invTur(i)]||invTur(i),i.td,i.irsNo,i.req||'',c.net,c.kdv,c.top,INV[i.durum]||i.durum,dd(i.vade),pst(i),!isIade(i)&&invOdendi(i)&&i.odeme?dd(i.odeme.t):'',i.ettn||'']})},{name:'Kalemler',cols:['Fatura no','Tarih','Tedarikçi','Kalem','Miktar','Birim fiyat (₺)','İsk. %','KDV %','Mal bedeli (₺)','İskonto (₺)','KDV tutarı (₺)','Tutar KDV dahil (₺)'],rows:arr.flatMap(i=>i.lines.map(Ln=>{const x=lineCalcI(Ln.q,Ln.f,Ln.isk||0,Ln.kdv??0);return[i.no,dd(i.t),i.td,Ln.ad,Ln.q,Ln.f,Ln.isk||0,Ln.kdv==null?'':Ln.kdv,x.brut,x.iskT,x.kdvT,x.top]}))}]}}
@@ -3581,8 +3618,7 @@ ACT.kkSv=id=>{if(!kkCan())return;const k=kkS();const x=kkRead();let it=id?k.item
     [['ad','ad'],['tur','tür'],['ub','alış birimi'],['hs','hesap tipi'],['pk','paket miktarı'],['km','kişi başı miktar'],['kb','kişi başı birim'],['pn','porsiyon notu']].forEach(([f,l])=>{if(String(o[f]??'')!==String(it[f]??''))ch.push(l)});
     if(ch.length){kkLog(it,'Düzenlendi: '+ch.join(', '));L('Kokteyl listesi: '+it.ad+' düzenlendi ('+ch.join(', ')+')','kokteyl')}}
   save();closeM();render();toast('Kaydedildi')};
-ACT.kkDel=id=>{if(!kkCan())return;const it=kkS().items.find(x=>x.id===id);if(!it)return;openM('Ürün silinsin mi?',`<p><b>${esc(it.ad)}</b> listeden silinecek. Bu işlem geri alınamaz.</p>`,B('Vazgeç','kkEd',id)+B('Sil','kkDelOk',id,'danger'))};
-ACT.kkDelOk=id=>{if(!kkCan())return;const k=kkS();const i=k.items.findIndex(x=>x.id===id);if(i<0)return;const it=k.items.splice(i,1)[0];L('Kokteyl listesinden silindi: '+it.ad,'kokteyl');save();closeM();render();toast('Silindi')};
+ACT.kkDelOk=(id,sbr)=>{if(!kkCan())return;const k=kkS();const i=k.items.findIndex(x=>x.id===id);if(i<0)return;const it=k.items.splice(i,1)[0];L('Kokteyl listesinden silindi: '+it.ad+(sbr&&sbr.text?' — '+sbr.text:''),'kokteyl');save();closeM();render();toast('Silindi')};
 /* Excel dışa aktarma: maliyet ve kâr hücreleri gerçek Excel formülü olur */
 const kkCol=i=>String.fromCharCode(65+i);
 function kkExport(){const k=kkS();const cols=['ÜRÜN TÜRÜ','ÜRÜN ADI','ÜRÜN ADETİ','FİYAT (KDV DAHİL)','KİŞİ BAŞI DÜŞEN GRAM VEYA LİTRE','KİŞİ BAŞI MALİYET (KDV DAHİL)',...k.oran.map(o=>'ÜRÜN KİŞİ BAŞINA %'+fmt(o,2)+' KAR İLE (KDV DAHİL)')];const fx=[];
@@ -3658,7 +3694,7 @@ ACT.stp=v=>{const [id,d]=String(v).split('|');const e=document.getElementById(id
 function satSum(){const el=document.getElementById('satN');if(!el)return;let n=0;document.querySelectorAll('#main [id^=sa_]').forEach(i=>{const v=num(i.value);if(v>0)n++});el.textContent=n?n+' kalem':'Adet yaz'}
 document.addEventListener('input',e=>{if(e.target.id&&e.target.id.startsWith('sa_'))satSum();const t=e.target;
   if(t.dataset&&t.dataset.lq){const q=trFold(t.value);document.querySelectorAll(t.dataset.lq).forEach(el=>{el.style.display=!q||(el.dataset.q||'').includes(q)?'':'none'});document.querySelectorAll('#main details.more8').forEach(d=>{d.open=!!q})}
-  if(t.dataset&&t.dataset.rwq){const k=RW(t.dataset.p)[+t.dataset.i];const sel=t.nextElementSibling;if(k&&sel&&sel.tagName==='SELECT'){k._s=t.value;sel.innerHTML=rwOpts(k)}}});
+  if(t.dataset&&t.dataset.rwq){const k=RW(t.dataset.p)[+t.dataset.i];const sel=t.nextElementSibling;if(k&&sel&&sel.tagName==='SELECT'){k._s=t.value;delete sel.dataset.lz;sel.innerHTML=rwOpts(k)}}});
 ACT.rowMore=i=>{const r=(TMP.rowEls||{})[i];if(!r)return;const els=r.els;TMP.mmEls=els;openM(r.t,mList(els.map(b=>({t:b.textContent.trim().replace(/^\+\s*/,''),i:/Düzenle|düzenle|adlandır/.test(b.textContent)?'doc':/Pasife|Sil|iptal|İptal/.test(b.textContent)?'x':/Aç$|git|Hareket|Stok/.test(b.textContent)?'list':'check',d:b.classList.contains('danger')}))),'');const m=$('#modal');if(m)m.classList.add('sm')};
 function admMinFold(){document.querySelectorAll('#main .mnt:not(.mf0)').forEach(t=>{t.classList.add('mf0');const h=t.previousElementSibling;if(!h||h.tagName!=='H3')return;const d=document.createElement('details');d.className='mfold mnd';d.dataset.m='1';const sm=document.createElement('summary');sm.className='sub';sm.innerHTML='<span></span><small></small>';sm.firstChild.textContent=h.textContent;sm.lastChild.textContent=t.querySelectorAll('tbody tr').length+' ürün';h.before(d);d.appendChild(sm);d.appendChild(t);h.remove()})}
 function admWeekFold(){document.querySelectorAll('#main .ymwl:not([data-f])').forEach(w=>{const g=w.nextElementSibling;if(!g||!g.classList.contains('ymg'))return;w.dataset.f='1';const lab=(w.firstChild&&w.firstChild.textContent||'').trim();const n=g.querySelectorAll('.ymb:not(.empty)').length;const d=document.createElement('details');d.className='mfold ymwd';d.dataset.m='1';if(g.querySelector('.today'))d.open=true;const sm=document.createElement('summary');sm.className='sub';sm.innerHTML='<span></span><small></small>';sm.firstChild.textContent=lab;sm.lastChild.textContent=n+' gün menülü';if(w.firstChild&&w.firstChild.nodeType===3)w.firstChild.textContent='';w.before(d);d.appendChild(sm);d.appendChild(w);d.appendChild(g)})}
@@ -3700,8 +3736,8 @@ const fe=e=>{if(!fb)return;const b=fb,dy=((e.changedTouches||[])[0]||{clientY:fy
 document.addEventListener('touchend',fe);document.addEventListener('touchcancel',fe)})();
 (()=>{let y0=null;document.addEventListener('touchstart',e=>{const h=e.target.closest&&e.target.closest('#modal .mh');y0=h?e.touches[0].clientY:null},{passive:true});document.addEventListener('touchend',e=>{if(y0==null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;if(dy>80)closeM()},{passive:true});let ly=0;addEventListener('scroll',()=>{const f=document.querySelector('.fab');if(!f)return;const y=scrollY;f.classList.toggle('mini',y>ly&&y>120);ly=y},{passive:true})})();
 document.addEventListener('click',e=>{{const np=$('#npanel');if(np&&!np.hidden&&!e.target.closest('#npanel')&&!e.target.closest('#bell'))np.hidden=true}const el=e.target.closest('[data-act]');if(!el)return;const f=ACT[el.dataset.act];if(!f)return;e.preventDefault();e.stopPropagation();try{f(el.dataset.id,el)}catch(err){console.error(err);toast('Bir hata oldu: '+err.message,1)}});
-document.addEventListener('change',e=>{const el=e.target;if(el.name==='tksec'){ui().tkPick=S.route;tkLive();return}if(el.id&&/^tkk/.test(el.id)){tkLive();return}if(el.id&&/^tk\d+[nvtgk]$/.test(el.id)){if(/n$/.test(el.id)){const jj=el.id.slice(2,-1),s=supFind(el.value),vv=document.getElementById('tk'+jj+'v');if(s&&s.vade!==''&&s.vade!=null&&vv&&!vv.value.trim())vv.value=s.vade}tkLive();return}const c=el.dataset&&el.dataset.chg;if(c&&CHG[c]){try{CHG[c](el)}catch(err){console.error(err);toast('Bir hata oldu: '+err.message,1)}}});
-document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.ml){const m=mlS();const k=el.dataset.ml;if(el.dataset.i!==undefined){const it=m.items[+el.dataset.i];if(it)it[k]=el.value}else m[k]=el.value;save();mlLive();return}if(el.id&&/^tk/.test(el.id)){tkLive();return}if(el.id==='fyQ'){ui().fyQ=el.value;const pos=el.selectionStart;render();const n=$('#fyQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.id==='fvQ'||el.id==='fvQm'){(ui().fv=ui().fv||{}).q=el.value;const pos=el.selectionStart;const id0=el.id;render();const n=$('#'+id0);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.id==='tdQ'){ui().tdQ=el.value;const pos=el.selectionStart;render();const n=$('#tdQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.id==='saQ'){ui().saQ=el.value;const pos=el.selectionStart;render();const n=$('#saQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.dataset&&['rwA','rwQ','rwB','drQ','irQ'].includes(el.dataset.chg)){CHG[el.dataset.chg](el);return}if(el.classList&&el.classList.contains('fq')){const tr=el.closest('tr');const th=+tr.querySelector('[data-th]').dataset.th;const q=num(el.value);tr.querySelector('.fk').textContent=th&&q>=0?pct((q-th)/th):'';tr.classList.toggle('flag',!!(th&&q/th>=1.12))}});
+document.addEventListener('change',e=>{const el=e.target;if(el.name==='tksec'){const cm=document.getElementById('tkCmp');ui().tkPick=cm?cm.dataset.r:S.route;tkLive();return}if(el.id&&/^tkk/.test(el.id)){tkLive();return}if(el.id&&/^tk\d+[nvtgk]$/.test(el.id)){if(/n$/.test(el.id)){const jj=el.id.slice(2,-1),s=supFind(el.value),vv=document.getElementById('tk'+jj+'v');if(s&&s.vade!==''&&s.vade!=null&&vv&&!vv.value.trim())vv.value=s.vade}tkLive();return}const c=el.dataset&&el.dataset.chg;if(c&&CHG[c]){try{CHG[c](el)}catch(err){console.error(err);toast('Bir hata oldu: '+err.message,1)}}});
+document.addEventListener('input',e=>{const el=e.target;if(el.dataset&&el.dataset.ml){const m=mlS();const k=el.dataset.ml;if(el.dataset.i!==undefined){const it=m.items[+el.dataset.i];if(it)it[k]=el.value}else m[k]=el.value;save();mlLive();return}if(el.id&&/^tk/.test(el.id)){tkLive();return}if(el.id==='fyQ'){ui().fyQ=el.value;const pos=el.selectionStart;render();const n=$('#fyQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.id==='fvQ'||el.id==='fvQm'){(ui().fv=ui().fv||{}).q=el.value;const pos=el.selectionStart;const id0=el.id;render();const n=$('#'+id0);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.id==='tdQ'){ui().tdQ=el.value;const pos=el.selectionStart;render();const n=$('#tdQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.id==='saQ'){ui().saQ=el.value;const pos=el.selectionStart;saListRe();const n=$('#saQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.dataset&&['rwA','rwQ','rwB','drQ','irQ'].includes(el.dataset.chg)){CHG[el.dataset.chg](el);return}if(el.classList&&el.classList.contains('fq')){const tr=el.closest('tr');const th=+tr.querySelector('[data-th]').dataset.th;const q=num(el.value);tr.querySelector('.fk').textContent=th&&q>=0?pct((q-th)/th):'';tr.classList.toggle('flag',!!(th&&q/th>=1.12))}});
 /* ekran boyutu/yön değişince yeniden çiz; açık modal, önizleme ya da doldurulmuş form varsa bekle (girilenler silinmesin) */
 let PENDLAY=false;
 function layoutBusy(){const m=document.getElementById('modal');if(m&&!m.hidden)return true;const z=document.getElementById('zpr');if(z&&!z.hidden)return true;const lb=document.getElementById('lb');if(lb&&!lb.hidden)return true;
@@ -3713,7 +3749,7 @@ function layoutBusy(){const m=document.getElementById('modal');if(m&&!m.hidden)r
 function layoutChanged(){if(layoutBusy()){PENDLAY=true;return}render()}
 function layoutRetry(){if(PENDLAY&&!layoutBusy()){PENDLAY=false;render()}}
 try{if(MQN&&MQN.addEventListener)MQN.addEventListener('change',layoutChanged)}catch(e){}
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#lb').hidden)closeLb();else if(!$('#modal').hidden)closeM();else{const np=$('#npanel');if(np&&!np.hidden){np.hidden=true;const bb=$('#bell');if(bb)bb.focus()}}}else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('figure[data-act]')){e.preventDefault();e.target.click()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('cfm'))cfmClose();else if(!$('#lb').hidden)closeLb();else if(!$('#modal').hidden)ACT.closeM();else{const np=$('#npanel');if(np&&!np.hidden){np.hidden=true;const bb=$('#bell');if(bb)bb.focus()}}}else if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('figure[data-act]')){e.preventDefault();e.target.click()}});
 /* ---------- personel kartı, sabit no, doğum günü ---------- */
 const KANS=['A Rh+','A Rh-','B Rh+','B Rh-','AB Rh+','AB Rh-','0 Rh+','0 Rh-'];
 /* görünürlük: hassas alanlar (kan grubu, adres, doğum tarihi, cep, acil kişiler) sadece Berk (u1), Tesis müdürü, İK ve kişinin kendisi. GM görmez. */
@@ -4010,9 +4046,7 @@ ACT.zmKabulAsk=id=>{const z=S.zimmet.find(x=>x.id===id);if(!z||z.kisi!==S.me||z.
 ACT.zmKabulGo=id=>{const z0=S.zimmet.find(x=>x.id===id);if(!z0||z0.kisi!==S.me)return toast('Bu zimmeti kabul edemezsin',1);const ids=zmPicked(id);const zs=ids.map(i=>S.zimmet.find(x=>x.id===i)).filter(z=>z&&z.kisi===S.me&&z.durum==='bekliyor');if(!zs.length)return toast('Kabul edilecek eşya seç',1);
   zs.forEach(z=>{z.durum='kabul';z.kabulT=TODAY;z.kabulYolu='sistem';zmH(z,'Kabul edildi (sistem)');L('Zimmet kabul etti: '+z.esya+(z.adet>1?' ×'+z.adet:''),z.no)});
   notify(zmMgrIds(),nm(S.me)+' zimmeti kabul etti: '+zs.map(z=>z.esya).join(', '),'zimmet-'+zs[0].id);save();closeM();render();toast('Kabul ettin, teşekkürler')};
-ACT.zmItirazAsk=id=>{const z=S.zimmet.find(x=>x.id===id);if(!z||z.kisi!==S.me||z.durum!=='bekliyor')return toast('Bu zimmete itiraz edemezsin',1);
-  openM('Zimmete itiraz et',`<p style="margin:0 0 8px">Hangi eşya için itiraz ediyorsun?</p><div class="zpks">${zmPick(z,true)}</div><div class="form" style="margin-top:12px"><div class="wide"><label for="zmIt">İtiraz sebebi (zorunlu)</label><textarea id="zmIt" rows="3" placeholder="Örn. Eşya teslim edilmedi, hasarlı geldi, yanlış eşya yazılmış"></textarea></div></div>`,B('Vazgeç','closeM')+B('İtirazı gönder','zmItirazGo',id,'danger'))};
-ACT.zmItirazGo=id=>{const z0=S.zimmet.find(x=>x.id===id);if(!z0||z0.kisi!==S.me)return toast('Bu zimmete itiraz edemezsin',1);const sb=val('zmIt').trim();if(sb.length<3)return toast('İtiraz sebebini yaz',1);const ids=zmPicked(id);const zs=ids.map(i=>S.zimmet.find(x=>x.id===i)).filter(z=>z&&z.kisi===S.me&&z.durum==='bekliyor');if(!zs.length)return toast('İtiraz edilecek eşya seç',1);
+ACT.zmItirazGo=(id,sbr)=>{const z0=S.zimmet.find(x=>x.id===id);if(!z0||z0.kisi!==S.me)return toast('Bu zimmete itiraz edemezsin',1);const sb=rsn(sbr,'zmIt');if(sb.length<3)return toast('İtiraz sebebini yaz',1);const ids=zmPicked(id);const zs=ids.map(i=>S.zimmet.find(x=>x.id===i)).filter(z=>z&&z.kisi===S.me&&z.durum==='bekliyor');if(!zs.length)return toast('İtiraz edilecek eşya seç',1);
   zs.forEach(z=>{z.durum='itiraz';z.itirazSebep=sb;zmH(z,'İtiraz etti: '+sb);L('Zimmete itiraz etti: '+z.esya+' ('+sb+')',z.no)});
   notify(zmMgrIds(),nm(S.me)+' zimmete itiraz etti: '+zs.map(z=>z.esya).join(', ')+' ('+sb+')','zimmet-'+zs[0].id);save();closeM();render();toast('İtirazın iletildi')};
 /* ---- kâğıtla kabul (Berk / Aykut) ---- */
@@ -4030,9 +4064,7 @@ ACT.zmIadeGo=id=>{if(!zmMgr())return toast('İade alma yetkin yok',1);const ids=
   notify([zs[0].kisi],'Zimmet iadeniz alındı: '+zs.map(z=>z.esya).join(', '),'zimmet-'+zs[0].id);save();render();
   openM('İade alındı',`<p style="margin:0">${zs.length} eşya iade alındı. İmzalatmak için iade tutanağını yazdırabilirsin.</p>`,B('Kapat','closeM')+B('İade tutanağını aç','zmPrint','ig:'+ig,'pri'))};
 /* ---- sil / iptal ---- */
-ACT.zmDelAsk=v=>{if(!zmMgr())return toast('Zimmet silme yetkin yok',1);const [id,ip]=String(v).split('|');const z=S.zimmet.find(x=>x.id===id);if(!z||z.durum==='silindi')return;
-  openM(ip?'Atamayı iptal et':'Zimmeti sil',`<p style="margin:0 0 8px"><b>${esc(z.esya)}${z.adet>1?' × '+z.adet:''}</b> · ${esc(z.no)} · ${esc(nm(z.kisi))}</p>${z.durum==='kabul'?`<div class="callout">Bu eşya kişide görünüyor. Eşya geri geldiyse silmek yerine "İade al" kullan.</div>`:''}<p class="small muted" style="margin:0 0 8px">Kayıt fiziksel olarak silinmez: "Silinenler" filtresinde ve logda durur.</p><div class="form"><div class="wide"><label for="zmDs">Gerekçe (zorunlu)</label><textarea id="zmDs" rows="3" placeholder="Neden ${ip?'iptal ediliyor':'siliniyor'}?"></textarea></div></div>`,B('Vazgeç','closeM')+B(ip?'Atamayı iptal et':'Sil','zmDelGo',id+(ip?'|1':''),'danger'))};
-ACT.zmDelGo=v=>{if(!zmMgr())return toast('Zimmet silme yetkin yok',1);const [id,ip]=String(v).split('|');const z=S.zimmet.find(x=>x.id===id);if(!z||z.durum==='silindi')return;const sb=val('zmDs').trim();if(sb.length<3)return toast('Gerekçeyi yaz',1);
+ACT.zmDelGo=(v,sbr)=>{if(!zmMgr())return toast('Zimmet silme yetkin yok',1);const [id,ip]=String(v).split('|');const z=S.zimmet.find(x=>x.id===id);if(!z||z.durum==='silindi')return;const sb=rsn(sbr,'zmDs');if(sb.length<3)return toast('Gerekçeyi yaz',1);
   const eski=z.durum;z.durum='silindi';z.silSebep=sb;z.silT=stamp();z.silen=S.me;zmH(z,(ip?'Atama iptal edildi: ':'Silindi: ')+sb);L((ip?'Zimmet atamasını iptal etti: ':'Zimmet sildi: ')+z.esya+' · '+nm(z.kisi)+' ('+sb+')',z.no);
   if(eski!=='iade')notify([z.kisi],(ip?'Zimmet ataman iptal edildi: ':'Zimmet kaydın silindi: ')+z.esya,'zimmet-'+z.id);save();closeM();render();toast(ip?'Atama iptal edildi':'Silindi (kayıt saklanır)')};
 /* ---- personel kartı Zimmet sekmesi ---- */
@@ -4816,8 +4848,6 @@ ACT.ymGrpSave=()=>{if(!ymCan())return toast('Bu işlem için yetkin yok',1);ymGr
   if(E.id==='new'){let id=trFold(g.ad)||'grup',b=id,n=2;while(ymG(id))id=b+(n++);g.id=id;S.ymenu.gr.push(g);S.ymenu.gun[id]={};L('Menü grubu ekledi: '+g.ad,'');admA().yg=id}
   else{const t=ymG(E.id);if(!t)return closeM();Object.assign(t,g);L('Menü grubunu güncelledi: '+g.ad,'')}
   TMP.ymGe=null;save();closeM();render();toast('Grup kaydedildi')};
-ACT.ymGrpDel=()=>{const E=TMP.ymGe;if(!ymCan()||!E||E.id==='new')return;const g=ymG(E.id);if(!g)return;const n=Object.keys(S.ymenu.gun[g.id]||{}).length;
-  openM('Grup silinsin mi?',`<p style="margin-top:0"><b>${esc(g.ad)}</b> grubu ve içindeki <b>${n} günlük menü</b> silinir. Bu işlem geri alınamaz.</p>`,B('Vazgeç','closeM')+B('Evet, sil','ymGrpDelGo',g.id,'danger'))};
 ACT.ymGrpDelGo=id=>{if(!ymCan())return toast('Bu işlem için yetkin yok',1);const g=ymG(id);if(!g)return closeM();const Y=S.ymenu;Y.gr=Y.gr.filter(x=>x.id!==id);delete Y.gun[id];for(const k of Object.keys(Y.yay))if(k.startsWith(id+'|'))delete Y.yay[k];for(const b of Object.keys(Y.esle))if(Y.esle[b]===id)delete Y.esle[b];
   const a=admA();if(a.yg===id)delete a.yg;L('Menü grubunu sildi: '+g.ad,'');TMP.ymGe=null;save();closeM();render();toast('Grup silindi')};
 /* ---- Excel: şablon, toplu yükleme (şablon + okul listesi .xls), dışa aktarma ---- */
@@ -4916,9 +4946,7 @@ ACT.belgeRe=no=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);const 
   if(b.tur==='SF'||b.tur==='AL'){const f=sfByNo(b.no);if(!f)return toast('Bu formun kaydı bulunamadı',1);return sfShow(f)}
   if(b.tur==='FT'){const f=ftByNo(b.no);if(!f)return toast('Bu teklifin kaydı bulunamadı',1);return ftShow(f)}
   toast('Bu belge türü için yeniden basım henüz yok',1)};
-ACT.belgeIptalAsk=no=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);const b=belgeGet(no);if(!b||b.iptal)return;
-  openM('Belgeyi iptal et',`<p style="margin:0 0 8px"><b>${esc(b.no)}</b> · ${esc(BELGE_TUR[b.tur]||b.tur)}${b.ilt?' · '+esc(b.ilt):''}</p><div class="callout">İptal edilen numara tekrar verilmez, kayıt listede iptal olarak kalır. Bu numaralı kâğıt artık geçersiz sayılır.</div><div class="form" style="margin-top:12px"><div class="wide"><label for="blG">Gerekçe (zorunlu)</label><textarea id="blG" rows="3" placeholder="Örn. Yanlış basıldı, kâğıt kayboldu"></textarea></div></div>`,B('Vazgeç','closeM')+B('İptal et','belgeIptalGo',no,'danger'))};
-ACT.belgeIptalGo=no=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);const g=val('blG').trim();if(g.length<3)return toast('Gerekçeyi yaz',1);if(!belgeIptal(no,g))return;closeM();render();toast(no+' iptal edildi')};
+ACT.belgeIptalGo=(no,sbr)=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);const g=rsn(sbr,'blG');if(g.length<3)return toast('Gerekçeyi yaz',1);if(!belgeIptal(no,g))return;closeM();render();toast(no+' iptal edildi')};
 
 /* ---------- belge çıktıları: ortak parçalar (SF, AL, FT) ---------- */
 const docLogo=()=>(document.querySelector('.beelogo')||{outerHTML:''}).outerHTML.replace(/width="\d+" height="\d+"/,'width="48" height="48"');
@@ -4927,9 +4955,7 @@ const docPer=a=>`<div class="zper">${a.map(x=>`<div><small>${esc(x[0])}</small><
 const docSig=(t,n,tar,sm)=>`<div class="zsg zcut${sm?' zsm':''}"><b>${esc(t)}</b><div class="zsn">${n?esc(n):'&nbsp;'}</div><div class="zsl"></div><small>Kaşe / imza</small><div class="zsd">Tarih: ${tar?esc(trD(tar)):'&nbsp;'}</div></div>`;
 const docFt=()=>`<div class="zft">Arı Spor ve Dinlenme Tesisleri · ${esc(trD(TODAY))} tarihinde basıldı</div>`;
 const docCan=b=>b&&b.tur==='FT'?kkCan():sfCan();
-ACT.docIptalAsk=no=>{const b=belgeGet(no);if(!b||b.iptal)return;if(!docCan(b))return toast('Bu işlem için yetkin yok',1);
-  openM('Belgeyi iptal et',`<p style="margin:0 0 8px"><b>${esc(b.no)}</b> · ${esc(BELGE_TUR[b.tur]||b.tur)}${b.ilt?' · '+esc(b.ilt):''}</p><div class="callout">İptal edilen numara tekrar verilmez, kayıt listede iptal olarak kalır. Bu numaralı kâğıt artık geçersiz sayılır.</div><div class="form" style="margin-top:12px"><div class="wide"><label for="blG">Gerekçe (zorunlu)</label><textarea id="blG" rows="3" placeholder="Örn. Yanlış basıldı, firma değişti"></textarea></div></div>`,B('Vazgeç','closeM')+B('İptal et','docIptalGo',no,'danger'))};
-ACT.docIptalGo=no=>{const b=belgeGet(no);if(!b||b.iptal||!docCan(b))return toast('Bu işlem için yetkin yok',1);const g=val('blG').trim();if(g.length<3)return toast('Gerekçeyi yaz',1);if(!belgeIptal(no,g))return;closeM();render();toast(no+' iptal edildi')};
+ACT.docIptalGo=(no,sbr)=>{const b=belgeGet(no);if(!b||b.iptal||!docCan(b))return toast('Bu işlem için yetkin yok',1);const g=rsn(sbr,'blG');if(g.length<3)return toast('Gerekçeyi yaz',1);if(!belgeIptal(no,g))return;closeM();render();toast(no+' iptal edildi')};
 const belgeChip=b=>b&&b.iptal?chip('İptal','red'):'';
 
 /* ---------- SİPARİŞ FORMU / ALIM LİSTESİ (isteğe bağlı; talep akışına dokunmaz, sadece okur) ----------
@@ -5269,7 +5295,9 @@ function startApp(id){
   AUTH=true;S.me=id;TMP={};document.body.classList.remove('nologin');
   let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!h||h==='giris')h='ozet';
   const h0=h;h=guardRoute(h);if(h!==h0){try{location.replace('#'+h)}catch(e){}}
-  NAVS=[h];S.route=h;S.view=parentOf(h);render();window.scrollTo(0,0)}
+  try{if(history.state&&history.state.ariM)history.replaceState(null,'',location.href)}catch(e){}
+  try{wzPre()}catch(e){console.error(e)}
+  NAVS=[h];S.route=h;S.view=parentOf(h);render();window.scrollTo(0,0);try{wzBoot()}catch(e){console.error(e)}}
 function showLogin(){
   AUTH=false;PWU=null;document.body.classList.add('nologin');{const a=$('#lgf'),b=$('#pwf');if(a)a.hidden=false;if(b)b.hidden=true}
   const e=$('#lgE');if(e)e.textContent='';const p=$('#lgP');if(p){p.value='';p.type='password'}const eye=$('#lgEye');if(eye){eye.innerHTML=ico('eye',22);eye.setAttribute('aria-pressed','false');eye.setAttribute('aria-label','Şifreyi göster')}
@@ -5419,6 +5447,352 @@ function gtEnhance(){gtQ=false;try{document.querySelectorAll('input[type=date]:n
 new MutationObserver(()=>{if(!gtQ){gtQ=true;queueMicrotask(gtEnhance)}}).observe(document.body,{childList:true,subtree:true});
 
 /*GJ-END*/
+/* ===== ADIM ADIM (Faz 1): ortak bileşenler =====
+   sebepSor({baslik,alt,cipler,zorunluDiger,onay,onayCls,ek,dogrula,islem}) -> Promise<{sebep,not,text}|null>
+   wzInit/wzHtml/wzFoot  -> adım sihirbazı (çubuk + paneller + Geri/Devam)
+   sonuc({r,baslik,acik,kime,geri})  -> sonuç ekranı (kime bildirim gitti, Geri al, Sıradaki (N))
+   tpShell / .tpg .tpd .tpb .tpf     -> tek ekran iskeleti, masaüstü master-detail, sabit alt çubuk */
+const wide=()=>innerWidth>820;
+let SBP=null;
+function sebepSor(o){o=o||{};return new Promise(res=>{
+  if(SBP){const s=SBP;SBP=null;s.res(null)}
+  const cp=(o.cipler||[]).slice();if(o.zorunluDiger!==false&&cp.length)cp.push('Diğer');
+  SBP={res,o,cp,sel:-1};
+  const m=$('#modal');if(!m.hidden&&!/\b(sebep|sonuc)\b/.test(m.className)){const fr=document.createDocumentFragment();while(m.firstChild)fr.appendChild(m.firstChild);SBP.prev={fr,cls:m.className,dirty:MDIRTY}}
+  m.classList.remove('sheet','wiz','sonuc');m.classList.add('sebep');
+  const bs=o.baslik||'Neden?';
+  m.innerHTML=`<div class="mbg" data-act="closeM"></div><div class="mbox sbx" role="dialog" aria-modal="true" aria-label="${esc(bs)}"><div class="mh"><h3>${esc(bs)}</h3><button type="button" class="x" data-act="closeM" aria-label="Kapat">${ico('x',22)}</button></div><div class="mb">${o.alt?`<p class="sba">${esc(o.alt)}</p>`:''}${cp.length?`<div class="sbc" role="group" aria-label="Sebep seç">${cp.map((c,i)=>`<button type="button" class="sbchip" data-act="sbPick" data-id="${i}" aria-pressed="false">${esc(c)}</button>`).join('')}</div>`:''}<div class="sbn" id="sbNW"${cp.length?' hidden':''}><label for="sbN" id="sbNL">${cp.length?'Not (isteğe bağlı)':'Sebebi yaz (zorunlu)'}</label><textarea id="sbN" rows="3" placeholder="${esc(o.yer||'')}"></textarea></div>${cp.length?`<button type="button" class="lnk sbadd" id="sbAdd" data-act="sbNot">+ Not ekle</button>`:''}${o.ek?`<div class="sbek">${o.ek}</div>`:''}</div><div class="mf">${B('Vazgeç','closeM','')}<button type="button" class="btn ${o.onayCls===undefined?'danger':o.onayCls}" data-act="sbOk">${esc(o.onay||'Reddet')}</button></div></div>`;
+  m.hidden=false})}
+ACT.sbPick=i=>{if(!SBP)return;i=+i;SBP.sel=i;document.querySelectorAll('.sbchip').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));const dg=SBP.cp[i]==='Diğer',w=$('#sbNW'),a=$('#sbAdd'),l=$('#sbNL');if(l)l.textContent=dg?'Sebebi yaz (zorunlu)':'Not (isteğe bağlı)';if(dg){w.hidden=false;if(a)a.hidden=true;const t=$('#sbN');if(t)t.focus()}else if(a)a.hidden=!w.hidden};
+ACT.sbNot=()=>{const w=$('#sbNW'),a=$('#sbAdd');if(w)w.hidden=false;if(a)a.hidden=true;const t=$('#sbN');if(t)t.focus()};
+ACT.sbOk=()=>{const S0=SBP;if(!S0)return;const o=S0.o,cp=S0.cp;let sebep='';if(cp.length){if(S0.sel<0)return toast('Bir sebep seç',1);sebep=cp[S0.sel]}
+  const not=val('sbN').trim();const dg=sebep==='Diğer';if(dg&&not.length<3)return toast('Sebebi yaz',1);if(!cp.length&&not.length<3)return toast('Sebebi yaz',1);
+  const text=dg||!sebep?not:sebep+(not?' — '+not:'');const r={sebep,not,text};
+  if(o.dogrula){const e=o.dogrula(r);if(e)return toast(e,1)}
+  if(o.islem){S0.busy=true;try{o.islem(r)}finally{S0.busy=false}return}
+  SBP=null;closeM();S0.res(r)};
+/* sebep çipleri (bağlama göre) */
+const SBC={
+  red:['Bütçe uygun değil','Gerek yok / stokta var','Fiyat yüksek','Bilgi eksik ya da yanlış','Başka yerden karşılanacak'],
+  revize:['Başka firmadan teklif al','Fiyatı pazarlık et','Kalem ya da miktar değişsin','Teklif belgesi eksik'],
+  geri:['Yanlış açtım','Artık gerekmiyor','Mükerrer talep','Kalem ya da miktar değişecek'],
+  izin:['Yoğun dönem, iş aksar','Aynı günlerde başka izin var','Tarih uygun değil','İzin hakkı yetersiz'],
+  fatura:['Mükerrer yükleme','Yanlış tedarikçi','İptal edilen fatura','Yanlış kayıt'],
+  odeme:['Yanlışlıkla işaretlendi','Ödeme iade oldu','Tarih yanlış girildi'],
+  zimmet:['Eşya teslim edilmedi','Eşya hasarlı geldi','Yanlış eşya yazılmış','Bana ait değil'],
+  zsil:['Yanlış kişiye atanmış','Eşya kayıp / zimmet düşüldü','Kayıt mükerrer','Hatalı giriş'],
+  belge:['Yanlış basıldı','Hatalı bilgi','Mükerrer belge','Artık gerekmiyor'],
+  sil:['Yanlış eklenmiş','Artık kullanılmıyor','Mükerrer kayıt','Hatalı giriş']
+};
+/* ---- adım sihirbazı ---- */
+const WZ={};
+function wzInit(id,key,o){const p=WZ[id],d=WZB.d;WZ[id]={names:o.names,n:o.names.length,key,i:(p&&p.key===key)?Math.min(p.i,o.names.length-1):(d&&d.w===id&&d.key===key&&!WZB.done?Math.min(d.i||0,o.names.length-1):0),dogrula:o.dogrula,gir:o.gir,son:o.son,sonId:o.sonId,sonLbl:o.sonLbl||'Gönder'}}
+const wzBarH=id=>{const w=WZ[id];return`<div class="segs">${w.names.map((n,i)=>`<i class="${i<w.i?'done':i===w.i?'cur':''}"></i>`).join('')}</div><b>${w.names.map((n,i)=>`<span class="${i===w.i?'cur':''}">${i+1}. ${esc(n)}</span>`).join('')}</b>`};
+const wzHtml=(id,panes)=>{const w=WZ[id];return`<div class="wz" data-wz="${id}"><div class="wzbar">${wzBarH(id)}</div><div class="wzps">${panes.map((p,i)=>`<div class="wzp" data-s="${i}"${i===w.i?'':' hidden'}>${p}</div>`).join('')}</div></div>`};
+const wzFoot=(id,extra)=>{const w=WZ[id];return`<div class="wzf" data-wzf="${id}">${extra||''}<button type="button" class="btn" data-act="wzCancel" data-id="${id}"${w.i?' hidden':''}>Vazgeç</button><button type="button" class="btn" data-act="wzBack" data-id="${id}"${w.i?'':' hidden'}>Geri</button><button type="button" class="btn pri" data-act="wzNext" data-id="${id}">${w.i===w.n-1?esc(w.sonLbl):'Devam'}</button></div>`};
+function wzApply(id){const w=WZ[id];if(!w)return;ferrClear();const root=document.querySelector(`[data-wz="${id}"]`);if(root){root.querySelectorAll('.wzp').forEach((p,i)=>p.hidden=i!==w.i);root.querySelector('.wzbar').innerHTML=wzBarH(id);const sc=root.closest('.mb,.tpb');if(sc)sc.scrollTop=0}
+  document.querySelectorAll(`[data-wzf="${id}"]`).forEach(f=>{const b=f.querySelector('[data-act=wzBack]'),c=f.querySelector('[data-act=wzCancel]'),n=f.querySelector('[data-act=wzNext]');if(b)b.hidden=!w.i;if(c)c.hidden=!!w.i;if(n)n.textContent=w.i===w.n-1?w.sonLbl:'Devam'});wzSched()}
+ACT.wzNext=id=>{const w=WZ[id];if(!w)return;const e=w.dogrula&&w.dogrula(w.i);if(e)return toast(e,1);if(w.i<w.n-1){w.i++;wzApply(id);if(w.gir)w.gir(w.i)}else{const f=ACT[w.son];if(f)f(w.sonId)}};
+ACT.wzBack=id=>{const w=WZ[id];if(!w||!w.i)return;w.i--;wzApply(id)};
+/* ---- sonuç ekranı ---- */
+let UNDO=null;
+const snapR=r=>{UNDO={id:r.id,snap:JSON.stringify(r)}};
+const nextReqs=exc=>S.reqs.filter(x=>x.id!==exc&&canAct(x)&&!CLOSED.includes(x.d));
+function sonuc(o){const r=o.r;const nx=r?nextReqs(r.id):[];const ad=[...new Set((o.kime||[]).filter(i=>i&&i!==S.me&&U(i)&&!U(i).off))].map(nm);
+  const tt=$('#toast');if(tt)tt.hidden=true;const m=$('#modal');m.classList.remove('sheet','sebep','wiz');m.classList.add('sonuc');
+  m.innerHTML=`<div class="mbg" data-act="closeM"></div><div class="mbox snx" role="dialog" aria-modal="true" aria-label="${esc(o.baslik)}"><div class="mb"><div class="sno"><span class="snh">${ico(o.ikon||'check',28)}</span><h3>${esc(o.baslik)}</h3>${o.acik?`<p>${esc(o.acik)}</p>`:''}<p class="snb">${ico('bell',16)} ${ad.length?'Bildirim gitti: '+esc(ad.join(', '))+'.':'Bildirim gidecek kimse yok.'}</p></div></div><div class="mf">${o.geri&&UNDO&&r&&UNDO.id===r.id?B('Geri al','sonGeri','','sm'):''}${B(nx.length?'Tamam':'Listeye dön','closeM','')}${nx.length?B('Sıradaki ('+nx.length+')','sonNext',r.id,'pri'):''}</div></div>`;m.hidden=false}
+ACT.sonGeri=()=>{if(!UNDO)return;const i=S.reqs.findIndex(x=>x.id===UNDO.id);if(i<0)return;S.reqs[i]=JSON.parse(UNDO.snap);L('İşlemi geri aldı',UNDO.id);notify([S.reqs[i].by,S.reqs[i].adina],S.reqs[i].id+' · '+S.reqs[i].acik+': son işlem geri alındı',S.reqs[i].id);UNDO=null;save();closeM();render();toast('Geri alındı')};
+ACT.sonNext=id=>{const n=nextReqs(id)[0];closeM();if(!n)return;ui().saSel=n.id;if(wide()&&/^SA-/.test(S.route)===false)render();else go(n.id)};
+/* ---- belge no / küçük yardımcılar ---- */
+const fileProxy=(r,key,lab)=>proxyDocBox(r,key,lab);
+
+/* ---------- TALEPLER: liste (gruplu) + master-detail + tek ekran detay ---------- */
+const SB_SHORT={'satin':'Fiyat bekleyen','satin-birim':'Birimde','satin-onay':'Onayda','satin-siparis':'Sipariş','satin-teslim':'Teslimat','satin-irsaliye':'İrsaliye','satin-fatura':'Fatura','satin-kapali':'Kapanan','satin-red':'Red / geri'};
+function saGroups(){const open=r=>!CLOSED.includes(r.d);
+  if(isKan())return[{k:'acik',l:'Açık',f:open},{k:'g_satin-kapali',l:'Kapanan',f:r=>r.d==='kapandi'},{k:'g_satin-red',l:'Red / geri',f:r=>['red','geri'].includes(r.d)}];
+  return[{k:'bende',l:'Bende',f:r=>canAct(r)&&open(r)},{k:'acik',l:'Açık',f:open}].concat(SUBS.map(x=>({k:'g_'+x[0],l:SB_SHORT[x[0]]||x[1],f:r=>x[2].includes(r.d)})))}
+function saCur(rid){const base=isKan()?S.reqs.filter(r=>r.by===S.me||r.adina===S.me):reqBase();const G=saGroups();const q=norm(ui().saQ||'');
+  const route=S.route||'satin';let gk=route.startsWith('satin-')?'g_'+route:(ui().saGrp||'');
+  let g=G.find(x=>x.k===gk);const rq=rid&&S.reqs.find(x=>x.id===rid);
+  if(!g||(rq&&!g.f(rq)&&route==='satin'&&false))g=null;
+  if(!g){const mine=base.filter(G[0].f).length;g=G.find(x=>x.k===(mine&&!isKan()?'bende':'acik'))||G[0]}
+  if(rq&&!g.f(rq)&&!route.startsWith('satin-')){const alt=G.find(x=>x.k==='g_'+subOf(rq.d))||G[1];if(alt&&alt.f(rq))g=alt}
+  const inQ=r=>!q||norm(r.id+' '+r.acik+' '+r.birim+' '+r.kal.map(kalAd).join(' ')).includes(q);
+  const cl=x=>CLOSED.includes(x.d)?1:0;const arr=base.filter(g.f).filter(inQ).sort((a,b)=>(canAct(b)-canAct(a))||cl(a)-cl(b)||(a.t<b.t?1:a.t>b.t?-1:0));
+  return{G,g,base,arr,lab:g.l,q}}
+const trow=(r,sel)=>{const n=whoNext(r);const mine=canAct(r)&&!CLOSED.includes(r.d);const c=calc(r);
+  return`<button type="button" class="trow${sel?' sel':''}" data-act="saSel" data-id="${esc(r.id)}"${sel?' aria-current="true"':''}><span class="trm"><b>${esc(r.acik)}</b><small>${esc(r.id)} · ${esc(bAd(r))} · ${r.kal.length} kalem · ${trD(r.t).replace(/\s\d{4}$/,'')}</small></span><span class="trs">${r.acil?chip('Siparişsiz','red')+' ':''}${chip(ST[r.d],STC[r.d])}${n&&!CLOSED.includes(r.d)?`<small>${mine?'<b class="you">Sırada: sen</b>':'Sırada: '+esc(n.ad)}</small>`:''}</span>${c?`<span class="tra">${tl(c.top)}</span>`:''}</button>`};
+function saListHtml(L,selId){
+  const {G,g,base,arr}=L;const q=ui().saQ||'';
+  const chips=G.map(x=>{const n=base.filter(x.f).length;if(!n&&x.k!==g.k)return'';return`<button type="button" data-act="saGrp" data-id="${x.k}" aria-pressed="${x.k===g.k}">${esc(x.l)} <i>${n}</i></button>`}).join('');
+  let rows='';if(!arr.length)rows=`<div class="empty">${ico('check',26)}<b>Bu grupta talep yok.</b>${q?B('Aramayı temizle','saClr','','sm'):''}</div>`;
+  else if(['bende','acik'].includes(g.k)){let last='';arr.forEach(r=>{const gg=SUBS.find(x=>x[2].includes(r.d));const lab=gg?(SB_SHORT[gg[0]]||gg[1]):'';if(lab!==last){last=lab;rows+=`<div class="tgh">${esc(lab)}</div>`}rows+=trow(r,r.id===selId)})}
+  else rows=arr.map(r=>trow(r,r.id===selId)).join('');
+  return`<div class="tph"><h1>${isKan()?'Taleplerim':'Talepler'}</h1>${canNew()?B('+ Yeni talep','saNew','','pri'):''}<button type="button" class="btn sm tphelp" data-act="saFlow" aria-label="Süreç nasıl işliyor?">?</button><button type="button" class="btn sm tphelp tphx" data-act="saExp" aria-haspopup="dialog" aria-label="Dışa aktar" title="Dışa aktar">⋯</button></div><div class="tchips" role="group" aria-label="Talep grupları">${chips}</div><div class="tsr"><input type="search" class="srch" id="saQ" value="${esc(q)}" placeholder="Ara: ürün, birim, talep no" aria-label="Taleplerde ara"><span class="muted small">${arr.length} talep</span></div><div class="tlist">${rows}</div>`}
+function tpShell(sel,detOnly){
+  const L=saCur(sel&&sel.id);let selId=sel&&sel.id;
+  if(!detOnly){const ok=L.arr.find(r=>r.id===ui().saSel);selId=ok?ok.id:(L.arr[0]&&L.arr[0].id);if(wide())sel=S.reqs.find(x=>x.id===selId)||null}
+  const showList=wide()||!detOnly;const showDet=detOnly||wide();
+  return`<div class="tpg md${detOnly?' det':''}">${showList?`<section class="mdl" aria-label="Talep listesi">${saListHtml(L,selId)}</section>`:''}${showDet?`<section class="mdd" aria-label="Talep detayı">${sel?reqScreen(sel):`<div class="empty mdempty">${ico('list',28)}<b>Soldan bir talep seç.</b><span>Seçtiğin talebin yapılacak işi burada açılır.</span></div>`}</section>`:''}</div>`}
+function reqListView(key){if(!wide()&&false)return'';return tpShell(null,false)}
+VR.satin=()=>reqListView('satin');
+SUBS.slice(1).forEach(x=>{VR[x[0]]=()=>reqListView(x[0])});
+ACT.saGrp=k=>{ui().saGrp=k;ui().saSel='';if(S.route!=='satin'&&!/^SA-/.test(S.route))go('satin');else if(/^SA-/.test(S.route)&&!wide())go('satin');else render()};
+ACT.saSel=id=>{if(wide()){ui().saSel=id;if(/^SA-/.test(S.route)){NAVS[NAVS.length-1]=id;try{location.replace('#'+id)}catch(e){}show(id)}else render()}else go(id)};
+ACT.saFlow=()=>openM('Süreç nasıl işliyor?',`<ol class="flow">${['Birim ihtiyacını yazar, talep açar.','Birim sorumlusu onaylar (ustalar kâğıtla, satın alma sisteme girer).','Satın alma teklif toplar, en uygununu seçer.','Hacı Bey finans onayını imzalar, Aykut Bey belgeyi yükleyip girer. Tutar '+tl(S.ayar.gmLimit)+' ve üstüyse limit üstü onay da alınır.','Satın alma siparişi verir.','Mal gelince teslim alan irsaliyeyi girer, stok hemen artar.','Satın alma irsaliyeyi kontrol eder.','Muhasebe faturayı eşleştirir, talep kapanır.'].map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`,B('Tamam','closeM','','pri'));
+ACT.tpTab=p=>{const d=document.querySelector('.tpd');if(!d)return;ui().tpTab={id:d.dataset.r,p};d.querySelectorAll('.tpp').forEach(e=>e.hidden=e.dataset.p!==p);d.querySelectorAll('.tptabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===p));const f=d.querySelector('.tpf');if(f)f.hidden=p!=='is'&&!!f.dataset.isOnly;const b=d.querySelector('.tpb');if(b)b.scrollTop=0};
+
+/* ---- talep detayı: tek ekran ---- */
+const kmini=(r,c)=>`<div class="kmini">${r.kal.map((k,i)=>{const x=c&&c.L[i];return`<div class="km"><span><b>${esc(kalAd(k))}</b>${r.irs?`<small>gelen ${fmt(r.irs.q[i],2)}</small>`:''}</span><span class="kmq">${fmt(k.q,2)} ${esc(kalB(k))}</span>${x?`<span class="kma">${tl(x.net)}</span>`:''}</div>`}).join('')}</div>`;
+const miniFacts=a=>`<dl class="mfacts">${a.filter(f=>f[1]).map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`;
+const redBtn=(r,lab)=>B(lab||'Reddet','saRed',r.id,'danger');
+function reqAct(r){
+  const ap=reqApprover(r),px=isProxy(r),c=calc(r),t=r.tek[r.sec];let ttl='',ds='',body='',foot='';
+  const who=()=>[['Talep eden',nmB(r.by)+(r.adina?' — '+nmB(r.adina)+' adına':'')],['Birim',bAd(r)],['Gerekçe',r.ger||'']];
+  const pxBox=()=>px?`<div class="callout info">${esc(nm(ap.u.id))} sisteme girmiyor. İmzalı belgeyi yükle.</div><div class="btns" style="margin-bottom:8px">${B('Demo: örnek imzalı formu ekle','demoDoc',r.id,'sm')}</div><div class="form">${fileField('apDoc','İmzalı belge (fotoğraf veya PDF)')}<div><label for="apT">Belgedeki onay tarihi</label><input type="date" id="apT" value="${TODAY}"></div></div>`:'';
+  if(r.d==='birim_onay'){ttl=px?nmB(ap.u.id)+' adına onay':'Bu talebi onaylıyor musun?';ds=(!ap.u?r.birim+' biriminin sorumlusu atanmadı, birim onayı satın almada. ':'')+(px?'':'Kalemleri kontrol et.');
+    body=miniFacts(who())+kmini(r,c)+pxBox();foot=redBtn(r)+B(px?'İmzalı belgeyle onayla':'Onayla','saOk',r.id,'pri big')}
+  else if(r.d==='finans_onay'||r.d==='gm_onay'){const gm=r.d==='gm_onay';ttl=px?nmB(ap.u.id)+' adına '+(gm?'limit üstü onay':'finans onayı'):(gm?'Limit üstü onay':'Finans onayı');ds=gm?'Tutar onay limitinin ('+tl(S.ayar.gmLimit)+') üstünde.':'Fiyatı ve tedarikçiyi kontrol et.';
+    body=miniFacts([['Tedarikçi',t&&t.td],['Toplam (KDV dahil)',c?tl(c.top):''],['KDV hariç',c?tl(c.net):''],['Ödeme vadesi',t&&t.vade!==''&&t.vade!=null?t.vade+' gün':''],['Teslim süresi',t&&t.tes!==''&&t.tes!=null?t.tes+' gün':''],...who().slice(0,2)])+kmini(r,c)+(r.tek.length>1?`<p class="small muted" style="margin:8px 0 0">${r.tek.length} teklif var, "Teklifler" sekmesinde.</p>`:'')+pxBox()+`<div class="btns" style="margin-top:8px">${B('Satın almaya geri gönder (revize)','saRev',r.id,'sm')}</div>`;
+    foot=redBtn(r)+B(px?'İmzalı belgeyle onayla':'Onayla','saOk',r.id,'pri big')}
+  else if(r.d==='arastirma'){ttl=r.acil?'Malı getiren firmanın fiyatı':'Teklifleri gir';ds=r.acil?'Mal geldi ve stoğa girdi. Fiyatı gir.':'';
+    const e=teklifEditor(r);wzInit('tk',r.id+':'+(r.rev||0),{names:['Kalem & KDV','Teklifler','Seç & gönder'],son:'saTek',sonId:r.id,sonLbl:r.acil?'Fiyatı kaydet':'Finans onayına gönder',
+      dogrula:i=>{if(i===1){const any1=[0,1,2,3,4].some(j=>{const cd=document.getElementById('tkc'+j);if(!cd||cd.hidden)return false;return r.kal.some((_,k)=>num(val('tk'+j+'f'+k))>0)&&val('tk'+j+'n').trim()});if(!any1)return'En az bir firmanın adını ve fiyatını gir'}return''}});
+    body=wzHtml('tk',[revCall(r)+e.kal+(r.acil?'':`<div class="btns" style="margin-top:10px">${redBtn(r,'Bu talebi reddet')}</div>`),e.cards,e.cmp]);foot=wzFoot('tk')}
+  else if(r.d==='siparis'){ttl='Siparişi ver';ds='Tedarikçiyi arayıp siparişi ver, sonra onayla.';
+    body=miniFacts([['Tedarikçi',t&&t.td],['Toplam (KDV dahil)',c?tl(c.top):''],['Vade',t&&t.vade!==''&&t.vade!=null?t.vade+' gün':''],['Teslim süresi',t&&t.tes!==''&&t.tes!=null?t.tes+' gün':'']])+`<div class="form"><div><label for="spN">Sipariş no</label><input id="spN" value="SP-${esc(r.id.slice(3))}"></div><div><label for="spT">Tahmini teslim</label><input type="date" id="spT" value="${addD(TODAY,3)}"></div></div>`+kmini(r,c);foot=B('Sipariş verildi','saSip',r.id,'pri big')}
+  else if(r.d==='teslim'){ttl='Mal geldiğinde irsaliyeyi gir';ds=r.kismi?'Kısmi geldi, kalanı bekleniyor.':'';
+    body=miniFacts([['Sipariş',r.sip&&r.sip.no],['Tedarikçi',r.sip&&r.sip.td],['Tahmini teslim',r.sip&&trD(r.sip.tah)]])+kmini(r,c);foot=B('Mal geldi','irsNew',r.id,'pri big')}
+  else if(r.d==='irsaliye_onay'){ttl='İrsaliyeyi kontrol et';ds='Fotoğraftaki miktarları girilenlerle karşılaştır. Farklıysa düzelt, stok kendiliğinden düzelir.';const bad=r.kal.some((k,i)=>Math.abs(k.q-r.irs.q[i])>0.001);
+    body=(bad?'<div class="callout">Gelen miktar siparişten farklı.</div>':'')+`<div class="irk">${r.kal.map((k,i)=>`<div class="irkr${Math.abs(k.q-r.irs.q[i])>0.001?' flag':''}"><span><b>${esc(kalAd(k))}</b><small>Sipariş ${fmt(k.q,2)} ${esc(kalB(k))}</small></span><input id="fx${i}" inputmode="decimal" value="${r.irs.q[i]}" aria-label="${esc(kalAd(k))} irsaliyedeki miktar"></div>`).join('')}</div><div class="docs" style="grid-template-columns:repeat(auto-fill,minmax(110px,1fr));margin-top:10px">${(r.irsH||[r.irs]).map(x=>docFig(x.foto,'İrsaliye '+x.no)).join('')}</div>`;
+    foot=B('Miktarı düzelt','irsFix',r.id)+B('Kontrol ettim','irsOk',r.id,'pri big')}
+  else if(r.d==='fatura'){const i=r.inv&&S.invs.find(x=>x.id===r.inv);ttl='Faturayı eşleştir';ds=i?'Faturayı açıp kontrol et, sonra kapat.':'Fatura henüz yüklenmedi. Luca\'dan gelince Faturalar ekranından yükle.';
+    body=miniFacts([['Fatura',i&&i.no+' · '+INV[i.durum]]])+kmini(r,c);foot=i?B('Faturayı aç','go','fatura-'+i.id,'pri big'):B('Faturalar ekranına git','go','fatura','pri big')}
+  return{ttl,ds,body,foot}}
+function reqScreen(r){
+  const c=calc(r),open=!CLOSED.includes(r.d),ac=open&&canAct(r);const steps=r.acil?ASTEPS:STEPS,names=r.acil?ASTEPN:STEPN,ci=steps.indexOf(r.d);
+  const docs=reqDocs(r);const i=r.inv&&S.invs.find(x=>x.id===r.inv);
+  let a=null;if(ac)a=reqAct(r);
+  /* "Durum" paneli: yapılacak iş yoksa neden bekliyor / bitti / ret */
+  let st='';
+  if(!open&&r.d==='red'){const last=[...r.h].reverse().find(x=>/Reddetti/.test(x.a));st=`<div class="callout"><b>Bu talep reddedildi.</b> ${last?esc(nmB(last.by))+' · '+esc(trS(last.t)):''}<br>Gerekçe: ${last&&last.not?esc(last.not):'—'}</div>`}
+  else if(!open&&r.d==='geri'){const last=[...r.h].reverse().find(x=>/geri çekti/.test(x.a));st=`<div class="callout"><b>Bu talep geri çekildi.</b> ${last?esc(nmB(last.by))+' · '+esc(trS(last.t)):''}${last&&last.not?'<br>Neden: '+esc(last.not):''}</div>`}
+  else if(!open)st=`<div class="finbox">${ico('check',22)}<div><b>Talep kapandı.</b> Fatura eşleşti, süreç tamamlandı.</div></div>`;
+  else if(!ac)st=`<div class="waitbox">${ico('clock',22)}<div><b>Şu an ${esc(nextTxt(r))} bekleniyor.</b><span>Senin yapman gereken bir şey yok.</span></div></div>`;
+  if(r.mukerrer)st+=`<div class="callout" role="status"><b>Mükerrer olabilir.</b> Bu form (${esc(r.formNo||'')}) daha önce yüklenmişti: <button type="button" class="lnk" data-act="go" data-id="${esc(r.mukerrer)}">${esc(r.mukerrer)}</button>.</div>`;
+  if(r.bsec&&!r.birim&&open)st+=`<div class="callout" role="status"><b>Birim talep vermez — satın alma birim seçsin.</b>${talepAlim()?`<div class="btns" style="margin-top:8px">${B('Birimi seç','saBirim',r.id,'pri')}</div>`:''}</div>`;
+  const t=r.tek[r.sec];
+  const facts=[['Talep eden',nmB(r.by)+(r.adina?' — '+nmB(r.adina)+' adına':'')],['Birim',bAd(r)],['Tarih',trD(r.t)],['Gerekçe',r.ger||'—']];if(t)facts.push(['Tedarikçi',t.td]);if(t&&t.vade!==''&&t.vade!=null)facts.push(['Ödeme vadesi',t.vade+' gün']);if(t&&t.tes!==''&&t.tes!=null)facts.push(['Teslim süresi',t.tes+' gün']);if(r.sip)facts.push(['Sipariş',r.sip.no+' · tahmini teslim '+trD(r.sip.tah)]);if(r.irs)(r.irsH||[r.irs]).forEach((x,ix,arr)=>facts.push([arr.length>1?(ix+1)+'. irsaliye':'İrsaliye',x.no+' · '+nmB(x.by)+' · '+trD(x.t)+' · '+LOC(x.lok).ad+(x.not?' · Not: '+x.not:'')]));if(r.kismi)facts.push(['Teslimat','Kısmi geldi: '+r.kal.map((k,j)=>{const kl=k.q-(r.irs?r.irs.q[j]:0);return kl>0.001?fmt(kl,2)+' '+kalB(k)+' '+kalAd(k):''}).filter(Boolean).join(', ')]);if(r.eksik&&r.eksik.some(v=>v>0))facts.push(['Eksik kapatılan',r.kal.map((k,j)=>r.eksik[j]>0?fmt(r.eksik[j],2)+' '+kalB(k)+' '+kalAd(k):'').filter(Boolean).join(', ')]);if(r.formNo)facts.push(['Form no',r.formNo]);if(i)facts.push(['Fatura',i.no+' · '+INV[i.durum]]);
+  const tabs=[];const P={};
+  if(ac){tabs.push(['is','Yapılacak']);P.is=`<h2 class="ptt">${esc(a.ttl)}</h2>${a.ds?`<p class="pds">${esc(a.ds)}</p>`:''}${a.body}`}
+  tabs.push(['ozet',ac?'Özet':'Durum']);P.ozet=st+kvH(facts)+(i?`<div class="btns" style="margin-top:10px">${B('Faturayı aç','go','fatura-'+i.id,'sm')}</div>`:'');
+  tabs.push(['kal','Kalemler']);P.kal=kalemTable(r,c)+(c?totBox(c):'');
+  if(r.tek.length&&!(ac&&r.d==='arastirma')){tabs.push(['tek','Teklifler',r.tek.length]);P.tek=`<div class="list">${r.tek.map((x,j)=>{const cc=calc(r,x);return`<div class="item"><div><b>${esc(x.td)}</b>${x.belge?' '+chip('belgeli','info'):''}${(x.f||[]).some(v=>!(v>0))?' '+chip((x.f||[]).filter(v=>v>0).length+'/'+r.kal.length+' kalem','wait'):''}<span class="small muted">KDV hariç ${tl(cc.net)}${x.vade!==''&&x.vade!=null?' · vade '+esc(x.vade)+' gün':''}${x.tes!==''&&x.tes!=null?' · teslim '+esc(x.tes)+' gün':''}</span></div><div><b>${tl(cc.top)}</b> ${j===r.sec?chip('Seçildi','ok'):''}</div></div>`}).join('')}</div>`}
+  if(docs.length){tabs.push(['bel','Belgeler',docs.length]);P.bel=`<div class="docs">${docs.map(x=>docFig(x.u,x.c)).join('')}</div><p class="small muted" style="margin:10px 0 0">Büyütmek için belgeye dokun.</p>`}
+  tabs.push(['gec','Geçmiş']);P.gec=`<ul class="tl">${r.h.map(x=>`<li><b>${esc(nmB(x.by))}</b> · ${esc(x.a)} <span class="muted small">${esc(trS(x.t))}</span>${x.not?`<div class="small">${esc(x.not)}</div>`:''}${x.belge?' <span class="chip info">belge ekli</span>':''}</li>`).join('')}</ul>`;
+  const ut=ui().tpTab;let cur=ut&&ut.id===r.id&&P[ut.p]?ut.p:tabs[0][0];
+  let foot='';if(ac)foot=a.foot;else if(canWithdraw(r))foot=B('Talebi geri çek','saGeri',r.id,'danger');else if(!open&&canNew()&&(r.by===S.me||r.adina===S.me)&&['red','geri'].includes(r.d))foot=B('Kopyala, yeni talep aç','saCopy',r.id,'pri big');
+  const stp=!['red','geri'].includes(r.d)&&ci>=0?`<div class="stseg" aria-hidden="true"><div class="segs">${steps.map((s,k)=>`<i class="${k<ci?'done':k===ci?'cur':''}"></i>`).join('')}</div><b>Adım ${ci+1}/${steps.length} · ${esc(names[ci])}</b></div>`:'';
+  const back=wide()?'':`<button type="button" class="backlink tpback" data-act="back">${ico('back',18)} Talepler</button>`;
+  return`<div class="tpd" data-r="${esc(r.id)}">${back}<div class="tpdh"><div class="tpdt"><small>${esc(r.id)} · ${esc(bAd(r))} · ${trD(r.t)}</small><h1>${esc(r.acik)}</h1><div class="chips">${r.acil?chip('Siparişsiz (acil)','red'):''}${chip(ST[r.d],STC[r.d])}</div></div><div class="tpdr"><small>KDV dahil</small><b class="${c?'':'nop'}">${c?tl(c.top):'—'}</b></div></div>${stp}<div class="tptabs" role="group" aria-label="Talep bölümleri">${tabs.map(x=>`<button type="button" data-act="tpTab" data-id="${x[0]}" aria-pressed="${x[0]===cur}">${esc(x[1])}${x[2]!=null?` <i class="tpn">${x[2]}</i>`:''}</button>`).join('')}</div><div class="tpb">${tabs.map(x=>`<div class="tpp" data-p="${x[0]}"${x[0]===cur?'':' hidden'}>${P[x[0]]}</div>`).join('')}</div>${foot?`<div class="tpf"${ac&&a&&cur!=='is'&&false?'':''}>${foot}</div>`:''}</div>`}
+function reqPage(r){return tpShell(r,true)}
+
+/* ---- yeni talep sihirbazı ---- */
+const nrAutoT=()=>{const n=cleanRows(NR).map(kalAd);return n.length?n.slice(0,2).join(', ')+(n.length>2?' +'+(n.length-2):'')+' alımı':''};
+function nrVal(i){if(i===0){if(!cleanRows(NR).length)return'En az bir kalem ve miktar gir'}
+  if(i===1){if(!val('nrT').trim())return'Talebe bir ad ver';const bsec=!!TMP.nrBsec&&!talepAlim();if(!bsec&&!myTalepB().includes(val('nrBi')))return'Talep eden birimi seç'}return''}
+function nrGir(i){if(i===1){const t=$('#nrT');if(t&&!t.value.trim())t.value=nrAutoT()}
+  if(i===2){const k=cleanRows(NR);const e=$('#nrSum');if(e)e.innerHTML=`<h2 class="ptt">${esc(val('nrT'))}</h2>${miniFacts([['Birim',val('nrBi')||'Satın alma seçecek'],['Kim adına',val('nrAd')?nmB(val('nrAd')):''],['Not',val('nrG')]])}<div class="kmini">${k.map(x=>`<div class="km"><span><b>${esc(kalAd(x))}</b></span><span class="kmq">${fmt(x.q,2)} ${esc(kalB(x))}</span></div>`).join('')}</div>`}}
+ACT.saNew=()=>{if(!canNew())return toast('Bu işlem için yetkin yok',1);NR=[{u:'',ad:'',q:'',b:'adet'}];TMP.nrDoc=null;TMP.atfMp=null;TMP.nrSrc=null;TMP.nrSigned=null;TMP.nrCopy=null;TMP.nrBsec=false;TMP.nrFormNo=null;TMP.nrFormPg=null;TMP.nrDup=null;const u=me();
+  wzInit('nr','n'+Date.now(),{names:['Ne lazım','Kimin için','Gönder'],son:'saSave',sonLbl:'Talebi gönder',dogrula:nrVal,gir:nrGir});
+  const one=myTalepB().length<=1&&!talepAlim();
+  const p0=`${ocrBox()}<div class="scroll rwt"><table><thead><tr><th>Kalem</th><th>Miktar</th><th>Birim</th><th></th></tr></thead><tbody id="nrRows">${rowsHtml(NR,'nr')}</tbody></table></div><div class="btns" style="margin-top:8px">${B('+ Kalem ekle','rowAdd','nr')}</div>`;
+  const p1=`<div class="form"><div class="wide"><label for="nrT">Talebin adı</label><input id="nrT" placeholder="Örn. Aralık kuru gıda"></div><div class="wide"${one?' hidden':''}><label for="nrBi">Talep eden birim</label><select id="nrBi" data-chg="nrBi">${nrBiOpts()}</select></div><details class="zmore wide"><summary>+ Başkası adına aç</summary><label for="nrAd">Kim adına</label><select id="nrAd">${opt('','Kendim')}${S.users.filter(x=>x.id!==u.id&&!x.pasif).map(x=>opt(x.id,nmB(x.id))).join('')}</select><p class="small muted">Ustalar ve sisteme girmeyenler için.</p></details><details class="zmore wide"><summary>+ Gerekçe / not ekle</summary><label for="nrG">Gerekçe</label><input id="nrG"></details></div>`;
+  openM('Yeni talep',wzHtml('nr',[p0,p1,'<div id="nrSum"></div>']),wzFoot('nr'));$('#modal').classList.add('wiz')};
+function saListRe(){const mdl=document.querySelector('.mdl');if(!mdl)return render();const d=document.querySelector('.tpd');const rid=d?d.dataset.r:'';const L=saCur(rid);const ok=L.arr.find(r=>r.id===(rid||ui().saSel));mdl.innerHTML=saListHtml(L,ok?ok.id:(L.arr[0]&&L.arr[0].id))}
+
+/* ---- Mal geldi (irsaliye): adım adım ---- */
+VR.teslim=()=>{
+  const g=ui().irs||(ui().irs={tab:'sip'});const ml=myLoks();if(!ml.includes(g.l))g.l=ml.find(x=>LOC(x).t!=='yemek')||ml[0];
+  const kont=S.reqs.filter(r=>r.d==='irsaliye_onay'||(r.acil&&r.d==='arastirma'));const mine=S.reqs.filter(r=>r.irs&&r.irs.by===S.me).slice(0,8);
+  const tabs=[['sip','Siparişe bağlı'],['acil','Siparişsiz']];if(has('satinalma')&&kont.length)tabs.push(['kont','Kontrol bekleyen '+kont.length]);if(mine.length)tabs.push(['mine','Son girdiklerim']);
+  if(!tabs.some(x=>x[0]===g.tab))g.tab='sip';
+  const lokSel=id=>`<div><label for="${id}">Teslim yeri</label><select id="${id}" data-chg="irL">${ml.map(x=>opt(x,LOC(x).ad,x===g.l)).join('')}</select></div>`;
+  let body='',foot='';
+  if(g.tab==='sip'){
+    const open=S.reqs.filter(r=>r.d==='teslim'&&canAct(r));const sups=[...new Set(open.map(r=>r.sip.td))];if(!sups.includes(g.s))g.s=sups[0];
+    const ords=open.filter(r=>r.sip.td===g.s);if(!ords.some(r=>r.id===g.o))g.o=ords[0]&&ords[0].id;const r=S.reqs.find(x=>x.id===g.o);
+    if(r&&g.lFor!==r.id){g.lFor=r.id;const dl=defLoc(r);if(ml.includes(dl))g.l=dl}
+    if(!r)body=emptyS('truck','Bekleyen sipariş yok','Mal siparişsiz geldiyse "Siparişsiz" sekmesini kullan.',B('Siparişsiz geldi','irTab','acil','pri big'));
+    else{
+      wzInit('ir',r.id+':'+(r.irsH||[]).length,{names:['Sipariş','Miktar','İrsaliye'],son:'irsSave',sonId:r.id,sonLbl:'Kaydet, stoğa al',dogrula:i=>{if(i===1){const q=r.kal.map((_,k)=>num(val('irQ'+k)));if(q.some(x=>isNaN(x)||x<0))return'Gelen miktarları kontrol et';if(q.every(x=>!x))return'Gelen miktar girmedin'}return''}});
+      const prev=r.irs?r.irs.q:r.kal.map(()=>0);
+      const p0=`<div class="form"><div class="wide"><label for="irS">Malı getiren firma</label><select id="irS" data-chg="irS">${sups.map(x=>opt(x,x,x===g.s)).join('')}</select></div><div class="wide"${ords.length<2?' hidden':''}><label for="irO">Sipariş</label><select id="irO" data-chg="irO">${ords.map(x=>opt(x.id,x.sip.no+' · '+x.acik.replace(/\s+alımı$/i,''),x.id===g.o)).join('')}</select></div>${lokSel('irL')}</div><p class="small muted irmeta">${esc(r.sip.no)} · ${esc(r.acik)}${r.kismi?' · kısmi geldi':''}<br>Talep eden: ${esc(r.birim)} · Tahmini teslim ${trD(r.sip.tah)}</p><div id="irWarn">${irWarnHtml(r.kal,g.l)}</div>`;
+      const p1=`<div class="irk">${r.kal.map((k,i)=>{const kl=Math.max(0,k.q-prev[i]);return`<div class="irkr"><span><b>${esc(kalAd(k))}</b><small>Sipariş ${fmt(k.q,2)}${r.irs?' · önce '+fmt(prev[i],2)+' · kalan '+fmt(kl,2):''} ${esc(kalB(k))}</small></span><input id="irQ${i}" inputmode="decimal" value="${kl}" aria-label="${esc(kalAd(k))} gelen miktar" data-chg="irQ" data-o="${kl}"></div>`}).join('')}</div><div class="kbox"><p style="margin:0 0 6px"><b>Siparişin tamamı gelmediyse?</b></p><label class="chk"><input type="radio" name="irK" value="bekle" checked> Kalanı sonra gelecek, sipariş açık kalsın</label><label class="chk"><input type="radio" name="irK" value="eksik"> Kalan gelmeyecek, eksik olarak kapat</label></div>`;
+      const p2=`<div class="form f2"><div><label for="irN">İrsaliye no</label><input id="irN" placeholder="IRS-…"></div><div><label for="irT">Teslim tarihi</label><input type="date" id="irT" value="${TODAY}"></div>${fileField('irF','İrsaliye fotoğrafı (zorunlu)')}<details class="zmore wide"><summary>+ Not ekle (eksik, hasarlı…)</summary><input id="irX" aria-label="Not"></details></div>`;
+      body=wzHtml('ir',[p0,p1,p2]);foot=wzFoot('ir')}
+  }else if(g.tab==='acil'){
+    if(!AR.length)AR=[{u:'',ad:'',q:'',b:'adet'}];
+    wzInit('ar','acil',{names:['Ne geldi','Neden','İrsaliye'],son:'acilSave',sonLbl:'Kaydet, stoğa al',dogrula:i=>{if(i===0){if(!val('aS').trim())return'Firmayı yaz';if(!cleanRows(AR).length)return'En az bir kalem ve miktar gir'}if(i===1&&!val('aW').trim())return'Neden siparişsiz geldiğini yaz';return''}});
+    const p0=`<div class="form">${lokSel('aL')}<div><label for="aS">Malı getiren firma</label><input id="aS" list="supList" placeholder="Firma adı"><datalist id="supList">${suppliers().map(x=>`<option value="${esc(x)}"></option>`).join('')}</datalist></div><div><label for="aB">Kimin ihtiyacı</label><select id="aB">${acilBiOpts(lokBirim(g.l))}</select></div></div><div class="scroll rwt"><table><thead><tr><th>Kalem</th><th>Miktar</th><th>Birim</th><th></th></tr></thead><tbody id="arRows">${rowsHtml(AR,'ar')}</tbody></table></div><div id="irWarn">${irWarnHtml(AR,g.l)}</div><div class="btns" style="margin-top:8px">${B('+ Kalem ekle','rowAdd','ar')}</div>`;
+    const p1=`<div class="callout info">Talep ve sipariş olmadan acil gelen mal. Kaydedince stoğa girer, satın almaya "siparişsiz teslimat" olarak düşer.</div><div class="form"><div class="wide"><label for="aW">Neden siparişsiz geldi? (zorunlu)</label><input id="aW" placeholder="Örn. sabah simit gelmedi, fırından acil alındı"></div></div>`;
+    const p2=`<div class="form f2"><div><label for="aN">İrsaliye / fiş no</label><input id="aN"></div><div><label for="aT">Teslim tarihi</label><input type="date" id="aT" value="${TODAY}"></div>${fileField('aF','İrsaliye / fiş fotoğrafı (zorunlu)')}</div>`;
+    body=wzHtml('ar',[p0,p1,p2]);foot=wzFoot('ar')}
+  else if(g.tab==='kont')body=`<div class="list">${kont.map(r=>`<button type="button" class="item rowbtn" data-act="saOpen" data-id="${esc(r.id)}"><div><b>${r.acil?'⚠ ':''}${esc(r.irs.no)} · ${esc(r.acik)}</b><span class="small muted">${esc(nm(r.irs.by))} · ${trD(r.irs.t)} · ${esc(LOC(r.irs.lok).ad)}</span></div><span class="hverb">Aç</span></button>`).join('')}</div>`;
+  else body=`<div class="list">${mine.map(r=>`<div class="item"><div><b>${esc(r.irs.no)} · ${esc(r.acik)}</b><span class="small muted">${trD(r.irs.t)} · ${esc(LOC(r.irs.lok).ad)}</span></div><div>${r.acil?chip('Siparişsiz','red')+' ':''}${chip(ST[r.d],STC[r.d])}</div></div>`).join('')}</div>`;
+  return`<div class="tpg tpw"><div class="tph"><h1>Mal geldi</h1></div><div class="tchips" role="group" aria-label="Mal geldi bölümleri">${tabs.map(x=>`<button type="button" data-act="irTab" data-id="${x[0]}" aria-pressed="${g.tab===x[0]}">${esc(x[1])}</button>`).join('')}</div><div class="tpb">${body}</div>${foot?`<div class="tpf">${foot}</div>`:''}</div>`};
+
+/* ---- fatura detayı: tek ekran ---- */
+function invPage(i){
+  const r=S.reqs.find(x=>x.id===i.req),t=r&&r.tek[r.sec],c=invCalc(i),iade=isIade(i),canInv=any('muhasebe','satinalma'),bi=i.iadeRef&&S.invs.find(x=>x.id===i.iadeRef),pd2=payDiff(i);
+  const warn=(iade?`<div class="callout info"><b>Bu bir iade faturası.</b> Ödenecek tutar sayılmaz, talebi kapatmaz.${bi?' İlgili fatura: <b>'+esc(bi.no)+'</b>.':''}</div>`:'')+(i.fark.length?`<div class="callout"><b>Uyuşmazlık var:</b><br>${i.fark.map(esc).join('<br>')}</div>`:'')+((i.bilgi||[]).length?`<div class="callout info"><b>Bilgi:</b><br>${i.bilgi.map(esc).join('<br>')}</div>`:'')+(pd2!=null?`<div class="callout"><b>Tutar uyarısı:</b> Faturadaki ödenecek tutar (${tl(i.pay)}) ile panelin hesapladığı toplam (${tl(c.top)}) arasında ${tl(pd2)} fark var.</div>`:'');
+  const act=!iade&&has('muhasebe')&&i.durum!=='kapandi'&&r&&r.d==='fatura';
+  let st='',foot='';
+  if(act){st=`<h2 class="ptt">Faturayı kontrol et ve talebi kapat</h2><p class="pds">${i.fark.length?'Fark var. Ne yapıldığını kısaca yaz, sonra kapat.':'Sipariş, irsaliye ve fatura birbirini tutuyor.'}</p><div class="form"><div class="wide"><label for="ivN">${i.fark.length?'Fark açıklaması (zorunlu)':'Not (isteğe bağlı)'}</label><input id="ivN" placeholder="${i.fark.length?'Örn. iade istendi, fiyat farkı kabul edildi':''}"></div></div>`;foot=B('Faturayı sil','invDel',i.id,'danger')+B('Onayla, talebi kapat','invClose',i.id,'pri big')}
+  else if(i.durum==='kapandi')st=`<div class="finbox">${ico('check',22)}<div><b>Fatura kapandı.</b>${i.not?' Not: '+esc(i.not):''}</div></div>`;
+  else if(i.durum==='eslesmedi'&&!r)st=`<div class="waitbox">${ico('clock',22)}<div><b>Bu faturanın irsaliyesi sistemde yok ya da bağlanamadı.</b><span>İrsaliye girilince otomatik eşleşir; numara farklı yazıldıysa elle bağlayabilirsin.</span></div></div>`;
+  else st=`<div class="waitbox">${ico('clock',22)}<div><b>${r?'Talep henüz "'+esc(ST[r.d])+'" aşamasında.':'Bu faturanın irsaliyesi sistemde yok.'}</b><span>${r?'İrsaliye kontrol edilince bu fatura kapatılabilir.':''}</span></div></div>`;
+  if(!foot){const f=[];if(canInv&&!iade&&i.durum==='eslesmedi')f.push(B('Talebe / irsaliyeye bağla','invBind',i.id,'pri big'));if(canInv&&iade)f.push(B(bi?'İlgili faturayı değiştir':'İlgili faturaya bağla','invIade',i.id,'pri big'));
+    if(!iade&&has('muhasebe')&&!f.length)f.push(invOdendi(i)?B('Ödemeyi geri al','invUnpay',i.id):B('Ödendi olarak işaretle','invPay',i.id,'pri big'));
+    if(canInv&&i.durum!=='kapandi')f.unshift(B('Faturayı sil','invDel',i.id,'danger'));foot=f.join('')}
+  const facts=[['Fatura türü',FTUR[invTur(i)]||invTur(i)],['Kaynak',i.kaynak],['Tarih',trD(i.t)],['İrsaliye',i.irsNo||'—']];if(i.profil)facts.push(['Senaryo',i.profil]);if(i.ettn)facts.push(['ETTN',i.ettn]);
+  if(!iade){facts.push(['Vade',i.vade?trD(i.vade)+(invVadeGecti(i)?' (geçti, '+diffD(i.vade,TODAY)+' gün)':''):'Girilmemiş']);facts.push(['Ödeme',invOdendi(i)?'Ödendi'+(i.odeme&&i.odeme.t?' · '+trD(i.odeme.t):''):'Ödenmedi'])}
+  if(i.pay!=null&&!isNaN(i.pay))facts.push(['XML ödenecek tutar',tl(i.pay)]);if(iade)facts.push(['İlgili fatura',bi?bi.no:(i.iadeNo?i.iadeNo+' (sistemde yok)':'Bağlı değil')]);if(r)facts.push(['Bağlı talep',r.id+' · '+r.acik+' · '+ST[r.d]]);
+  const fb=[];if(!iade&&has('muhasebe'))fb.push(invOdendi(i)?B('Ödemeyi geri al','invUnpay',i.id,'sm'):B('Ödendi olarak işaretle','invPay',i.id,'sm pri'));if(!iade&&canInv)fb.push(B('Vadeyi düzenle','invVade',i.id,'sm'));if(bi)fb.push(B('İlgili faturayı aç','go','fatura-'+bi.id,'sm'));if(r)fb.push(B('Talebi aç','go',r.id,'sm'));
+  const klm=i.lines.map(Ln=>{const k=r?r.kal.findIndex(x=>{const a=norm(kalAd(x)),b=norm(Ln.ad);return a===b||a.includes(b)||b.includes(a)}):-1;const iq=k>=0&&r&&r.irs?dlvTot(r,(dlvOf(i.irsNo)||{d:r.irs}).d)[k]:null,tn=k>=0&&t?(t.f[k]||0)*(1-((t.isk||[])[k]||0)/100):null;const x=lineCalcI(Ln.q,Ln.f,Ln.isk||0,Ln.kdv??0);const kb=k>=0&&Ln.kdv!=null&&Math.abs(Ln.kdv-kdvOf(r.kal[k]))>0.001;const bad=!iade&&((iq!=null&&Math.abs(iq-Ln.q)>0.001)||(tn!=null&&x.nf-tn>0.005)||(r&&k<0)||kb);return`<div class="ki${bad?' bad':''}"><div><b>${esc(Ln.ad)}</b><small>${fmt(Ln.q,2)} × ${tl4(x.nf)}${Ln.kdv==null?'':' · KDV %'+fmt(Ln.kdv,0)}${x.ip?' · isk %'+fmt(x.ip,2):''}${iq!=null&&Math.abs(iq-Ln.q)>0.001?' · irsaliye '+fmt(iq,2):''}</small>${bad&&tn!=null&&x.nf-tn>0.005?`<small class="bd">Teklifle fark: +${tl4(x.nf-tn)}</small>`:''}</div><b>${tl(x.net)}</b></div>`}).join('');
+  const docs=[{u:faturaSvg(i),c:'e-Fatura '+i.no}];if(r)(r.irsH||(r.irs?[r.irs]:[])).forEach(x=>{if(x.foto)docs.push({u:x.foto,c:'İrsaliye '+x.no})});
+  const tabs=[['is',act?'Yapılacak':'Durum'],['bil','Bilgiler'],['kal','Kalemler'],['bel','Belgeler',docs.length]];
+  const P={is:warn+st,bil:kvH(facts)+(fb.length?`<div class="btns" style="margin-top:10px">${fb.join('')}</div>`:''),kal:`<div class="klist" style="display:block">${klm}</div>${totBox(c)}`,bel:`<div class="docs">${docs.map(x=>docFig(x.u,x.c)).join('')}</div>`};
+  const ut=ui().tpTab;const cur=ut&&ut.id===i.id&&P[ut.p]?ut.p:'is';
+  return`<div class="tpg det tpi"><div class="tpd" data-r="${esc(i.id)}"><button type="button" class="backlink tpback" data-act="back">${ico('back',18)} Geri</button><div class="tpdh"><div class="tpdt"><small>${esc(i.kaynak)} · ${trD(i.t)} · İrsaliye ${esc(i.irsNo||'—')}</small><h1>${esc(i.td)}</h1><div class="chips">${chip('Fatura '+i.no)}${chip(FTUR[invTur(i)]||invTur(i),iade?'wait':'info')}${iade?'':chip(INV[i.durum]||i.durum,INVC[i.durum])}${!iade&&invOdendi(i)?chip('Ödendi','ok'):''}${invVadeGecti(i)?chip('Vadesi geçti','red'):''}</div></div><div class="tpdr"><small>${iade?'İade tutarı':invOdendi(i)?'Ödenen':'Ödenecek'} (KDV dahil)</small><b>${tl(c.top)}</b></div></div><div class="tptabs" role="group" aria-label="Fatura bölümleri">${tabs.map(x=>`<button type="button" data-act="tpTab" data-id="${x[0]}" aria-pressed="${x[0]===cur}">${esc(x[1])}${x[2]!=null?` <i class="tpn">${x[2]}</i>`:''}</button>`).join('')}</div><div class="tpb">${tabs.map(x=>`<div class="tpp" data-p="${x[0]}"${x[0]===cur?'':' hidden'}>${P[x[0]]}</div>`).join('')}</div>${foot?`<div class="tpf">${foot}</div>`:''}</div></div>`}
+
+/* ---- sebep penceresi bağlantıları (talep dışı ret / iptal / itiraz / silme noktaları dahil) ---- */
+const rsn=(sb,id)=>sb&&typeof sb.text==='string'?sb.text:val(id).trim();
+let TKC=0;
+function tkTabs(){const vis=[0,1,2,3,4].filter(k=>{const c=document.getElementById('tkc'+k);return c&&!c.hidden});if(!vis.length)return;if(!vis.includes(TKC))TKC=vis[0];vis.forEach(k=>document.getElementById('tkc'+k).classList.toggle('cur',k===TKC));const t=document.getElementById('tkTabs');if(t)t.innerHTML=vis.map((k,n)=>`<button type="button" data-act="tkCur" data-id="${k}" aria-pressed="${k===TKC}">${esc(val('tk'+k+'n').trim()||'Teklif '+(n+1))}</button>`).join('')}
+ACT.tkCur=j=>{TKC=+j;tkTabs()};
+ACT.tkSel=j=>{const rb=document.querySelector('input[name=tksec][value="'+j+'"]');if(!rb)return;rb.checked=true;const cm=document.getElementById('tkCmp');ui().tkPick=cm?cm.dataset.r:'';tkLive()};
+ACT.saRed=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||!canAct(r))return;TMP.rdDoc=null;const px=isProxy(r);
+  sebepSor({baslik:'Neden reddediyorsun?',alt:'Talep sahibine sebebinle birlikte bildirim gider.',cipler:SBC.red,onay:'Reddet',ek:px?proxyDocBox(r,'rdDoc','İmzalı belge (zorunlu)'):'',islem:sb=>ACT.saRedOk(id,sb)})};
+ACT.saRev=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||!['finans_onay','gm_onay'].includes(r.d)||!canAct(r))return;TMP.rvDoc=null;const px=isProxy(r);
+  sebepSor({baslik:'Neden geri gönderiyorsun?',alt:'Talep teklif aşamasına döner. Satın alma sebebini görür, teklifleri düzeltip yeniden gönderir.',cipler:SBC.revize,onay:'Geri gönder',onayCls:'pri',ek:px?proxyDocBox(r,'rvDoc','İmzalı belge (isteğe bağlı)'):'',islem:sb=>ACT.saRevOk(id,sb)})};
+ACT.saGeri=id=>{const r=S.reqs.find(x=>x.id===id);if(!r||!canWithdraw(r))return;
+  sebepSor({baslik:'Neden geri çekiyorsun?',alt:'Talep onay sürecinden çıkar ve "Red / geri" listesine taşınır.',cipler:SBC.geri,onay:'Geri çek',islem:sb=>ACT.saGeriOk(id,sb)})};
+ACT.lvRed=id=>{const l=S.leaves.find(x=>x.id===id);if(!l)return;sebepSor({baslik:'Neden reddediyorsun?',alt:nm(l.u)+' · '+l.tur,cipler:SBC.izin,onay:'Reddet',islem:sb=>ACT.lvRedOk(id,sb)})};
+ACT.invDel=id=>{if(!any('muhasebe','satinalma'))return;const i=S.invs.find(x=>x.id===id);if(!i||i.durum==='kapandi')return;
+  sebepSor({baslik:'Neden siliyorsun?',alt:i.no+' · '+i.td+' · '+tl(invCalc(i).top)+'. Fatura silinir ve talepten ayrılır; sebep loga yazılır.',cipler:SBC.fatura,onay:'Faturayı sil',islem:sb=>ACT.invDelOk(id,sb)})};
+ACT.invUnpay=id=>{if(!has('muhasebe'))return;const i=S.invs.find(x=>x.id===id);if(!i||!invOdendi(i))return;
+  sebepSor({baslik:'Neden geri alıyorsun?',alt:i.no+' · '+i.td+' faturası "ödenmedi" olur.',cipler:SBC.odeme,onay:'Geri al',onayCls:'pri',islem:sb=>{i.odeme={d:'odenmedi',t:''};L('Fatura ödeme işareti geri alındı: '+i.no+' — '+sb.text,i.req||'');save();closeM();render();toast('Ödenmedi olarak geri alındı')}})};
+ACT.zmItirazAsk=id=>{const z=S.zimmet.find(x=>x.id===id);if(!z||z.kisi!==S.me||z.durum!=='bekliyor')return toast('Bu zimmete itiraz edemezsin',1);
+  sebepSor({baslik:'Neden itiraz ediyorsun?',alt:'Hangi eşya için itiraz ediyorsun?',cipler:SBC.zimmet,onay:'İtirazı gönder',ek:`<div class="zpks">${zmPick(z,true)}</div>`,islem:sb=>ACT.zmItirazGo(id,sb)})};
+ACT.zmDelAsk=v=>{if(!zmMgr())return toast('Zimmet silme yetkin yok',1);const [id,ip]=String(v).split('|');const z=S.zimmet.find(x=>x.id===id);if(!z||z.durum==='silindi')return;
+  sebepSor({baslik:ip?'Neden iptal ediyorsun?':'Neden siliyorsun?',alt:z.esya+(z.adet>1?' × '+z.adet:'')+' · '+z.no+' · '+nm(z.kisi)+(z.durum==='kabul'?'. Eşya kişide görünüyor; geri geldiyse silmek yerine "İade al" kullan.':''),cipler:SBC.zsil,onay:ip?'Atamayı iptal et':'Sil',islem:sb=>ACT.zmDelGo(id+(ip?'|1':''),sb)})};
+const belgeAsk=(no,go)=>{const b=belgeGet(no);sebepSor({baslik:'Neden iptal ediyorsun?',alt:b.no+' · '+(BELGE_TUR[b.tur]||b.tur)+(b.ilt?' · '+b.ilt:'')+'. İptal edilen numara tekrar verilmez.',cipler:SBC.belge,onay:'İptal et',islem:sb=>ACT[go](no,sb)})};
+ACT.belgeIptalAsk=no=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);const b=belgeGet(no);if(!b||b.iptal)return;belgeAsk(no,'belgeIptalGo')};
+ACT.docIptalAsk=no=>{const b=belgeGet(no);if(!b||b.iptal)return;if(!docCan(b))return toast('Bu işlem için yetkin yok',1);belgeAsk(no,'docIptalGo')};
+ACT.kkDel=id=>{if(!kkCan())return;const it=kkS().items.find(x=>x.id===id);if(!it)return;sebepSor({baslik:'Neden siliyorsun?',alt:it.ad+' listeden silinir.',cipler:SBC.sil,onay:'Sil',islem:sb=>ACT.kkDelOk(id,sb)})};
+ACT.ymGrpDel=()=>{const E=TMP.ymGe;if(!ymCan()||!E||E.id==='new')return;const g=ymG(E.id);if(!g)return;const n=Object.keys(S.ymenu.gun[g.id]||{}).length;
+  sebepSor({baslik:'Neden siliyorsun?',alt:g.ad+' grubu ve içindeki '+n+' günlük menü silinir.',cipler:SBC.sil,onay:'Sil',islem:sb=>{L('Menü grubu silme sebebi: '+sb.text,'');ACT.ymGrpDelGo(g.id)}})};
+ACT.ygDel=()=>{const g=ui().yg;sebepSor({baslik:'Neden siliyorsun?',alt:'Yemekhane gün kaydı silinir, mutfak çıkışları geri yazılır.',cipler:SBC.sil,onay:'Sil',islem:sb=>{S.por=S.por.filter(p=>!(p.l===g.l&&p.t===g.t));S.mv=S.mv.filter(x=>!(x.k==='c'&&x.n==='tuketim'&&x.l===g.l&&x.t===g.t));L('Yemekhane gün kaydını sildi: '+g.l+' '+g.t+' — '+sb.text,LOC(g.l).ad);save();closeM();render();toast('Silindi, yeniden girebilirsin')}})};
+
+
+/* ===== FAZ 1 DÜZELTMELERİ: taslak (sessionStorage), geri tuşu, onay, alan hatası, toast ===== */
+const WZK='ari-wz-draft';let WZD={},MDIRTY=false,WZB={d:null,done:false},CFM=null,TOASTACT=null,SELFPOP=false;
+const wzDraftGet=()=>{try{const d=JSON.parse(sessionStorage.getItem(WZK)||'null');if(d&&d.u===S.me&&Date.now()-d.t<432e5)return d}catch(e){}return null};
+const wzDraftClear=()=>{try{sessionStorage.removeItem(WZK)}catch(e){}};
+const wzRoot=()=>document.querySelector('[data-wz]');
+function wzVals(root){const v={};root.querySelectorAll('input,select,textarea').forEach(e=>{if(['file','button','submit'].includes(e.type))return;if(e.type==='radio'){if(e.name&&e.checked)v['r:'+e.name]=e.value;return}if(!e.id)return;v[e.id]=e.type==='checkbox'?e.checked:e.value});return v}
+function wzDraftSave(){if(!AUTH)return;const root=wzRoot();if(!root)return;const id=root.dataset.wz,w=WZ[id];if(!w)return;if(!(WZD[id]||w.i>0||id==='nr'))return;
+  const d={u:S.me,t:Date.now(),w:id,key:w.key,i:w.i,route:S.route,vals:wzVals(root)};
+  if(id==='nr')d.NR=NR;if(id==='ar')d.AR=AR;if(id==='ir'||id==='ar')d.irs=ui().irs;
+  if(id==='tk'){d.vis=[0,1,2,3,4].map(j=>{const c=document.getElementById('tkc'+j);return !!c&&!c.hidden});d.tkR=ui().tkR;d.tkN=ui().tkN}
+  try{sessionStorage.setItem(WZK,JSON.stringify(d))}catch(e){}}
+let wzT=0;const wzSched=()=>{clearTimeout(wzT);wzT=setTimeout(wzDraftSave,250)};
+const wizDirty=id=>!!(WZD[id]||(id==='nr'&&NR.some(k=>(k.u||String(k.ad||'').trim())&&String(k.q||'').trim()))||(id==='ar'&&AR.some(k=>(k.u||String(k.ad||'').trim())&&String(k.q||'').trim())));
+function wzTouch(t){const r=t.closest&&t.closest('[data-wz]');if(r){WZD[r.dataset.wz]=true;wzSched();histSync()}if(t.closest&&t.closest('#modal'))MDIRTY=true}
+document.addEventListener('input',e=>{if(e.isTrusted)wzTouch(e.target);if(document.querySelector('.ferr'))ferrClear()},true);
+document.addEventListener('change',e=>{if(e.isTrusted)wzTouch(e.target);if(document.querySelector('.ferr'))ferrClear()},true);
+document.addEventListener('click',()=>{if(wzRoot())wzSched()},true);
+function wzPre(){WZB={d:wzDraftGet(),done:false};const d=WZB.d;if(!d)return;try{if(d.w==='ar'&&d.AR&&d.AR.length)AR=d.AR;if(d.irs&&(d.w==='ir'||d.w==='ar'))ui().irs=d.irs;if(d.w==='tk'){ui().tkR=d.tkR;ui().tkN=d.tkN}}catch(e){}}
+function wzApplyDraft(d,root){const v=d.vals||{};
+  if(d.w==='tk')[0,1,2,3,4].forEach(j=>{const c=document.getElementById('tkc'+j);if(c)c.hidden=!(d.vis&&d.vis[j])});
+  Object.keys(v).forEach(k=>{if(k.startsWith('r:')){root.querySelectorAll('input[type=radio][name="'+k.slice(2)+'"]').forEach(r=>{r.checked=r.value===v[k]});return}const e=document.getElementById(k);if(!e||!root.contains(e))return;if(e.type==='checkbox'){e.checked=!!v[k];return}if(e.tagName==='SELECT'){if([...e.options].some(o=>o.value===v[k]))e.value=v[k];return}e.value=v[k];if(e.type==='date')e.dispatchEvent(new Event('change',{bubbles:true}))});
+  if(d.w==='tk'){if(v['r:tksec']!==undefined)ui().tkPick=d.key.split(':')[0];tkSync();tkLive()}
+  WZD[d.w]=true;const w=WZ[d.w];if(w){w.i=Math.min(d.i||0,w.n-1);wzApply(d.w);if(w.i>0&&w.gir)w.gir(w.i)}
+  if(d.w==='ir'||d.w==='ar')irWarnUpd()}
+function wzBoot(){const d=WZB.d;if(!d||d.w!=='nr'||WZB.done||!canNew())return;ACT.saNew();if(d.NR&&d.NR.length){NR=d.NR;rowsRe('nr')}WZB.done=true;const root=document.querySelector('[data-wz="nr"]');if(root)wzApplyDraft(d,root)}
+function wzPost(){const d=WZB.d;if(d&&!WZB.done&&d.w!=='nr'){const root=document.querySelector('[data-wz="'+d.w+'"]');if(root&&WZ[d.w]&&WZ[d.w].key===d.key){WZB.done=true;wzApplyDraft(d,root)}}tabFade()}
+function tabFade(){document.querySelectorAll('.tptabs').forEach(t=>{const more=t.scrollWidth>t.clientWidth+2&&t.scrollLeft+t.clientWidth<t.scrollWidth-2;if(more)t.setAttribute('data-more','1');else t.removeAttribute('data-more')})}
+document.addEventListener('scroll',e=>{if(e.target&&e.target.classList&&e.target.classList.contains('tptabs'))tabFade()},true);
+addEventListener('resize',()=>{try{tabFade()}catch(e){}});
+/* onay sheet'i (sebepSor değil): Girdiklerin silinsin mi? */
+function cfmAsk(o){cfmClose(true);const d=document.createElement('div');d.id='cfm';d.className='cfm';d.innerHTML=`<div class="cbg" data-act="cfmNo"></div><div class="cbx" role="alertdialog" aria-modal="true" aria-label="${esc(o.baslik)}"><h3>${esc(o.baslik)}</h3>${o.metin?`<p>${esc(o.metin)}</p>`:''}<div class="cbf"><button type="button" class="btn" data-act="cfmNo">${esc(o.iptal||'Devam et')}</button><button type="button" class="btn danger" data-act="cfmOk">${esc(o.ok||'Evet, sil')}</button></div></div>`;document.body.appendChild(d);CFM=o;histSync();const b=d.querySelector('[data-act=cfmNo]');if(b)b.focus()}
+function cfmClose(silent){const d=document.getElementById('cfm');if(d)d.remove();CFM=null;if(!silent)histSync()}
+ACT.cfmNo=()=>cfmClose();
+ACT.cfmOk=()=>{const o=CFM;cfmClose();if(o&&o.onOk)o.onOk()};
+const cfmSil=onOk=>cfmAsk({baslik:'Girdiklerin silinsin mi?',metin:'Doldurduğun bilgiler silinir, geri getirilemez.',iptal:'Devam et',ok:'Evet, sil',onOk});
+/* sihirbazdan vazgeç / pencere kapat */
+function wzDiscard(id){wzDraftClear();WZD[id]=false;delete WZ[id];if(id==='ar')AR=[];if(id==='nr'){closeM();return}if(id==='tk'&&wide()){render();return}const g=ui().irs;if(g)g.lFor=null;goBack()}
+ACT.wzCancel=id=>{if(wizDirty(id))cfmSil(()=>wzDiscard(id));else wzDiscard(id)};
+{const closeMAct=ACT.closeM;ACT.closeM=()=>{const m=$('#modal');if(m&&!m.hidden&&!/\b(sebep|sonuc|sm)\b/.test(m.className)){const wz=m.querySelector('[data-wz]');const dirty=wz?wizDirty(wz.dataset.wz)||MDIRTY:MDIRTY;if(dirty){cfmSil(()=>closeM());return}}closeMAct()}}
+{const back0=ACT.back;ACT.back=(a,b)=>{if(pageWizDirty()){const id=wzRoot().dataset.wz;cfmSil(()=>{wzDraftClear();WZD[id]=false;delete WZ[id];back0(a,b)});return}back0(a,b)}}
+/* tarayıcı / donanım Geri tuşu: açık pencere varsa yalnız onu kapat */
+const hasHE=()=>!!(history.state&&history.state.ariM);
+const ovOpen=()=>{const m=$('#modal'),l=$('#lb'),n=$('#npanel');return !!(document.getElementById('cfm')||(m&&!m.hidden)||(l&&!l.hidden)||(n&&!n.hidden))};
+const pageWizDirty=()=>{const r=wzRoot();return !!(r&&!r.closest('#modal')&&WZD[r.dataset.wz])};
+const needHE=()=>ovOpen()||pageWizDirty();
+function histSync(){if(!AUTH)return;const need=needHE(),has=hasHE();
+  if(need&&!has){try{history.pushState({ariM:1},'',location.href)}catch(e){}}
+  else if(!need&&has){clearTimeout(histSync.t);histSync.t=setTimeout(()=>{if(!needHE()&&hasHE()){SELFPOP=true;setTimeout(()=>{SELFPOP=false},600);try{history.back()}catch(e){SELFPOP=false}}},0)}}
+addEventListener('popstate',()=>{if(SELFPOP){SELFPOP=false;return}if(!AUTH)return;
+  if(hasHE()){if(!needHE()){SELFPOP=true;setTimeout(()=>{SELFPOP=false},600);history.back()}return}
+  if(!needHE())return;
+  if(document.getElementById('cfm'))cfmClose(true);
+  else if(!$('#lb').hidden)closeLb();
+  else if(!$('#modal').hidden)ACT.closeM();
+  else if(!$('#npanel').hidden)$('#npanel').hidden=true;
+  else if(pageWizDirty()){const id=wzRoot().dataset.wz;cfmSil(()=>{wzDraftClear();WZD[id]=false;delete WZ[id];goBack()})}
+  histSync()});
+['modal','lb','npanel'].forEach(id=>{const e=document.getElementById(id);if(e)new MutationObserver(()=>histSync()).observe(e,{attributes:true,attributeFilter:['hidden']})});
+{const m=$('#modal');if(m)new MutationObserver(()=>{MDIRTY=false}).observe(m,{childList:true})}
+/* alan hatası: kırmızı çerçeve + altında kısa mesaj (toast'a ek olarak) */
+const FERR=[
+  [/Talebe bir ad/,'#nrT'],[/Talep eden birim/,'#nrBi'],
+  [/En az bir kalem/,()=>{const q=[...document.querySelectorAll('[data-wz] input[data-chg=rwQ]')];return q.find(x=>!x.value.trim())||q[0]}],
+  [/En az bir firma/,()=>{const c=[0,1,2,3,4].find(j=>{const e=document.getElementById('tkc'+j);return e&&!e.hidden});return document.getElementById('tk'+(c||0)+'n')}],
+  [/Gelen miktar/,'#irQ0'],[/İrsaliye no yaz/,'#irN'],[/İrsaliye \/ fiş no/,'#aN'],
+  [/fotoğrafını ekle/,()=>document.querySelector('label.fbtn[for="irF"],label.fbtn[for="aF"]')],
+  [/Firmayı yaz/,'#aS'],[/Neden siparişsiz/,'#aW'],[/Kimin ihtiyacı/,'#aB'],[/Sipariş no yaz/,'#spN'],
+  [/^Sebebi yaz$|^Sebep yaz$/,'#sbN'],[/Bir sebep seç/,'.sbc']];
+function ferrClear(){document.querySelectorAll('.inv').forEach(e=>{e.classList.remove('inv');e.removeAttribute('aria-invalid')});document.querySelectorAll('.ferr').forEach(e=>e.remove())}
+function ferrFor(m){const h=FERR.find(x=>x[0].test(m));if(!h)return;const el=typeof h[1]==='function'?h[1]():document.querySelector(h[1]);if(!el||!el.getBoundingClientRect().width)return;ferrClear();el.classList.add('inv');el.setAttribute('aria-invalid','true');
+  const e=document.createElement('div');e.className='ferr';e.setAttribute('role','alert');e.textContent=m;const an=el.closest('.scroll')||el;an.insertAdjacentElement('afterend',e);
+  try{el.scrollIntoView({block:'nearest'});if(el.tagName!=='LABEL')el.focus({preventScroll:true})}catch(_){}}
+/* toast: eylem düğmesi + üstüne binmeyen konum */
+ACT.toastAct=()=>{const f=TOASTACT;TOASTACT=null;const t=$('#toast');if(t)t.hidden=true;if(f)f()};
+function toastPlace(t){const S0=['left','right','top','bottom','transform'];const set=c=>{S0.forEach(k=>t.style[k]='');if(c)Object.keys(c).forEach(k=>t.style[k]=c[k])};
+  const W=wide();let cands=W?[{left:'auto',right:'20px',top:'auto',bottom:'20px',transform:'none'},{left:'260px',right:'auto',top:'auto',bottom:'20px',transform:'none'},{left:'auto',right:'20px',top:'68px',bottom:'auto',transform:'none'},{left:'50%',right:'auto',top:'68px',bottom:'auto',transform:'translateX(-50%)'}]:[null,{left:'50%',right:'auto',top:'calc(60px + env(safe-area-inset-top,0px))',bottom:'auto',transform:'translateX(-50%)'}];
+  const ft=[...document.querySelectorAll('.tpf,#modal:not([hidden]) .mf')].map(e=>e.getBoundingClientRect()).filter(r=>r.height>0&&r.bottom>innerHeight*.5&&r.top<innerHeight);
+  if(ft.length){const top=Math.min(...ft.map(r=>r.top));cands.push(W?{left:'auto',right:'20px',top:'auto',bottom:(innerHeight-top+12)+'px',transform:'none'}:{left:'50%',right:'auto',top:'auto',bottom:(innerHeight-top+12)+'px',transform:'translateX(-50%)'})}
+  const els=[...document.querySelectorAll('button,a[href],input,select,textarea,summary,label.fbtn')].filter(e=>{if(t.contains(e))return false;const r=e.getBoundingClientRect();if(r.width<2||r.height<2||r.bottom<0||r.top>innerHeight)return false;const st=getComputedStyle(e);return st.visibility!=='hidden'&&st.display!=='none'});
+  const pe=t.style.pointerEvents;t.style.pointerEvents='none';
+  const real=els.filter(e=>{const r=e.getBoundingClientRect();const c=document.elementFromPoint(Math.min(innerWidth-1,Math.max(0,r.left+r.width/2)),Math.min(innerHeight-1,Math.max(0,r.top+r.height/2)));return c&&(e===c||e.contains(c)||c.contains(e))}).map(e=>({r:e.getBoundingClientRect(),w:/^(BUTTON|A|SUMMARY|LABEL)$/.test(e.tagName)?4:1}));
+  let best=null,bs=1e18;for(const c of cands){set(c);const tr=t.getBoundingClientRect();let sc=0;for(const o of real){const ox=Math.min(o.r.right,tr.right)-Math.max(o.r.left,tr.left),oy=Math.min(o.r.bottom,tr.bottom)-Math.max(o.r.top,tr.top);if(ox>0&&oy>0)sc+=ox*oy*o.w}if(sc<bs){bs=sc;best=c;if(sc===0)break}}
+  set(best);t.style.pointerEvents=pe}
+/* teklif sil: 5 sn "Geri al" */
+{const del0=ACT.tkDel;ACT.tkDel=j=>{const c=document.getElementById('tkc'+j);if(!c){del0(j);return}const snap=[...c.querySelectorAll('input,select')].map(e=>({e,v:e.value,ch:e.checked}));const pv=document.getElementById('tkd'+j+'Pv'),pvh=pv?pv.innerHTML:'',tf=TMP['tkd'+j],wasSel=ui().tkPick;const vis0=[0,1,2,3,4].filter(k=>{const x=document.getElementById('tkc'+k);return x&&!x.hidden}).length;del0(j);if(vis0<2||!c.hidden)return;
+  toast('Teklif silindi',0,{label:'Geri al',fn:()=>{const cc=document.getElementById('tkc'+j);if(!cc)return;cc.hidden=false;snap.forEach(s=>{if(s.e.type==='radio'||s.e.type==='checkbox')s.e.checked=s.ch;else s.e.value=s.v});const p=document.getElementById('tkd'+j+'Pv');if(p)p.innerHTML=pvh;if(tf)TMP['tkd'+j]=tf;delete TMP['tkx'+j];TKC=j;tkSync();tkLive();toast('Teklif geri alındı')}})}}
+{const tek0=ACT.saTek;ACT.saTek=id=>{tek0(id);if(!document.querySelector('[data-wz="tk"]')){wzDraftClear();WZD.tk=false}}}
+/* kalem seçicisi: seçenekler ilk dokunuşta / boşta dolar */
+function rwFill(s){if(!s||!s.dataset.lz)return;delete s.dataset.lz;const k=RW(s.dataset.p)[+s.dataset.i];if(!k)return;const v=s.value;s.innerHTML=rwOpts(k);s.value=v}
+['focusin','pointerdown','mousedown','touchstart','keydown'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target;if(t&&t.matches&&t.matches('select[data-lz]'))rwFill(t)},true));
+let rwQ=0,rwO=false;function rwIdle(){clearTimeout(rwQ);rwQ=setTimeout(()=>{const s=document.querySelector('select[data-lz]');if(!s)return;rwFill(s);rwIdle()},40)}
+new MutationObserver(()=>{if(!rwO){rwO=true;setTimeout(()=>{rwO=false;if(document.querySelector('select[data-lz]'))rwIdle()},30)}}).observe(document.body,{childList:true,subtree:true});
+/* dışa aktar menüsü (talep listesi) */
+ACT.saExp=()=>{const it=[];if(atfBtn())it.push(['atf','Boş form yazdır','doc']);if(canView('satin')){it.push(['x','Excel','dl']);it.push(['p','PDF','dl'])}if(!it.length)return toast('Dışa aktarılacak bir şey yok');
+  openM('Dışa aktar',`<div class="mlist">${it.map(x=>`<button type="button" data-act="saExpGo" data-id="${x[0]}">${ico(x[2],22)}<span>${x[1]}</span></button>`).join('')}</div>`,'');$('#modal').classList.add('sm')};
+ACT.saExpGo=k=>{closeM();setTimeout(()=>{if(k==='atf')return ACT.atfMine();const R=S.route;const rr=/^SA-/.test(R||'')?'satin':R;S.route=rr;try{if(k==='x')ACT.expX();else ACT.expP()}finally{S.route=R}},30)};
+
 /* ---- açılış ---- */
 authInit();
 {const s=sesRead(),u=s&&U(s.u);if(u&&authOK(u)){if(u.mustChange)pwShow(u.id);else startApp(u.id)}else{sesClear();showLogin()}}
