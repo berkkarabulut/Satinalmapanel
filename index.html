@@ -3343,11 +3343,13 @@ const KANTIN_URUN=[
 ];
 function catKantin(){const K=S.katalog;if(K.kantinV===KANTIN_V)return;const have=new Set(S.prods.map(p=>p.mkod).filter(Boolean));let n=0;
   KANTIN_URUN.forEach(([mk,ad,gr,ga,b,kdv])=>{if(have.has(mk))return;const b0='m'+trFold(mk);let id=b0,i=2;while(S.prods.some(x=>x.id===id))id=b0+'x'+i++;
-    S.prods.push({id,kod:mk,mkod:mk,ad,b,kat:'kantin',f:0,kdv,kt:ga,grup:gr,yer:['kantin'],frm:['KTF-01','GTF-01'],min:null,aktif:true,kay:'muhasebe',etk:[],t:TODAY});have.add(mk);n++});
+    S.prods.push({id,kod:mk,mkod:mk,ad,b,kat:'kantin',f:0,kdv,kt:ga,grup:gr,yer:gr==='TEM'?['kantin','yemekhane','depo']:['kantin'],frm:gr==='TEM'?['KTF-01','YTF-01','GTF-01']:['KTF-01','GTF-01'],min:null,aktif:true,kay:'muhasebe',etk:[],t:TODAY});have.add(mk);n++});
   K.kantinV=KANTIN_V;if(n)L('Ürün kataloğu: muhasebe kantin listesinden '+n+' ürün eklendi (kod = muhasebe stok kodu)','katalog')}
 function catInit(){if(!S.katalog||typeof S.katalog!=='object')S.katalog={seq:0};let mx=0;S.prods.forEach(p=>{const m=/^U-(\d+)$/.exec(p.kod||'');if(m)mx=Math.max(mx,+m[1])});S.katalog.seq=Math.max(S.katalog.seq||0,mx);
   S.prods.forEach(p=>{if(!p.kod)p.kod=catCode(++S.katalog.seq);if(p.aktif==null)p.aktif=true;if(!Array.isArray(p.yer))p.yer=p.kat==='kantin'?['kantin']:['yemekhane','depo'];if(!p.kt)p.kt=CAT_KT0[p.kat]||'Diğer';if(!Array.isArray(p.frm))p.frm=p.kat==='kantin'?['KTF-01','GTF-01']:['YTF-01','GTF-01'];if(!p.kay)p.kay='mevcut';if(!Array.isArray(p.etk))p.etk=[];if(p.min===undefined)p.min=null;if(p.kdv==null)p.kdv=1});
   catKantin();
+  /* Temizlik ve sarf (TEM.*) her yerde kullanılır: kantin + yemekhane + depo, tüm talep formları (Berk, 5 Ara 2026) */
+  if(S.katalog.temHerYer!==1){S.katalog.temHerYer=1;S.prods.forEach(p=>{if(p.grup==='TEM'||/^TEM\./.test(p.mkod||'')){p.yer=['kantin','yemekhane','depo'];p.frm=['KTF-01','YTF-01','GTF-01']}})}
   if(!S.katalog.kdvV){S.katalog.kdvV=1;S.prods.forEach(p=>{const v=KDV_AD[trFold(p.ad||'')];if(v!=null&&p.kdv!==v)p.kdv=v})}
   let a=0,b=0;try{kkS().items.forEach(it=>{const r=catKkLink(it);if(r.isNew)a++;if(r.tagged)b++})}catch(e){}
   if(a||b)L('Ürün kataloğu: kokteyl listesinden '+a+' yeni ürün eklendi, '+b+' mevcut ürüne "kokteyl" etiketi konuldu','katalog');save()}
