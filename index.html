@@ -1154,6 +1154,11 @@ body:has(#modal:not([hidden])){overflow:hidden}
 /* katlı bölüm */
 .mfold>summary.sh{margin:0;min-height:52px;cursor:pointer}
 .card:has(>.mfold){padding-top:0;padding-bottom:0}.mfold[open]{padding-bottom:var(--m-card)}
+@media(min-width:821px){.zpg{display:flex;flex-direction:column}.zpg>.action{order:-1}}
+@media(max-width:820px){body:has(.zpg) main{padding-bottom:calc(var(--m-bot) + env(safe-area-inset-bottom,0px) + 8px)!important}
+.zpg{display:flex;flex-direction:column;min-height:0;height:calc(100dvh - 240px)}.zpg~.demo{display:none}
+.zscr{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-bottom:6px}
+.zpg>.action{flex:none;margin:6px 0 0}.zpg>.action .abtn{position:static}.zpg .ah p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}}
 /* eylem kartı: sticky birincil */
 .action{padding:14px;margin-bottom:10px;box-shadow:0 0 0 3px var(--brand2)}
 .ah{margin-bottom:8px;gap:10px}.ah h2{font-size:17px}.ah p{font-size:14px;margin:4px 0 0}
@@ -2297,6 +2302,7 @@ function render(){
   if(expData(r)&&!document.querySelector('#main .tph [data-act=saExp],#main .tph [data-act=lpExp]')){const bar=`<div class="btns expb"><button type="button" class="btn sm" data-act="expX">${ico('dl',16)} Excel</button><button type="button" class="btn sm" data-act="expP">${ico('dl',16)} PDF</button></div>`;const hd=$('#main .head')||$('#main .tph');if(hd){const rb=hd.querySelector(':scope>.btns');if(rb)rb.insertAdjacentHTML('afterbegin',bar);else hd.insertAdjacentHTML('beforeend',bar)}else if(!$('#main>.tpg'))$('#main').insertAdjacentHTML('afterbegin',`<div class="expbar">${bar}</div>`)}
   for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,q=c;while(q=q.previousElementSibling)i+=q.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?h.textContent:''}
   try{mPost()}catch(e){console.error(e)}
+  try{zpgFit()}catch(e){console.error(e)}
   try{d3Post()}catch(e){console.error(e)}
   try{wzPost()}catch(e){console.error(e)}
 }
@@ -4003,12 +4009,15 @@ function zmHomeCard(){let h='';const mine=S.zimmet.filter(z=>z.kisi===S.me&&z.du
   const it=zmItirazN();if(it)h+=hstrip('hot','bolt','Zimmete itiraz var · '+it,'','zmGoItiraz','')+`<section class="card zhome hot dsk" role="status"><div class="zhh"><span class="hgi">${ico('bolt',18)}</span><div><b>Zimmete itiraz var</b><small>${it} eşya için kişi itiraz etti. Düzeltip yeniden gönder ya da iptal et.</small></div></div>${B('İtirazlara bak','zmGoItiraz','')}</section>`;
   return h}
 /* ---- detay sayfası ---- */
+function zpgFit(){const el=document.querySelector('#main .zpg');if(!el)return;if(innerWidth>820){el.style.height='';return}const r=el.getBoundingClientRect();const cs=getComputedStyle(document.documentElement);const bot=parseFloat(cs.getPropertyValue('--m-bot'))||64;const sa=parseFloat(getComputedStyle(document.body).getPropertyValue('padding-bottom'))||0;el.style.height=Math.max(240,innerHeight-(r.top+scrollY)-bot-sa-8)+'px'}
+addEventListener('resize',()=>{try{zpgFit()}catch(e){}});
 function zmPage(z){
   const u=zmU(z),mg=zmMgr(),own=z.kisi===S.me;const fact=(a,b)=>`<dt>${esc(a)}</dt><dd>${b}</dd>`;
-  let h=backBar(mg?'Zimmet':'Zimmetlerim')+`<div class="card dh"><div class="dhl"><small>${esc(z.no)} · ${esc(ZKATAD[z.kategori]||z.kategori)}</small><h1>${esc(z.esya)}${z.adet>1?' × '+z.adet:''}</h1><div class="chips">${chip(ZD[z.durum],ZDC[z.durum])}${z.kabulYolu==='kagit'&&z.durum==='kabul'?chip('Kâğıtla kabul'):''}</div></div><div class="dhr"><small>${esc(nm(z.kisi))}</small><b class="zbirim">${esc(u.birim)}</b></div></div>`;
+  let h0=backBar(mg?'Zimmet':'Zimmetlerim')+`<div class="card dh"><div class="dhl"><small>${esc(z.no)} · ${esc(ZKATAD[z.kategori]||z.kategori)}</small><h1>${esc(z.esya)}${z.adet>1?' × '+z.adet:''}</h1><div class="chips">${chip(ZD[z.durum],ZDC[z.durum])}${z.kabulYolu==='kagit'&&z.durum==='kabul'?chip('Kâğıtla kabul'):''}</div></div><div class="dhr"><small>${esc(nm(z.kisi))}</small><b class="zbirim">${esc(u.birim)}</b></div></div>`;
+  let h='',hAct='';
   const pend=z.durum==='bekliyor'&&own;
   if(pend){const g=S.zimmet.filter(x=>x.grup===z.grup&&x.kisi===z.kisi&&x.durum==='bekliyor');
-    h+=`<section class="action"><div class="ah">${ico('bolt',20)}<div><small>Senin yapman gereken</small><h2>Bu eşyaları teslim aldın mı?</h2><p>${g.length} eşya adına yazıldı: ${esc(g.map(x=>x.esya+(x.adet>1?' ×'+x.adet:'')).join(', '))}. Teslim aldıysan kabul et. Bir sorun varsa itiraz et, satın alma ya da tesis müdürü bakar.</p></div></div><div class="abtn">${B('İtiraz et','zmItirazAsk',z.id,'danger')}${B('Kabul ediyorum','zmKabulAsk',z.id,'pri big')}</div></section>`}
+    hAct=`<section class="action"><div class="ah">${ico('bolt',20)}<div><small>Senin yapman gereken</small><h2>Bu eşyaları teslim aldın mı?</h2><p>${g.length} eşya adına yazıldı: ${esc(g.map(x=>x.esya+(x.adet>1?' ×'+x.adet:'')).join(', '))}. Teslim aldıysan kabul et. Bir sorun varsa itiraz et, satın alma ya da tesis müdürü bakar.</p></div></div><div class="abtn">${B('İtiraz et','zmItirazAsk',z.id,'danger')}${B('Kabul ediyorum','zmKabulAsk',z.id,'pri big')}</div></section>`}
   else if(z.durum==='bekliyor')h+=`<div class="waitbox">${ico('clock',22)}<div><b>${esc(nm(z.kisi))} kabul edecek.</b><span>${u.off?'Sisteme girmiyor; imzalı tutanak gelince "Kâğıtla kabul edildi" olarak işle.':'Bildirim gitti, kabul edince burada görünür.'}</span></div></div>`;
   else if(z.durum==='itiraz')h+=`<div class="callout zred"><b>İtiraz sebebi:</b> ${esc(z.itirazSebep)}</div>`;
   else if(z.durum==='silindi')h+=`<div class="waitbox">${ico('x',22)}<div><b>Bu kayıt silindi.</b><span>${esc(trS(z.silT||''))} · ${esc(nm(z.silen))} · Gerekçe: ${esc(z.silSebep||'—')}</span></div></div>`;
@@ -4037,7 +4046,7 @@ function zmPage(z){
   const gs=S.zimmet.filter(x=>x.grup===z.grup&&x.id!==z.id&&zmCanSee(x)&&x.durum!=='silindi');
   if(gs.length)h+=`<h3 style="margin:4px 0 8px">Aynı teslimattaki diğer eşyalar</h3>${zmList(gs,false)}`;
   h+=`<section class="card"><details class="mfold" open><summary class="sh">Geçmiş <span class="cnt">${z.gecmis.length}</span></summary><ol class="zg">${z.gecmis.slice().reverse().map(g=>`<li><small>${esc(trS(g.t))} · ${esc(nm(g.by))}</small><span>${esc(g.a)}</span></li>`).join('')||'<li class="muted">Kayıt yok</li>'}</ol></details></section>`;
-  return h}
+  return pend?h0+`<div class="zpg"><div class="zscr">${h}</div>${hAct}</div>`:h0+h}
 /* ---- atama ---- */
 const zmBlank=()=>({esya:'',kategori:'bilgisayar',marka:'',seriNo:'',adet:'1',deger:'',not:''});
 const zmRowIsBlank=r=>!r.esya.trim()&&!r.marka.trim()&&!r.seriNo.trim()&&!String(r.deger).trim()&&!r.not.trim();
@@ -5560,7 +5569,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
   e.preventDefault();e.stopPropagation();const w=b.closest('.lp.md'),D=w.querySelector('.mdd');LPD[r]=b.dataset.id;D.innerHTML=MD[1](b.dataset.id);D.scrollTop=0;lpMark(w,b.dataset.id)},true);
 const lpRows=c=>c.tagName==='TBODY'?[...c.children].filter(x=>x.tagName==='TR'):[...c.children].filter(x=>!x.matches('.lpmore,.more,.empty,.lpemp,.btn,h2,h3,.tgh'));
 const lpConts=root=>[...root.querySelectorAll('tbody,.card.flush')].filter(c=>lpRows(c).length>LPPS&&!(c.nextElementSibling&&c.nextElementSibling.matches('.more')));
-const LPR3=['izin','zimmet','zimmetim','yemekmenu','ayar','sform','kteklif-yeni','miel','yemek'];
+const LPR3=['izin','zimmet','zimmetim','yemekmenu','ayar','sform','miel','yemek'];
 const lpOk=r=>LPR.includes(r)||LPR3.includes(r)||/^admin-/.test(r);
 function lpWrap(r){
   if(!lpOk(r))return;const mn=$('#main');if(!mn||mn.querySelector(':scope>.tpg'))return;
