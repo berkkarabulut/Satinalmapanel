@@ -1667,6 +1667,33 @@ main>.tpg .empty{padding:24px 12px}
 .tpg.tpw{max-width:860px}
 .mdl .tph .btn{padding:6px 10px;font-size:14px;flex:none}.mdl .tph .btns{gap:4px;flex-wrap:wrap}
 .mdl .tph .expb .btn{padding:6px 10px}
+/* ===== Faz 2: uzun liste sayfaları (tek ekran) ===== */
+.tpg.lp .lpfix{flex:none}
+.tpg.lp .lpb{padding:2px 2px 14px}
+.lpdesc{margin:0 0 8px;color:var(--mute);font-size:14px}
+.lpsec{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.lpmore{width:100%;margin:8px 0;min-height:44px;justify-content:center}
+.lpemp{padding:20px 8px;text-align:center;color:var(--mute)}
+.lp .tsr{margin:0 0 6px}
+.lp .tchips{padding-bottom:6px}
+.lp .tptabs{margin:0 0 8px}
+.lp .lpfix>.toolbar,.lp .lpfix>.seg,.lp .lpfix>.tabs{margin-bottom:6px}
+.lptp[hidden]{display:none}
+.bekc{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;margin:0 0 12px;padding:12px 14px;min-height:56px;cursor:pointer;background:var(--brand2);border:1.5px solid var(--honey);border-radius:16px}
+.bekc .bekn{display:grid;place-items:center;min-width:40px;height:40px;border-radius:12px;background:var(--char);color:#f3d36b;font-weight:800;font-size:18px}
+.bekc span.bekt{flex:1;min-width:0;display:flex;flex-direction:column}.bekc b{font-size:16px}.bekc small{color:var(--mute);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bekc:focus-visible{outline:2px solid var(--honey);outline-offset:2px}
+.tpg.lp.md{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:14px}
+.lp.md .mdl{display:flex;flex-direction:column;min-height:0;min-width:0}
+.lp.md .mdd{min-height:0;overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:12px 14px}
+@media(max-width:820px){.tpg.lp.md{display:flex}}
+.lp.md .mdd .backlink,.lp.md .mdd .tpback{display:none}
+.lp.md .mdl .sel{background:var(--brand2);box-shadow:inset 3px 0 0 var(--honey);border-radius:10px}
+.lp.md .mdl .lpb{min-height:0}
+.lp.md .lpdesc,.lp.md .pkbar select{display:none}
+.lp.md .bolc{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.lp.md .bolc button{flex:none}
+
 /* ===== Faz 1 düzeltmeleri ===== */
 @keyframes risef{from{opacity:0}}
 main.enter>.tpg{animation:risef .3s ease-out both}
@@ -2259,9 +2286,10 @@ function render(){
   else html=VIEWS.some(v=>v[0]===r)&&canSee(r)&&VR[r]?VR[r](T):notFound('Ana sayfa');
   $('#main').innerHTML=html+'<p class="demo">Veriler sadece bu tarayıcıda tutulur.</p>';
   $('#nav').classList.remove('open');
+  try{lpWrap(r)}catch(e){console.error(e)}
   {const mn=$('#main'),k=r+'|'+S.me;if(render.k!==k){render.k=k;mn.classList.remove('enter');void mn.offsetWidth;mn.classList.add('enter')}}
   if(document.getElementById('tkCmp'))tkLive();
-  if(expData(r)&&!document.querySelector('#main .tph [data-act=saExp]')){const bar=`<div class="btns expb"><button type="button" class="btn sm" data-act="expX">${ico('dl',16)} Excel</button><button type="button" class="btn sm" data-act="expP">${ico('dl',16)} PDF</button></div>`;const hd=$('#main .head')||$('#main .tph');if(hd){const rb=hd.querySelector(':scope>.btns');if(rb)rb.insertAdjacentHTML('afterbegin',bar);else hd.insertAdjacentHTML('beforeend',bar)}else if(!$('#main>.tpg'))$('#main').insertAdjacentHTML('afterbegin',`<div class="expbar">${bar}</div>`)}
+  if(expData(r)&&!document.querySelector('#main .tph [data-act=saExp],#main .tph [data-act=lpExp]')){const bar=`<div class="btns expb"><button type="button" class="btn sm" data-act="expX">${ico('dl',16)} Excel</button><button type="button" class="btn sm" data-act="expP">${ico('dl',16)} PDF</button></div>`;const hd=$('#main .head')||$('#main .tph');if(hd){const rb=hd.querySelector(':scope>.btns');if(rb)rb.insertAdjacentHTML('afterbegin',bar);else hd.insertAdjacentHTML('beforeend',bar)}else if(!$('#main>.tpg'))$('#main').insertAdjacentHTML('afterbegin',`<div class="expbar">${bar}</div>`)}
   for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,q=c;while(q=q.previousElementSibling)i+=q.colSpan;const h=c.closest('table').rows[0].cells[i];c.dataset.l=h?h.textContent:''}
   try{mPost()}catch(e){console.error(e)}
   try{d3Post()}catch(e){console.error(e)}
@@ -2316,6 +2344,7 @@ VR.ozet=T=>{
     const kzAy=saveData().filter(x=>x.t.slice(0,7)===TODAY.slice(0,7)).reduce((s,x)=>s+x.kz,0);const tdl=canSee('satin-teslim')?reqBase().filter(r=>r.d==='teslim').length:null;const KP=[['satin',open,'Açık talep',0],canSee('kazanc')?['kazanc',tl(kzAy),'Bu ay kazanç',0,!kzAy]:null,['stok',cr,'Kritik stok',cr],canSee('rapor')?['rapor',tl(al),'Kantin kaybı',al>0,!al]:null,canSee('fatura')?['fatura',fk,'Fatura farkı',fk]:null,tdl==null?null:['satin-teslim',tdl,'Teslimatta',0,0,1]].filter(Boolean);const k6=KP.length===6||KP.length===3;stat=`<section class="card side"><h2 class="sh2">Genel durum</h2><div class="mini ${k6?'kst':'kzm'}">${KP.map(x=>`<button type="button" class="mstat${x[5]?' mob':''}${x[3]?' hot':''}${x[4]||x[1]===0?' zero':''}" data-act="go" data-id="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div></section>`}
   return(kan?`<div class="kbtns"><button type="button" class="kbtn main" data-act="irGo" data-id="sip">${ico('truck',26)}<span>Mal geldi</span></button><button type="button" class="kbtn sec" data-act="go" data-id="satis">${ico('receipt',22)}<span>Günlük satış</span></button></div>`:'')+`<div class="hello"><h1>${sel}, ${esc(me().ad)}</h1><span class="mob hmeta">${trD(TODAY)}</span><span class="mob hcnt${T.length?'':' z'}">${T.length?T.length+' iş bekliyor':'Bekleyen iş yok'}</span><p class="dsk">${trD(TODAY)} · ${T.length?`Senden beklenen <b>${T.length} iş</b> var.`:'Bugün senden beklenen iş yok.'}</p></div>`+
   
+  bekCard()+
   (Q.length?`<div class="qgrid" aria-label="Hızlı işlemler">${Q.join('')}</div>`:'')+pkBdCard()+zmHomeCard()+depoCritCard()+(ymH?`<div class="dsk">${ymH}</div>`:'')+(pwaH?`<div class="dsk">${pwaH}</div>`:'')+
   `<div class="homegrid"><div class="hmainc">`+
   (groups.length?groups.map(({g,items})=>{const hot=g[0]==='onay'&&any('satinalma','tesis');const open=hgOpen(g[0]);const show=hg[g[0]+'_all']?items:items.slice(0,3);return`<section class="card hgroup${hot?' hot':''}"><button type="button" class="hgh" data-act="hgT" data-id="${g[0]}" aria-expanded="${open}"><span class="hgi">${ico(g[2],18)}</span><span class="hgt">${g[1]}</span><span class="cnt">${items.length}</span>${ico('chev',18)}</button>${open?`<div class="hgl">${show.map(hrow).join('')}${items.length>3&&!hg[g[0]+'_all']?`<button type="button" class="hmore" data-act="hgAll" data-id="${g[0]}">${items.length-3} tane daha göster</button>`:''}</div>`:''}</section>`}).join(''):`<section class="card empty">${ico('check',28)}<b>Hepsi tamam.</b><span>Şu an senden beklenen bir iş yok.</span></section>`)+(ymH?`<div class="mob">${ymH}</div>`:'')+
@@ -5506,16 +5535,95 @@ ACT.sonNext=id=>{const n=nextReqs(id)[0];closeM();if(!n)return;ui().saSel=n.id;i
 /* ---- belge no / küçük yardımcılar ---- */
 const fileProxy=(r,key,lab)=>proxyDocBox(r,key,lab);
 
+/* ===== Faz 2: uzun liste sayfaları — tek ekran iskeleti (başlık + ⋯, çipler, arama, kendi kutusunda kayan liste, sayfalama) ===== */
+const LPR=['fiyat','log','kokteyl','personel','sabitno','rapor','satis','depohareket','katalog','stok','admin','kazanc','tedarikci','fatura','admin-kdv'];
+const LPPS=20,LPS={},LPN={},LPQ={},LPC={},LPT={};
+const LPQH={log:'Ara: kişi, işlem, kayıt',depohareket:'Ara: ürün, depo, kişi'};
+const LPCH={
+  fiyat:[['Hepsi',()=>1],['Artan',e=>!!e.querySelector('.chip.red')],['Düşen',e=>!!e.querySelector('.chip.ok')],['Sabit',e=>!!e.querySelector('.chip.wait')],['Faturasız',e=>!e.querySelector('.chip')]],
+  log:[['Hepsi',()=>1],['Bugün',e=>e.textContent.includes(trD(TODAY))],['Talep',e=>/SA-\d/.test(e.textContent)],['Fatura',e=>/fatura/i.test(e.textContent)]],
+  depohareket:[['Hepsi',()=>1],['Giriş',e=>/giriş|irsaliye|teslim/i.test(e.textContent)],['Çıkış',e=>/çıkış|satış|fire/i.test(e.textContent)],['Transfer',e=>/transfer/i.test(e.textContent)]]
+};
+const LPTB={
+  rapor:k=>{const t=k.textContent.trim();return /^Son sayım/.test(t)?'Sayım':/^Ürün ürün/.test(t)?'Ürün hareketi':/^Satışı birden/.test(t)?'Satış değişimi':'Özet'},
+  kazanc:k=>{const t=k.textContent.trim();return /^Kırılım/.test(t)?'Kırılım':/^Yönetime/.test(t)?'Ay sonu raporu':'Özet'}
+};
+const LPD={};
+const LPMD={personel:['kisi-',id=>{const u=U(id.slice(5));return u?pkPage(u):''}],tedarikci:['tedarikci-',id=>{const x=S.sup.find(y=>y.id===id.slice(10));return x?supPage(x):''}]};
+function lpMark(w,sel){w.querySelectorAll('.mdl .sel').forEach(x=>x.classList.remove('sel'));const b=[...w.querySelectorAll('.mdl [data-act=go]')].find(x=>x.dataset.id===sel);if(b)(b.closest('.pkr')||b).classList.add('sel')}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lp.md .mdl [data-act=go]');const r=S.route,MD=LPMD[r];if(!b||!MD||!wide()||!b.dataset.id.startsWith(MD[0]))return;
+  e.preventDefault();e.stopPropagation();const w=b.closest('.lp.md'),D=w.querySelector('.mdd');LPD[r]=b.dataset.id;D.innerHTML=MD[1](b.dataset.id);D.scrollTop=0;lpMark(w,b.dataset.id)},true);
+const lpRows=c=>c.tagName==='TBODY'?[...c.children].filter(x=>x.tagName==='TR'):[...c.children].filter(x=>!x.matches('.lpmore,.more,.empty,.lpemp,.btn,h2,h3,.tgh'));
+const lpConts=root=>[...root.querySelectorAll('tbody,.card.flush')].filter(c=>lpRows(c).length>LPPS&&!(c.nextElementSibling&&c.nextElementSibling.matches('.more')));
+function lpWrap(r){
+  if(!LPR.includes(r))return;const mn=$('#main');if(!mn||mn.querySelector(':scope>.tpg'))return;
+  const all=[...mn.children];let kids=all.filter(c=>!c.matches('.demo,.fab'));
+  const crumb=kids.find(c=>c.classList.contains('admtop'));if(crumb)kids=kids.filter(c=>c!==crumb);
+  const hd=kids.find(c=>c.classList.contains('head'));let title='',desc='',pri='',sec='';
+  const vw=VIEWS.find(v=>v[0]===r);
+  if(hd){const h=hd.querySelector('h1');title=h?h.textContent:(vw?vw[1]:'');const p=hd.querySelector('p');desc=p?p.innerHTML:'';
+    hd.querySelectorAll(':scope>.btns>*,:scope>.btns .btn').forEach(b=>{if(b.closest('.expb'))return;if(!pri&&b.classList.contains('pri'))pri=b.outerHTML;else if(b.tagName==='BUTTON'||b.tagName==='A'||b.tagName==='LABEL')sec+=b.outerHTML});
+    kids=kids.filter(c=>c!==hd);hd.remove()}
+  else title=vw?vw[1]:r;
+  /* üst sabit alan: baştaki küçük süzgeç çubukları */
+  const FX='.seg,.toolbar,.tabs,.otabs,.bolc,.mob,.stkt';const fx=[];let hh=0;const cap=wide()?200:140;
+  while(kids.length){const k=kids[0];const h=k.offsetHeight;if(h===0&&(k.matches(FX)||k.matches('.dsk,.mob'))){fx.push(kids.shift());continue}if(k.matches(FX)&&hh+h<=cap){hh+=h;fx.push(kids.shift());continue}break}
+  const w=document.createElement('div');w.className='tpg lp';
+  const qh=LPQH[r];const chs=LPCH[r];
+  w.innerHTML=`<div class="tph"><h1>${esc(title)}</h1>${pri}<button type="button" class="btn sm tphelp tphx" data-act="lpExp" aria-haspopup="dialog" aria-label="Dışa aktar ve yazdır" title="Dışa aktar">⋯</button></div><div class="lpfix"></div><div class="tpb lpb"></div>`;
+  const fz=w.querySelector('.lpfix'),bd=w.querySelector('.lpb');
+  if(chs)fz.insertAdjacentHTML('beforeend',`<div class="tchips" role="group" aria-label="Süzgeç">${chs.map((c,i)=>`<button type="button" data-act="lpChip" data-id="${i}" aria-pressed="${(LPC[r]||0)===i}">${esc(c[0])}</button>`).join('')}</div>`);
+  if(qh)fz.insertAdjacentHTML('beforeend',`<div class="tsr"><input type="search" class="srch" id="lpQ" value="${esc(LPQ[r]||'')}" placeholder="${esc(qh)}" aria-label="${esc(qh)}"></div>`);
+  fx.forEach(k=>fz.appendChild(k));
+  if(crumb)bd.appendChild(crumb);
+  if(desc)bd.insertAdjacentHTML('beforeend',`<p class="lpdesc">${desc}</p>`);
+  if(sec)bd.insertAdjacentHTML('beforeend',`<div class="lpsec">${sec}</div>`);
+  const cl=LPTB[r];
+  if(cl&&kids.length){const names=[];const g=kids.map(k=>{const n=cl(k);if(!names.includes(n))names.push(n);return n});
+    names.sort((a,b)=>(a==='Özet'?-1:0)-(b==='Özet'?-1:0));
+    let cur=LPT[r];if(!names.includes(cur))cur=names[0];LPT[r]=cur;
+    if(names.length>1){fz.insertAdjacentHTML('beforeend',`<div class="tptabs" role="group" aria-label="Bölümler">${names.map(n=>`<button type="button" data-act="lpTab" data-id="${esc(n)}" aria-pressed="${n===cur}">${esc(n)}</button>`).join('')}</div>`);
+      names.forEach(n=>{const d=document.createElement('div');d.className='lptp';d.dataset.t=n;d.hidden=n!==cur;bd.appendChild(d)});
+      kids.forEach((k,i)=>bd.querySelector(`.lptp[data-t="${CSS.escape(g[i])}"]`).appendChild(k))}
+    else kids.forEach(k=>bd.appendChild(k))}
+  else kids.forEach(k=>bd.appendChild(k));
+  const MD=LPMD[r];
+  if(MD&&wide()){const ids=[...w.querySelectorAll(`.lpb [data-act=go][data-id^="${MD[0]}"]`)].map(x=>x.dataset.id);let sel=LPD[r];if(!ids.includes(sel))sel=ids[0]||'';LPD[r]=sel;
+    const L=document.createElement('section');L.className='mdl';while(w.firstChild)L.appendChild(w.firstChild);
+    const D=document.createElement('section');D.className='mdd';D.setAttribute('aria-label','Seçilen kayıt');D.innerHTML=sel?MD[1](sel):`<div class="empty mdempty"><b>Soldan bir kayıt seç.</b></div>`;
+    w.className='tpg lp md';w.append(L,D);lpMark(w,sel)}
+  mn.insertBefore(w,mn.firstChild);
+  lpFilter(w);
+  if(LPS[r])bd.scrollTop=LPS[r];
+}
+function lpFilter(w){w=w||document.querySelector('#main>.tpg.lp');if(!w)return;const r=S.route;const q=norm(LPQ[r]||'');const ch=LPCH[r];const P=ch?(ch[LPC[r]||0]||ch[0])[1]:()=>1;
+  w.querySelectorAll('.lpmore,.lpemp').forEach(x=>x.remove());
+  lpConts(w).forEach((c,idx)=>{const key=r+'|'+idx;const n=LPN[key]||LPPS;let m=0;const rows=lpRows(c);
+    rows.forEach(e=>{const ok=(!q||norm(e.textContent).includes(q))&&P(e);if(ok){m++;e.hidden=m>n}else e.hidden=true});
+    const host=c.tagName==='TBODY'?(c.closest('table').parentElement):c;
+    if(!m)host.insertAdjacentHTML('beforeend',`<div class="lpemp">Eşleşen kayıt yok.</div>`);
+    else if(m>n)host.insertAdjacentHTML('beforeend',`<button type="button" class="btn more lpmore" data-act="lpMore" data-id="${key}">Daha fazla göster (${m-n} kayıt daha)</button>`)})}
+ACT.lpMore=k=>{const b=document.querySelector('#main .lpb');const y=b?b.scrollTop:0;LPN[k]=(LPN[k]||LPPS)+LPPS;lpFilter();if(b)b.scrollTop=y};
+ACT.lpChip=i=>{const r=S.route;LPC[r]=+i;Object.keys(LPN).forEach(k=>{if(k.startsWith(r+'|'))delete LPN[k]});document.querySelectorAll('#main .tchips [data-act=lpChip]').forEach((b,k)=>b.setAttribute('aria-pressed',k===+i));lpFilter();const b=document.querySelector('#main .lpb');if(b)b.scrollTop=0};
+ACT.lpTab=n=>{const r=S.route;LPT[r]=n;document.querySelectorAll('#main .tptabs [data-act=lpTab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===n));document.querySelectorAll('#main .lptp').forEach(d=>d.hidden=d.dataset.t!==n);const b=document.querySelector('#main .lpb');if(b)b.scrollTop=0};
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='lpQ'){const r=S.route;LPQ[r]=e.target.value;Object.keys(LPN).forEach(k=>{if(k.startsWith(r+'|'))delete LPN[k]});lpFilter()}});
+document.addEventListener('scroll',e=>{const t=e.target;if(t&&t.classList&&t.classList.contains('lpb'))LPS[S.route]=t.scrollTop},true);
+ACT.lpExp=()=>{const it=[];if(expData(S.route||'ozet')){it.push(['x','Excel','dl']);it.push(['p','PDF','dl'])}it.push(['print','Yazdır','doc']);
+  openM('Dışa aktar',`<div class="mlist">${it.map(x=>`<button type="button" data-act="lpExpGo" data-id="${x[0]}">${ico(x[2],22)}<span>${x[1]}</span></button>`).join('')}</div>`,'');$('#modal').classList.add('sm')};
+ACT.lpExpGo=k=>{closeM();setTimeout(()=>{if(k==='x')ACT.expX();else if(k==='p')ACT.expP();else window.print()},30)};
+function bekCard(){if(!has('birim_yon'))return'';const a=S.reqs.filter(r=>canAct(r)&&!CLOSED.includes(r.d)&&r.by!==S.me);if(!a.length)return'';
+  return`<button type="button" class="bekc" data-act="saGrp" data-id="bende"><span class="bekn">${a.length}</span><span class="bekt"><b>Onayını bekleyen ${a.length} talep</b><small>${esc(a[0].acik)} · ${esc(nmB(a[0].by))}</small></span><i aria-hidden="true" style="font-style:normal;font-size:22px">›</i></button>`}
+
 /* ---------- TALEPLER: liste (gruplu) + master-detail + tek ekran detay ---------- */
 const SB_SHORT={'satin':'Fiyat bekleyen','satin-birim':'Birimde','satin-onay':'Onayda','satin-siparis':'Sipariş','satin-teslim':'Teslimat','satin-irsaliye':'İrsaliye','satin-fatura':'Fatura','satin-kapali':'Kapanan','satin-red':'Red / geri'};
 function saGroups(){const open=r=>!CLOSED.includes(r.d);
-  if(isKan())return[{k:'acik',l:'Açık',f:open},{k:'g_satin-kapali',l:'Kapanan',f:r=>r.d==='kapandi'},{k:'g_satin-red',l:'Red / geri',f:r=>['red','geri'].includes(r.d)}];
+  if(isKan())return[{k:'bende',l:'Bende',f:r=>canAct(r)&&open(r)},{k:'acik',l:'Açık',f:r=>open(r)&&(r.by===S.me||r.adina===S.me)},{k:'g_satin-kapali',l:'Kapanan',f:r=>r.d==='kapandi'},{k:'g_satin-red',l:'Red / geri',f:r=>['red','geri'].includes(r.d)}];
   return[{k:'bende',l:'Bende',f:r=>canAct(r)&&open(r)},{k:'acik',l:'Açık',f:open}].concat(SUBS.map(x=>({k:'g_'+x[0],l:SB_SHORT[x[0]]||x[1],f:r=>x[2].includes(r.d)})))}
-function saCur(rid){const base=isKan()?S.reqs.filter(r=>r.by===S.me||r.adina===S.me):reqBase();const G=saGroups();const q=norm(ui().saQ||'');
+function saCur(rid){const base=isKan()?S.reqs.filter(r=>r.by===S.me||r.adina===S.me||(canAct(r)&&!CLOSED.includes(r.d))):reqBase();const G=saGroups();const q=norm(ui().saQ||'');
   const route=S.route||'satin';let gk=route.startsWith('satin-')?'g_'+route:(ui().saGrp||'');
   let g=G.find(x=>x.k===gk);const rq=rid&&S.reqs.find(x=>x.id===rid);
   if(!g||(rq&&!g.f(rq)&&route==='satin'&&false))g=null;
-  if(!g){const mine=base.filter(G[0].f).length;g=G.find(x=>x.k===(mine&&!isKan()?'bende':'acik'))||G[0]}
+  if(!g){const mine=base.filter(G[0].f).length;g=G.find(x=>x.k===(mine?'bende':'acik'))||G[0]}
   if(rq&&!g.f(rq)&&!route.startsWith('satin-')){const alt=G.find(x=>x.k==='g_'+subOf(rq.d))||G[1];if(alt&&alt.f(rq))g=alt}
   const inQ=r=>!q||norm(r.id+' '+r.acik+' '+r.birim+' '+r.kal.map(kalAd).join(' ')).includes(q);
   const cl=x=>CLOSED.includes(x.d)?1:0;const arr=base.filter(g.f).filter(inQ).sort((a,b)=>(canAct(b)-canAct(a))||cl(a)-cl(b)||(a.t<b.t?1:a.t>b.t?-1:0));
