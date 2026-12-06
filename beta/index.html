@@ -2335,7 +2335,7 @@ const CL=(()=>{
     lgErr('');
     if(mc(u))return pwShow(u.id);
     startApp(u.id)}
-  function dinle(){if(st.unsub)return;st.unsub=st.col.onSnapshot(snap,e=>{console.warn('bulut okuma',e&&e.code);serit('Buluta bağlanılamadı');if(e&&e.code==='permission-denied'){st.unsub=null;tokKontrol(true)}})}
+  function dinle(){if(st.unsub)return;st.unsub=st.col.onSnapshot({includeMetadataChanges:true},snap,e=>{console.warn('bulut okuma',e&&e.code);serit('Buluta bağlanılamadı');if(e&&e.code==='permission-denied'){st.unsub=null;tokKontrol(true)}})}
   /* oturum kontrolü: sunucu oturumu iptal ettiyse (şifre sıfırlama, pasif) token yenilemesi düşer → temiz çıkış */
   function oturumBitti(){try{sessionStorage.setItem(MSGK,'Oturumun sonlandı, yeniden giriş yap')}catch(e){}st.cikisIstek=false;try{st.auth.signOut()}catch(e){}}
   async function tokKontrol(zorla){const u=st.auth&&st.auth.currentUser;if(!u)return;try{await u.getIdToken(true)}catch(e){const c=String(e&&e.code||'');if(/user-token-expired|user-disabled|user-not-found|invalid-user-token|token-revoked/.test(c)){if(st.auth.currentUser)oturumBitti()}return}if(zorla&&st.user&&!st.mc){serit('Buluta bağlanılamadı');setTimeout(()=>{if(st.user&&!st.unsub&&!st.mc)dinle()},5000)}}
