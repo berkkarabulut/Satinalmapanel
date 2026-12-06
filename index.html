@@ -18,6 +18,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script>(function(){var q=location.search,loc=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);window.__BULUT_YEREL=/[?&]yerel=1(&|$)/.test(q);if(window.__BULUT_YEREL)return;
+if(loc&&/[?&]stub=1(&|$)/.test(q)){document.write('<script src="/firebase/test/fbstub.js"><\/script>');return}
+var v='10.14.1';['app','auth','firestore'].forEach(function(m){document.write('<script src="https://www.gstatic.com/firebasejs/'+v+'/firebase-'+m+'-compat.js"><\/script>')})})()</script>
+<style>#bserit{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 4px);transform:translateX(-50%);z-index:90;background:#2a2720;color:#f7f4ea;font:600 12px/1.2 system-ui,sans-serif;padding:5px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.2);max-width:calc(100vw - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}#bserit[hidden]{display:none}#bkur .btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}#bkur .btns .btn{flex:1 1 auto;min-height:44px}#bkur[hidden]{display:none}</style>
 <script>try{var _t=localStorage.getItem("ari-tema")}catch(e){}var _r=document.documentElement;_r.dataset.ari=_t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");_r.style.setProperty("color-scheme",_r.dataset.ari,"important")</script>
 <style>
 :root,:root[data-ari=light]{--ld0:#f7f6f1;--ld1:#ffffff;--ld2:#f2f0e8;--ld3:#e7e3d8;--ld4:#201e18;--ld5:#6b665a;--ld6:#7a6214;--ld7:#2a2720;--ld8:#ffffff;--ld9:#fbf2d2;--ld10:#f6e3a3;--ld11:#fdebe5;--ld12:#a3361d;--ld13:#edf0da;--ld14:#4f4b25;--ld15:#fdf1d0;--ld16:#7a5a00;--ld17:#eaf0f5;--ld18:#2c4f6e;--ld19:transparent;--ld20:#2a2720;--ld21:#f3d36b}
@@ -1837,7 +1841,8 @@ const emptyS=(ic,t,s,act,cls)=>`<div class="card empty${cls?' '+cls:''}">${ico(i
 function rng(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 
 /* ---------- sabitler ---------- */
-const KEY='ari-panel-v12';
+const BULUT=!window.__BULUT_YEREL&&!!(window.firebase&&firebase.initializeApp&&firebase.auth&&firebase.firestore);
+const KEY=BULUT?'ari-bulut-v1':'ari-panel-v12';
 const LOCS=[{id:'D1',ad:'Depo 1 (taze/soğuk)',t:'depo'},{id:'D2',ad:'Depo 2 (kuru/kantin)',t:'depo'},{id:'K1',ad:'İlköğretim Kantin',t:'kantin'},{id:'K2',ad:'Lise Kantin',t:'kantin'},{id:'K3',ad:'Anaokulu Kantin',t:'kantin',pasif:true},{id:'K4',ad:'Tesis Kafeterya',t:'kantin'},{id:'Y1',ad:'Ana Mutfak',t:'yemek'},{id:'Y2',ad:'Tesis Mutfak',t:'yemek'},{id:'Y3',ad:'Lise Yemekhane',t:'yemek',alt:'Y1'},{id:'Y4',ad:'İlköğretim Yemekhane',t:'yemek',alt:'Y1'}];
 const LOC=id=>LOCS.find(l=>l.id===id)||{id,ad:id,t:''};
 const ROL={personel:'Personel',birim_yon:'Birim sorumlusu',ik:'İnsan kaynakları',satinalma:'Satın alma',finans:'Finans onayı',gm:'Limit üstü onay',tesis:'Tesis müdürü',muhasebe:'Muhasebe',depo:'Depo',kantin:'Kantin'};
@@ -2070,7 +2075,7 @@ function persUsers(){
    Korunanlar: onay limiti, menüler, katalog, kokteyl, form ayarları, tedarikçiler, birim yapısı (S.org). */
 /* Uzaktan şifre sıfırlama (ortak sunucu yokken): listedeki kullanıcının şifresi her cihazda bir kez ilk şifreye döner ve ilk girişte yeniden belirlenir. Yeni sıfırlama için yeni etiket ekle. */
 const PWRESET={'berk.karabulut':'2026-12-06'};
-function pwResetMig(){let ch=0;try{if(!S.users)return;S._pwr=S._pwr||{};for(const k of Object.keys(PWRESET)){if(S._pwr[k]===PWRESET[k])continue;ch=1;const p=PERS.find(x=>x[4]===k),u=S.users.find(x=>x.kadi===k);if(p&&u&&!p[3]){u.salt=p[5];u.hash=p[6];u.mustChange=true}S._pwr[k]=PWRESET[k];try{const o=JSON.parse(localStorage.getItem('ari-deneme')||'{}');delete o[k];localStorage.setItem('ari-deneme',JSON.stringify(o))}catch(e){}}}catch(e){}if(ch){try{save()}catch(e){}}}
+function pwResetMig(){if(BULUT)return;let ch=0;try{if(!S.users)return;S._pwr=S._pwr||{};for(const k of Object.keys(PWRESET)){if(S._pwr[k]===PWRESET[k])continue;ch=1;const p=PERS.find(x=>x[4]===k),u=S.users.find(x=>x.kadi===k);if(p&&u&&!p[3]){u.salt=p[5];u.hash=p[6];u.mustChange=true}S._pwr[k]=PWRESET[k];try{const o=JSON.parse(localStorage.getItem('ari-deneme')||'{}');delete o[k];localStorage.setItem('ari-deneme',JSON.stringify(o))}catch(e){}}}catch(e){}if(ch){try{save()}catch(e){}}}
 function persMig(){
   if(S._personel===PERS_V)return;
   S.users=persUsers();S.pk={max:PERS.length};
@@ -2146,7 +2151,292 @@ if(!S||S.v!==2)S=seed();
 if(S.ui){delete S.ui.fold;delete S.ui.hg;delete S.ui.fv}
 supInit();orgInit();formInit();authInit();unvanInit();
 let saveWarned=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!saveWarned){saveWarned=true;toast('Tarayıcı deposu doldu, değişiklikler sadece bu oturumda kalır.',1)}}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){if(!saveWarned&&!BULUT){saveWarned=true;toast('Tarayıcı deposu doldu, değişiklikler sadece bu oturumda kalır.',1)}}if(BULUT)CL.dirty()}
+/* ===================== BULUT MODU (Firebase) — beta =====================
+   Ortak veri: S'nin her üst seviye anahtarı panel/{anahtar} dokümanında JSON metni olarak ({j}) durur; büyükse {anahtar}__0..n parçaları.
+   Yazma: save() → 800 ms sonra, sadece değişen anahtarlar, tek transaction içinde 3 yollu birleştirme (id bazlı). seq: alan bazında en büyük.
+   Okuma: panel koleksiyonuna onSnapshot; sihirbaz/form açıkken yeniden çizim ertelenir. Şifre/salt/hash asla buluta gitmez. */
+const CL=(()=>{
+  const FN='https://panel-985210534290.europe-west3.run.app';
+  const CFG={apiKey:'AIzaSyCktZBWP2jUajLGgRp3zDEFRoxESr_oXww',authDomain:'ari-panel.firebaseapp.com',projectId:'ari-panel',storageBucket:'ari-panel.firebasestorage.app',messagingSenderId:'985210534290',appId:'1:985210534290:web:d82fde481d1b6acc82294b'};
+  const LOCALK=new Set(['me','view','route','ui','_pwr']);           // kişiye özel, sadece yerel
+  const GIZLI=['salt','hash','mustChange'];                          // users içinde asla buluta yazılmaz
+  const ONE=['log','notif'];                                         // yeni kayıtlar başa eklenen diziler
+  const PARCA=700000, MSGK='ari-bulut-msg';
+  const YON=new Set(['users','org','ayar','formAyar']);              // sadece admin yazar (kurallar)
+  const KISI=['son','sifT','cep','adres','acil'];                    // kişiye özel alanlar → panel/kisi_{kadi} (sahibi ya da admin yazar)
+  const st={kisi:{},mc:false,cikisIstek:false,auth:null,db:null,col:null,user:null,rol:'user',ready:false,meta:null,base:{},baseJ:{},raw:{},unsub:null,t:0,busy:false,again:false,force:new Set(),pend:false,first:false,boot:false};
+  const J=v=>JSON.stringify(v===undefined?null:v);
+  const temizU=u=>{if(!u||typeof u!=='object')return u;const o={...u};GIZLI.forEach(k=>delete o[k]);KISI.forEach(k=>delete o[k]);return o};
+  const pick=u=>{const o={};KISI.forEach(f=>{if(u&&u[f]!==undefined)o[f]=u[f]});return o};
+  const temiz=(k,v)=>k==='users'&&Array.isArray(v)?v.map(temizU):v;
+  const keys=()=>Object.keys(S).filter(k=>!LOCALK.has(k)&&!/^__/.test(k));
+  const idOf=x=>x&&typeof x==='object'&&!Array.isArray(x)&&x.id!=null?'i:'+x.id:'j:'+J(x);
+  const isNum=v=>typeof v==='number'&&isFinite(v);
+  function maxMerge(a,b){if(isNum(a)&&isNum(b))return Math.max(a,b);if(a&&b&&typeof a==='object'&&typeof b==='object'&&!Array.isArray(a)&&!Array.isArray(b)){const o={...b};for(const k of Object.keys(a))o[k]=k in b?maxMerge(a[k],b[k]):a[k];return o}return a===undefined?b:a}
+  /* 3 yollu birleştirme: base = en son sunucudan gelen, loc = yerel, srv = sunucudaki güncel */
+  function merge(k,base,loc,srv){
+    if(k==='seq')return maxMerge(loc,srv);
+    if(J(loc)===J(base))return srv;            // yerelde değişiklik yok → sunucu
+    if(J(srv)===J(base))return loc;            // sunucuda değişiklik yok → yerel
+    if(Array.isArray(loc)&&Array.isArray(srv)&&Array.isArray(base)){
+      const bm=new Map(base.map(x=>[idOf(x),J(x)])),lm=new Map(loc.map(x=>[idOf(x),x])),sm=new Map(srv.map(x=>[idOf(x),x]));
+      const out=[];
+      for(const x of srv){const i=idOf(x);
+        if(bm.has(i)&&!lm.has(i)){if(J(x)!==bm.get(i))out.push(x);continue}   // yerelde silindi (başkası değiştirmediyse sil)
+        if(lm.has(i)&&J(lm.get(i))!==bm.get(i)){out.push(lm.get(i));continue} // yerelde değişti → yerel
+        out.push(x)}
+      const yeni=loc.filter(x=>{const i=idOf(x);return !bm.has(i)&&!sm.has(i)});
+      if(!yeni.length)return out;
+      const ilkEski=loc.findIndex(x=>bm.has(idOf(x)));
+      const on=ONE.includes(k)||(ilkEski>0&&yeni.every(x=>loc.indexOf(x)<ilkEski));
+      return on?[...yeni,...out]:[...out,...yeni]}
+    return loc}                                 // id'siz/ilkel: son yazan kazanır
+  /* aynı anda açılan kayıtlar: yerelde yeni, sunucuda aynı id ile farklı içerik → yeniden numarala */
+  function cakisma(k,base,loc,srv){
+    if(!Array.isArray(loc)||!Array.isArray(srv))return [];
+    const bm=new Set((Array.isArray(base)?base:[]).map(idOf)),sm=new Map(srv.map(x=>[idOf(x),x]));
+    return loc.filter(x=>x&&x.id!=null&&!bm.has(idOf(x))&&sm.has(idOf(x))&&J(sm.get(idOf(x)))!==J(x)).map(x=>String(x.id))}
+  function yeniNo(old,k,srv){
+    const m=/^(.*?)(\d+)$/.exec(old);if(!m)return old+'-'+Date.now().toString(36);
+    const pre=m[1],w=m[2].length,re=new RegExp('^'+pre.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(\\d+)$');
+    let mx=+m[2];for(const x of [...(srv||[]),...(S[k]||[])]){const q=x&&x.id!=null&&re.exec(String(x.id));if(q)mx=Math.max(mx,+q[1])}
+    const n=mx+1;return {id:pre+String(n).padStart(m[2].startsWith('0')?w:1,'0'),eski:+m[2],yeni:n}}
+  function yenidenAdlandir(map){
+    const esc_=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const rep=s=>{let o=s;for(const [a,b] of Object.entries(map))o=o.replace(new RegExp('(^|[^A-Za-z0-9])'+esc_(a)+'(?![0-9])','g'),'$1'+b);return o};
+    for(const k of keys()){if(k==='seq')continue;const v=S[k];
+      if(Array.isArray(v)){const bm=new Map((Array.isArray(st.base[k])?st.base[k]:[]).map(x=>[idOf(x),J(x)]));
+        S[k]=v.map(x=>{const i=idOf(x);if(bm.has(i)&&bm.get(i)===J(x))return x;return JSON.parse(rep(J(x)))})}   // sadece yerelde yeni/değişen kayıtlar
+      else if(J(v)!==st.baseJ[k])S[k]=JSON.parse(rep(J(v)))}
+    for(const k of ['route','view'])if(typeof S[k]==='string')S[k]=rep(S[k]);
+    if(S.ui)S.ui=JSON.parse(rep(J(S.ui)));
+    try{NAVS=NAVS.map(rep);const h=rep(decodeURIComponent(location.hash.slice(1)));if(h)history.replaceState(history.state,'','#'+h)}catch(e){}}
+  /* --- doküman okuma/yazma --- */
+  const ref=id=>st.col.doc(id);
+  async function txOku(tx,k){const s=await tx.get(ref(k));if(!s.exists)return {var:false,v:undefined,n:0};const d=s.data();
+    if(d.n>0){let j='';for(let i=0;i<d.n;i++){const p=await tx.get(ref(k+'__'+i));const pd=p.exists?p.data():null;if(!pd||pd.g!==d.g)throw Object.assign(new Error('parça uyumsuz'),{code:'aborted'});j+=pd.j}return {var:true,v:JSON.parse(j),n:d.n}}
+    return {var:true,v:d.j==null?undefined:JSON.parse(d.j),n:0}}
+  function txYaz(tx,k,v,eskiN){
+    const j=J(temiz(k,v)),ts=firebase.firestore.FieldValue.serverTimestamp(),by=st.user||'';
+    if(j.length<=PARCA){tx.set(ref(k),{j,n:0,_t:ts,_by:by});for(let i=0;i<eskiN;i++)tx.set(ref(k+'__'+i),{j:'',g:'x',_t:ts,_by:by});return}
+    const g=Math.random().toString(36).slice(2),n=Math.ceil(j.length/PARCA);
+    for(let i=0;i<n;i++)tx.set(ref(k+'__'+i),{j:j.slice(i*PARCA,(i+1)*PARCA),g,_t:ts,_by:by});
+    tx.set(ref(k),{j:null,n,g,_t:ts,_by:by})}
+  function kirliKisi(){const m={};for(const u of S.users||[]){if(!u||!u.kadi)continue;const ov=pick(u);if(J(ov)!==J(st.kisi[u.kadi]||{}))m[u.kadi]=ov}return m}
+  function ovEkle(arr,kirli){return Array.isArray(arr)?arr.map(u=>{if(!u||typeof u!=='object')return u;const o={...u};KISI.forEach(f=>delete o[f]);return Object.assign(o,(u.kadi&&((kirli||{})[u.kadi]||st.kisi[u.kadi]))||{})}):arr}
+  const admin=()=>st.rol==='admin';
+  function sched(){clearTimeout(st.t);st.t=setTimeout(flush,800)}
+  async function flush(){
+    if(!st.ready||!st.user)return;
+    if(st.busy){st.again=true;return}
+    st.busy=true;
+    try{
+      for(let tur=0;tur<4;tur++){
+        let kk=kirliKisi();
+        if(!admin()){for(const kd of Object.keys(kk))if(kd!==st.user){console.warn('bulut: yetkisiz yerel değişiklik geri alındı: kisi_'+kd);delete kk[kd]}}
+        let ks=keys().filter(k=>st.force.has(k)||J(temiz(k,S[k]))!==st.baseJ[k]);
+        if(!admin()){const ger=ks.filter(k=>YON.has(k));for(const k of ger){
+            if(k==='users'&&Array.isArray(S.users)&&Array.isArray(st.base.users)){const bm=new Map(st.base.users.map(u=>[u.id,J(u)]));const alan=new Set();for(const u of S.users){const b=bm.get(u.id);if(!b){alan.add('(yeni kişi)');continue}const bo=JSON.parse(b),t=temizU(u);for(const f of new Set([...Object.keys(bo),...Object.keys(t)]))if(J(bo[f])!==J(t[f]))alan.add(f)}console.warn('bulut: yetkisiz yerel değişiklik geri alındı: users ['+[...alan].join(',')+']')}
+            else console.warn('bulut: yetkisiz yerel değişiklik geri alındı: '+k);
+            if(st.baseJ[k]!==undefined){koy(k,k==='users'?ovEkle(JSON.parse(st.baseJ[k]),kk):JSON.parse(st.baseJ[k]));st.pend=true}st.force.delete(k)}
+          ks=ks.filter(k=>!YON.has(k))}
+        const kks=Object.keys(kk);
+        if(!ks.length&&!kks.length)break;
+        const gon={};for(const k of ks)gon[k]=JSON.parse(J(temiz(k,S[k])));
+        const out=await st.db.runTransaction(async tx=>{
+          const srv={};for(const k of ks)srv[k]=await txOku(tx,k);
+          for(const kd of kks)await tx.get(ref('kisi_'+kd));
+          const ad={};
+          for(const k of ks){if(st.force.has(k))continue;for(const id of cakisma(k,st.base[k],S[k],srv[k].v))ad[id]={k,...yeniNo(id,k,srv[k].v)}}
+          if(Object.keys(ad).length)return {ad,srv};
+          const yaz={};
+          for(const k of ks){const v=st.force.has(k)?temiz(k,S[k]):merge(k,st.base[k],temiz(k,S[k]),temiz(k,srv[k].v));yaz[k]=v;txYaz(tx,k,v,srv[k].n)}
+          for(const kd of kks)txYaz(tx,'kisi_'+kd,kk[kd],0);
+          return {yaz,gon}});
+        if(out.ad){ // yeniden numarala, sayaçları ilerlet, tekrar dene
+          if(out.srv.seq&&out.srv.seq.v)S.seq=maxMerge(S.seq,out.srv.seq.v);
+          adVer(out.ad);
+          try{localStorage.setItem(KEY,J(S))}catch(e){}st.pend=true;continue}
+        for(const kd of kks)st.kisi[kd]=JSON.parse(J(kk[kd]));
+        for(const [k,v] of Object.entries(out.yaz)){const y=st.force.has(k)?temiz(k,S[k]):merge(k,out.gon[k],temiz(k,S[k]),v);st.base[k]=JSON.parse(J(v));st.baseJ[k]=J(v);st.force.delete(k);if(koy(k,k==='users'?ovEkle(y,kirliKisi()):y)){PMC=null;st.pend=true}}
+        try{localStorage.setItem(KEY,J(S))}catch(e){}
+      }
+      serit('');
+    }catch(e){console.warn('bulut yazma',e&&e.code);serit(e&&e.code==='permission-denied'?'Oturum süresi doldu, yeniden giriş yap':'Değişiklikler buluta yazılamadı, tekrar denenecek');setTimeout(sched,5000)}
+    finally{st.busy=false;if(st.again){st.again=false;sched()}}}
+  /* sunucudan gelen değeri S'ye uygula (yerelde bekleyen değişiklik varsa 3 yollu birleştir) */
+  function koy(k,yeni){
+    if(k==='users'&&Array.isArray(yeni)){const lm=new Map((S.users||[]).map(u=>[u.id,u]));yeni=yeni.map(u=>{const l=lm.get(u.id);return l&&J(l)===J(u)?l:u})}
+    else if(Array.isArray(yeni)&&Array.isArray(S[k])){const lm=new Map(S[k].map(x=>[idOf(x),x]));yeni=yeni.map(x=>{const l=lm.get(idOf(x));return l&&J(l)===J(x)?l:x})}
+    if(J(yeni)===J(S[k]))return false;
+    if(yeni===undefined)delete S[k];else S[k]=yeni;return true}
+  function adVer(ad){
+    const map={};for(const [id,x] of Object.entries(ad)){map[id]=x.id;if(S.seq&&typeof S.seq==='object')for(const c of Object.keys(S.seq))if(S.seq[c]===x.eski)S.seq[c]=x.yeni}
+    yenidenAdlandir(map);for(const [a,b] of Object.entries(map)){try{toast(a+' numarası başka biri tarafından aynı anda alındı, kaydın '+b+' oldu')}catch(e){}}}
+  function uygula(k,srvV){
+    if(st.first&&k!=='seq'){const ad={};for(const id of cakisma(k,st.base[k],S[k],srvV))ad[id]={k,...yeniNo(id,k,srvV)};if(Object.keys(ad).length)adVer(ad)}
+    const loc=temiz(k,S[k]);
+    let yeni=!st.first||J(loc)===st.baseJ[k]?srvV:merge(k,st.base[k],loc,srvV);
+    st.base[k]=JSON.parse(J(srvV));st.baseJ[k]=J(srvV);
+    if(k==='users')yeni=ovEkle(yeni,st.first?kirliKisi():{});
+    return koy(k,yeni)}
+  function snap(qs){
+    const fromCache=!!(qs.metadata&&qs.metadata.fromCache);
+    for(const d of qs.docs)st.raw[d.id]=d.data();
+    const ch=new Set();(qs.docChanges?qs.docChanges():[]).forEach(c=>{if(c.type==='removed')delete st.raw[c.doc.id];ch.add(c.doc.id.replace(/__\d+$/,''))});
+    if(!st.first)Object.keys(st.raw).forEach(id=>ch.add(id.replace(/__\d+$/,'')));
+    st.meta=st.raw.meta||null;let deg=false;
+    if(!st.meta){if(fromCache)return;if(PWU)return;kurulumEkran();return}
+    {const kirli=st.first?kirliKisi():{};let kd=false;
+      for(const k of ch){if(!/^kisi_/.test(k))continue;const d=st.raw[k];let ov={};try{ov=d&&d.j?JSON.parse(d.j):{}}catch(e){}st.kisi[k.slice(5)]=ov;kd=true}
+      if(kd&&Array.isArray(S.users)){const y=ovEkle(S.users,kirli);if(J(y)!==J(S.users)){koy('users',y);deg=true}}}
+    for(const k of ch){if(k==='meta'||LOCALK.has(k)||/^kisi_/.test(k))continue;const d=st.raw[k];if(!d)continue;let v;
+      try{if(d.n>0){let j='';for(let i=0;i<d.n;i++){const p=st.raw[k+'__'+i];if(!p||p.g!==d.g){j=null;break}j+=p.j}if(j==null)continue;v=JSON.parse(j)}else v=d.j==null?undefined:JSON.parse(d.j)}catch(e){continue}
+      if(uygula(k,v))deg=true}
+    const ilk=!st.first;st.first=true;st.ready=true;
+    try{localStorage.setItem(KEY,J(S))}catch(e){}
+    if(ilk){PMC=null;return girisSonra()}
+    if(deg){PMC=null;st.pend=true;cizmeyeCalis()}
+    sched()}
+  const formAcik=()=>{const m=document.getElementById('modal');if(m&&!m.hidden)return true;for(const w of document.querySelectorAll('#main [data-wz]')){const id=w.dataset.wz;try{if(WZD[id]||wizDirty(id)||(WZ[id]&&WZ[id].i>0))return true}catch(e){return true}}const a=document.activeElement;return !!(a&&a.closest&&a.closest('#main')&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(search|checkbox|radio|button|submit)$/.test(a.type)&&a.value!=='')))};
+  function cizmeyeCalis(){if(!st.pend||!AUTH)return;if(formAcik())return;st.pend=false;const y=window.scrollY;try{render();window.scrollTo(0,y)}catch(e){console.error(e)}}
+  setInterval(cizmeyeCalis,700);
+  /* --- giriş akışı --- */
+  async function fn(body,yetkili){
+    const h={'Content-Type':'application/json'};
+    if(yetkili){const u=st.auth.currentUser;if(!u)return {status:401,j:{hata:'Oturum yok'}};h.Authorization='Bearer '+await u.getIdToken()}
+    let r;try{r=await fetch(FN,{method:'POST',headers:h,body:JSON.stringify(body)})}catch(e){return {status:0,j:{hata:'Sunucuya ulaşılamadı, interneti kontrol et'}}}
+    let j={};try{j=await r.json()}catch(e){}return {status:r.status,j}}
+  const lk=m=>'Çok deneme yaptın, '+Math.max(1,Math.ceil(m/60000))+' dk bekle';
+  async function login(){
+    const k=kadiN(val('lgU')),pw=val('lgP'),rem=$('#lgR').checked;
+    if(!k||!pw)return lgErr('Kullanıcı adı ve şifreyi yaz');
+    const b=$('#lgB');b.disabled=true;
+    try{
+      const r=await fn({islem:'giris',kadi:k,sifre:pw});
+      if(r.status===429)return lgErr(lk(r.j.bekle||300000));
+      if(r.status===403)return lgErr('Hesabın kapalı, yöneticine başvur');
+      if(r.status===401)return lgErr(r.j.kalan===0?lk(300000):'Kullanıcı adı veya şifre hatalı');
+      if(r.status!==200||!r.j.token)return lgErr(r.j.hata||'Bir sorun oldu, tekrar dene');
+      try{sessionStorage.removeItem(MSGK)}catch(e){}
+      await st.auth.setPersistence(rem?firebase.auth.Auth.Persistence.LOCAL:firebase.auth.Auth.Persistence.SESSION);
+      st.girisAni=true;
+      await st.auth.signInWithCustomToken(r.j.token);
+      $('#lgP').value='';lgErr('Bağlanıyor…')
+    }finally{b.disabled=false}}
+  const mc=u=>!!u&&st.mc&&u.kadi===st.user;
+  function girisSonra(){
+    if(!st.user)return;kurulumKapat();
+    const u=S.users.find(x=>x.kadi===st.user);
+    if(!u){lgErr('Hesabın panelde tanımlı değil, yöneticine başvur');return signOut()}
+    if(!authOK(u)){lgErr('Hesabın kapalı, yöneticine başvur');return signOut()}
+    if(st.girisAni||st.pwYeni){u.son=stamp();S.me=u.id;S.route='ozet';if(st.pwYeni){u.sifT=stamp();L('Şifresini belirledi (ilk giriş)','')}if(st.girisAni)L('Giriş yaptı','');st.girisAni=false;st.pwYeni=false;save()}
+    lgErr('');
+    if(mc(u))return pwShow(u.id);
+    startApp(u.id)}
+  function dinle(){if(st.unsub)return;st.unsub=st.col.onSnapshot({includeMetadataChanges:true},snap,e=>{console.warn('bulut okuma',e&&e.code);serit('Buluta bağlanılamadı');if(e&&e.code==='permission-denied'){st.unsub=null;tokKontrol(true)}})}
+  /* oturum kontrolü: sunucu oturumu iptal ettiyse (şifre sıfırlama, pasif) token yenilemesi düşer → temiz çıkış */
+  function oturumBitti(){try{sessionStorage.setItem(MSGK,'Oturumun sonlandı, yeniden giriş yap')}catch(e){}st.cikisIstek=false;try{st.auth.signOut()}catch(e){}}
+  async function tokKontrol(zorla){const u=st.auth&&st.auth.currentUser;if(!u)return;try{await u.getIdToken(true)}catch(e){const c=String(e&&e.code||'');if(/user-token-expired|user-disabled|user-not-found|invalid-user-token|token-revoked/.test(c)){if(st.auth.currentUser)oturumBitti()}return}if(zorla&&st.user&&!st.mc){serit('Buluta bağlanılamadı');setTimeout(()=>{if(st.user&&!st.unsub&&!st.mc)dinle()},5000)}}
+  function birak(){if(st.unsub){try{st.unsub()}catch(e){}st.unsub=null}st.ready=false;st.first=false;st.base={};st.baseJ={};st.raw={};st.meta=null;st.force.clear()}
+  async function authDegisti(u,zorla){
+    $('#lgB')&&($('#lgB').disabled=false);
+    if(!u){const vardi=!!st.user,istek=st.cikisIstek;st.cikisIstek=false;st.user=null;st.mc=false;birak();try{localStorage.removeItem(KEY)}catch(e){}
+      if(vardi&&!istek)try{if(!sessionStorage.getItem(MSGK))sessionStorage.setItem(MSGK,'Oturumun sonlandı, yeniden giriş yap')}catch(e){}
+      if(AUTH||vardi||!st.boot){st.boot=true;if(AUTH)ACT.logout();else{kurulumKapat();PWU=null;showLogin();mesaj()}}return}
+    st.boot=true;
+    if(!zorla&&st.user===u.uid&&st.unsub)return;
+    st.user=u.uid;try{const t=await u.getIdTokenResult();st.rol=t.claims&&t.claims.rol||'user';st.mc=!!(t.claims&&t.claims.mc)}catch(e){st.rol='user';st.mc=false}
+    if(st.mc){ // mc:true token veri okuyamaz: sadece şifre belirleme ekranı
+      if(st.unsub){try{st.unsub()}catch(e){}st.unsub=null}
+      const lu=(S.users||[]).find(x=>x.kadi===st.user);lgErr('');kurulumKapat();pwShow(lu?lu.id:'__mc');return}
+    lgErr('Bağlanıyor…');dinle()}
+  function mesaj(){try{const m=sessionStorage.getItem(MSGK);if(m){sessionStorage.removeItem(MSGK);lgErr(m)}}catch(e){}}
+  async function signOut(){st.cikisIstek=true;try{localStorage.removeItem(KEY)}catch(e){}try{await st.auth.signOut()}catch(e){}}
+  /* --- ilk yükleme ekranı (admin) / bekleme (diğerleri) --- */
+  function kurulumEkran(){
+    const lgf=$('#lgf'),pwf=$('#pwf');if(!lgf)return;lgf.hidden=true;if(pwf)pwf.hidden=true;
+    let d=document.getElementById('bkur');if(!d){d=document.createElement('div');d.id='bkur';lgf.parentNode.insertBefore(d,lgf.nextSibling)}
+    d.hidden=false;d.className='lgc';
+    const adm=st.rol==='admin',logo=(lgf.querySelector('.lgl')||{}).outerHTML||'';
+    d.innerHTML=logo+(adm?`<h1 class="lgh">Ortak veriyi başlat<span>İlk kurulum, bir kez yapılır</span></h1><p class="lgn" style="text-align:left">Bulutta henüz panel verisi yok. Bu cihazdaki veri (talepler, ürünler, personel, ayarlar) herkesin göreceği ortak veriye yüklenecek. Şifreler yüklenmez.</p><p class="lge" id="bkE" role="alert" aria-live="polite"></p><button type="button" class="btn pri big lgb" id="bkGo">Bu cihazdaki veriyi buluta yükle</button><p class="lgn" style="margin-top:8px"><button type="button" class="lgout" id="bkNo">Çıkış yap</button></p>`
+      :`<h1 class="lgh">Sistem hazırlanıyor<span>Ortak veri henüz yüklenmedi</span></h1><p class="lgn">Yönetici yükleyince panel kendiliğinden açılır. Bu ekranı açık bırakabilirsin.</p><p class="lgn" style="margin-top:8px"><button type="button" class="lgout" id="bkNo">Çıkış yap</button></p>`);
+    document.getElementById('bkNo').onclick=()=>{kurulumKapat();signOut()};
+    if(adm)document.getElementById('bkGo').onclick=ilkYukle}
+  function kurulumKapat(){const d=document.getElementById('bkur');if(d){d.hidden=true;d.innerHTML=''}const a=$('#lgf');if(a&&!PWU)a.hidden=false}
+  async function ilkYukle(){
+    const b=document.getElementById('bkGo');b.disabled=true;const er=m=>{const e=document.getElementById('bkE');if(e)e.textContent=m};
+    try{
+      let v=null;try{v=JSON.parse(localStorage.getItem('ari-panel-v12')||'null')}catch(e){}
+      if(v&&v.v===2){S=v;persMig();supInit();orgInit();formInit();catInit();pkInit();zmInit();depoInit();belgeInit();authInit();unvanInit();if(!S._temiz)S._temiz=TEMIZ;if(!S._demo)S._demo=DEMO_V;satNoMig()}
+      const ks=keys();const ts=firebase.firestore.FieldValue.serverTimestamp();
+      await st.db.runTransaction(async tx=>{const m=await tx.get(ref('meta'));if(m.exists)throw Object.assign(new Error('var'),{code:'already-exists'});
+        for(const k of ks)txYaz(tx,k,S[k],0);
+        for(const u of S.users||[]){if(!u.kadi)continue;const ov=pick(u);if(Object.keys(ov).length){txYaz(tx,'kisi_'+u.kadi,ov,0);st.kisi[u.kadi]=ov}}
+        tx.set(ref('meta'),{v:1,t:ts,by:st.user})});
+      (S.users||[]).forEach(u=>GIZLI.forEach(f=>delete u[f]));try{localStorage.setItem(KEY,J(S))}catch(e){}
+      kurulumKapat()
+    }catch(e){if(e&&e.code==='already-exists'){kurulumKapat();return}console.warn(e);er('Yüklenemedi, tekrar dene');b.disabled=false}}
+  /* --- şifre işlemleri --- */
+  async function pwSave(){
+    if(!st.user||!st.mc){return signOut()}
+    const u=U(PWU)||{kadi:st.user};
+    const a=$('#pwA').value,b=$('#pwB').value;
+    if(!a||!b)return pwErr('Yeni şifreyi iki kutuya da yaz');
+    const m=pwRule(a,u);if(m)return pwErr(m);
+    if(a!==b)return pwErr('İki şifre aynı değil');
+    const btn=$('#pwS');btn.disabled=true;
+    try{const r=await fn({islem:'sifreDegis',eski:'',yeni:a},true);
+      if(r.status===401&&r.j.hata==='Oturum yok'){oturumBitti();return}
+      if(r.status===429)return pwErr(lk(r.j.bekle||300000));
+      if(r.status!==200||!r.j.token)return pwErr(r.j.hata||'Bir sorun oldu, tekrar dene');
+      $('#pwA').value=$('#pwB').value='';pwErr('');
+      st.pwYeni=true;PWU=null;{const f=$('#pwf');if(f)f.hidden=true;const l=$('#lgf');if(l)l.hidden=false}lgErr('Bağlanıyor…');
+      await st.auth.signInWithCustomToken(r.j.token);       // mc:false yeni oturum
+      await authDegisti(st.auth.currentUser,true)
+    }finally{btn.disabled=false}}
+  async function pwcSave(){
+    const u=me();if(!u||!AUTH||!$('#pwcO'))return;const er=m=>{const e=$('#pwcE');if(e)e.textContent=m};
+    const o=$('#pwcO').value,a=$('#pwcA').value,b=$('#pwcB').value,k=u.kadi;
+    let left=dnLeft(k);if(left)return er(lk(left));
+    if(!o||!a||!b)return er('Üç kutuyu da doldur');
+    const m=pwRule(a,u);if(m)return er(m);
+    if(a!==b)return er('İki şifre aynı değil');
+    if(a===o)return er('Yeni şifre eskisiyle aynı olamaz');
+    const btn=$('#pwcS');btn.disabled=true;
+    try{const r=await fn({islem:'sifreDegis',eski:o,yeni:a},true);
+      if(r.status===401&&r.j.hata==='Oturum yok'){oturumBitti();return}
+      if(r.status===429){return er(lk(r.j.bekle||300000))}
+      if(r.status===401){dnFail(k);left=dnLeft(k);return er(left?lk(left):'Mevcut şifre yanlış')}
+      if(r.status!==200)return er(r.j.hata||'Bir sorun oldu, tekrar dene');
+      dnClear(k);if(r.j.token){try{await st.auth.signInWithCustomToken(r.j.token)}catch(e){}}u.sifT=stamp();L('Şifresini değiştirdi','');save();
+      MDIRTY=false;sonuc({baslik:'Şifren değişti',acik:'Bir sonraki girişte, her cihazda yeni şifreni kullan.',ikon:'check',kime:[],btn:'Tamam'})
+    }finally{const b2=$('#pwcS');if(b2)b2.disabled=false}}
+  const SRV_ADM=['berk.karabulut','gurkan.kucukler','aykut.ozdogan'];
+  async function hesap(u,pasif){const r=await fn({islem:'hesapAc',kadi:u.kadi,rol:SRV_ADM.includes(u.kadi)?'admin':'user',pasif:!!pasif},true);
+    if(r.status===401){oturumBitti();return null}if(r.status===403){toast('Bu işlem için yetkin yok',1);return null}if(r.status!==200){toast(r.j.hata||'Sunucuya ulaşılamadı',1);return null}return r.j}
+  async function sifirla(u){const r=await fn({islem:'sifreSifirla',kadi:u.kadi},true);
+    if(r.status===401){oturumBitti();return null}if(r.status===403){toast('Bu işlem için yetkin yok',1);return null}if(r.status===404){toast('Bu kişinin bulutta hesabı yok',1);return null}if(r.status!==200){toast(r.j.hata||'Sunucuya ulaşılamadı',1);return null}return r.j.gecici}
+  /* --- şerit --- */
+  function serit(m){let d=document.getElementById('bserit');if(!m){if(d)d.hidden=true;return}if(!d){d=document.createElement('div');d.id='bserit';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=m;d.hidden=false}
+  function baslat(){
+    st.boot=false;
+    firebase.initializeApp(CFG);st.auth=firebase.auth();st.db=firebase.firestore();
+    try{st.db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
+    st.col=st.db.collection('panel');
+    {const n=document.querySelector('#lgf > p.lgn');if(n)n.textContent='Şifreni unuttuysan satın alma veya tesis müdürlüğüne başvur.'}
+    showLogin();const b=$('#lgB');if(b)b.disabled=true;lgErr('Bağlanıyor…');
+    setInterval(()=>tokKontrol(false),120000);
+    window.addEventListener('focus',()=>tokKontrol(false));document.addEventListener('visibilitychange',()=>{if(!document.hidden)tokKontrol(false)});
+    st.auth.onAuthStateChanged(u=>{authDegisti(u).catch(e=>{console.error(e);lgErr('Bir sorun oldu, tekrar dene')})})}
+  return {login,mc,pwSave,pwcSave,hesap,sifirla,serit,baslat,dirty:()=>{if(st.ready)sched()},
+    ses:()=>{const u=st.auth&&st.auth.currentUser;if(!u)return null;const x=S.users.find(y=>y.kadi===u.uid);return x?{u:x.id}:null},
+    signOut,cikis:async()=>{clearTimeout(st.t);try{await flush()}catch(e){}await signOut();
+      /* paylaşılan cihaz: Firestore'un tarayıcı önbelleğini (IndexedDB) de sil, sonra temiz sayfa */
+      try{if(st.db&&st.db.terminate&&st.db.clearPersistence){await st.db.terminate();await st.db.clearPersistence().catch(()=>{});location.reload()}}catch(e){}},forceAll:()=>{keys().forEach(k=>st.force.add(k));sched()},flush,get ready(){return st.ready},_st:st}
+})();
+
 const U=id=>S.users.find(u=>u.id===id);
 const P=id=>S.prods.find(p=>p.id===id)||{id,ad:id,b:'',kat:'',f:0};
 const nm=id=>{const u=U(id);return u?u.ad+' '+u.soyad:'—'};
@@ -2338,7 +2628,7 @@ function render(){
   else if(r.startsWith('zimmet-')){const z=S.zimmet.find(x=>x.id===r.slice(7));html=z&&zmCanSee(z)?zmPage(z):notFound(zmMgr()?'Zimmet':'Zimmetlerim')}
   else if(r.startsWith('admin-')){html=admSec(r.slice(6))}
   else html=VIEWS.some(v=>v[0]===r)&&canSee(r)&&VR[r]?VR[r](T):notFound('Ana sayfa');
-  $('#main').innerHTML=html+'<p class="demo">Veriler sadece bu tarayıcıda tutulur.</p>';
+  $('#main').innerHTML=html+(BULUT?'<p class="demo">Veriler ortak bulutta tutulur.</p>':'<p class="demo">Veriler sadece bu tarayıcıda tutulur.</p>');
   $('#nav').classList.remove('open');
   try{lpWrap(r)}catch(e){console.error(e)}
   {const mn=$('#main'),k=r+'|'+S.me;if(render.k!==k){render.k=k;mn.classList.remove('enter');void mn.offsetWidth;mn.classList.add('enter')}}
@@ -5309,10 +5599,10 @@ function ftDetail(no){const f=ftByNo(no);if(!f)return notFound('Kokteyl fiyat li
 /* ---- yedek ve sistem ---- */
 const admCnt=v=>[['Kullanıcı',(v.users||[]).length],['Talep',(v.reqs||[]).length],['Fatura',(v.invs||[]).length],['Ürün',(v.prods||[]).length],['Tedarikçi',(v.sup||[]).length],['Zimmet',(v.zimmet||[]).length],['İzin',(v.leaves||[]).length],['Stok hareketi',(v.mv||[]).length],['Log kaydı',(v.log||[]).length]];
 function admBackup(){const lb=ui().admBk;
-  return head('Yedek ve sistem','Veriyi dosyaya al, gerekirse geri yükle. Veriler sadece bu tarayıcıda durur.')+
+  return head('Yedek ve sistem',BULUT?'Ortak verinin yedeğini al, gerekirse geri yükle. Geri yükleme herkesin verisini değiştirir.':'Veriyi dosyaya al, gerekirse geri yükle. Veriler sadece bu tarayıcıda durur.')+
   `<section class="card"><h2 class="sh">Yedek al</h2><p class="muted" style="margin:6px 0 12px">Tüm veri tek bir JSON dosyası olarak iner. Dosya adında tarih ve saat olur.${lb?' Son yedek: <b>'+esc(trS(lb))+'</b>.':''}</p>${B('Yedek al','admBk','','pri')}</section>`+
   `<section class="card"><h2 class="sh">Yedekten geri yükle</h2><p class="muted" style="margin:6px 0 12px">Daha önce aldığın yedek dosyasını seç. Uygulamadan önce özeti görür ve onay verirsin. Geri yükleme şu anki verinin üzerine yazar.</p><div class="form"><div class="wide"><label for="admRsF">Yedek dosyası (.json)</label><input type="file" id="admRsF" accept=".json,application/json" data-chg="admRs"></div></div></section>`+
-  `<section class="card"><h2 class="sh">Demo verisini sıfırla</h2><p class="muted" style="margin:6px 0 12px">Tüm işlem kayıtlarını (talep, sipariş, irsaliye, fatura, stok, zimmet, izin, belge, log) siler ve başlangıç demo verisini yükler. Kullanıcılar, şifreler ve ayarlar başlangıç haline döner; bu tarayıcıda yaptığın değişiklikler kaybolur. Önce yedek almanı öneririz.</p>${B('Demo verisini sıfırla','resetAsk','','danger')}</section>`}
+  (BULUT?'':`<section class="card"><h2 class="sh">Demo verisini sıfırla</h2><p class="muted" style="margin:6px 0 12px">Tüm işlem kayıtlarını (talep, sipariş, irsaliye, fatura, stok, zimmet, izin, belge, log) siler ve başlangıç demo verisini yükler. Kullanıcılar, şifreler ve ayarlar başlangıç haline döner; bu tarayıcıda yaptığın değişiklikler kaybolur. Önce yedek almanı öneririz.</p>${B('Demo verisini sıfırla','resetAsk','','danger')}</section>`)}
 ACT.admBk=()=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);const d=new Date();const name='ari-panel-yedek-'+isoD(d)+'-'+pad(d.getHours())+pad(d.getMinutes())+'.json';ui().admBk=stamp();L('Yedek aldı ('+name+')','');save();
   saveFile(name,JSON.stringify({yedek:{uygulama:'ari-okullari-panel',surum:S.v,tarih:stamp(),alan:nm(S.me)},veri:S}),'application/json','Yedek indirildi: '+name);render()};
 CHG.admRs=el=>{if(!admOK())return;const f=el.files[0];if(!f)return;const fr=new FileReader();fr.onload=()=>{let d;try{d=JSON.parse(String(fr.result))}catch(e){toast('Dosya okunamadı: geçerli bir yedek (JSON) değil',1);return}admRsPlan(d)};fr.readAsText(f);el.value=''};
@@ -5375,7 +5665,7 @@ function sha256Js(m){const P=[];for(let n=2;P.length<64;n++){if(P.every(p=>n%p))
 async function sha(m){try{if(window.crypto&&crypto.subtle&&crypto.subtle.digest)return hexOf(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(m)))}catch(e){}return sha256Js(m)}
 const newSalt=()=>{try{const a=new Uint8Array(8);crypto.getRandomValues(a);return hexOf(a)}catch(e){return Array.from({length:16},()=>Math.floor(Math.random()*16).toString(16)).join('')}};
 const kadiN=v=>String(v||'').trim().toLocaleLowerCase('en').slice(0,40);
-const authOK=u=>!!(u&&u.kadi&&u.hash&&!u.pasif&&!u.kilit);
+const authOK=u=>!!(u&&u.kadi&&(BULUT||u.hash)&&!u.pasif&&!u.kilit);
 /* hatalı deneme sayacı (kullanıcı adı bazında, localStorage) */
 const dnR=()=>{try{const o=JSON.parse(localStorage.getItem(DKEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
 const dnW=o=>{try{localStorage.setItem(DKEY,JSON.stringify(o))}catch(e){}};
@@ -5383,11 +5673,11 @@ const dnLeft=k=>{const e=dnR()[k];return e&&e.t&&e.t>Date.now()?e.t-Date.now():0
 function dnFail(k){const o=dnR(),now=Date.now();for(const x of Object.keys(o)){if(o[x].t&&o[x].t<=now&&!o[x].n)delete o[x]}let e=o[k]||{n:0,t:0};if((e.t&&e.t<=now)||(e.f&&now-e.f>900000))e={n:0,t:0};if(!e.n)e.f=now;e.n++;if(e.n>=5){e.t=now+300000;e.n=0}o[k]=e;if(Object.keys(o).length>60)delete o[Object.keys(o)[0]];dnW(o)}
 function dnClear(k){const o=dnR();if(k in o){delete o[k];dnW(o)}}
 /* oturum */
-function sesRead(){for(const st of ['localStorage','sessionStorage']){try{const raw=window[st].getItem(OKEY);if(!raw)continue;const o=JSON.parse(raw);if(o&&o.u&&o.exp>Date.now())return o;window[st].removeItem(OKEY)}catch(e){}}return null}
+function sesRead(){if(BULUT)return CL.ses();for(const st of ['localStorage','sessionStorage']){try{const raw=window[st].getItem(OKEY);if(!raw)continue;const o=JSON.parse(raw);if(o&&o.u&&o.exp>Date.now())return o;window[st].removeItem(OKEY)}catch(e){}}return null}
 function sesClear(){for(const st of ['localStorage','sessionStorage']){try{window[st].removeItem(OKEY)}catch(e){}}}
 function sesWrite(id,rem){sesClear();const o={u:id,exp:Date.now()+(rem?OGUN*864e5:864e5)};try{(rem?localStorage:sessionStorage).setItem(OKEY,JSON.stringify(o))}catch(e){}}
 function startApp(id){
-  {const u0=U(id);if(!u0||!authOK(u0)){sesClear();return showLogin()}if(u0.mustChange)return pwShow(id)}
+  {const u0=U(id);if(!u0||!authOK(u0)){sesClear();return showLogin()}if(BULUT?CL.mc(u0):u0.mustChange)return pwShow(id)}
   AUTH=true;S.me=id;TMP={};document.body.classList.remove('nologin');
   let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!h||h==='giris')h='ozet';
   const h0=h;h=guardRoute(h);if(h!==h0){try{location.replace('#'+h)}catch(e){}}
@@ -5400,7 +5690,7 @@ function showLogin(){
   const b=$('#lgB');if(b)b.disabled=false;const r=$('#lgR');if(r)r.checked=false;
   if(!narrow())setTimeout(()=>{const u=$('#lgU');if(u&&!AUTH)u.focus()},60)}
 const lgErr=m=>{$('#lgE').textContent=m};
-async function doLogin(){
+async function doLogin(){if(BULUT)return CL.login();
   const k=kadiN(val('lgU')),pw=val('lgP'),rem=$('#lgR').checked;
   if(!k||!pw)return lgErr('Kullanıcı adı ve şifreyi yaz');
   const lk=m=>'Çok deneme yaptın, '+Math.max(1,Math.ceil(m/60000))+' dk bekle';
@@ -5434,7 +5724,7 @@ function pwRule(p,u){
   if(!/\p{L}/u.test(p)||!/\d/.test(p))return 'Şifrede en az 1 harf ve 1 rakam olmalı';
   const k=kadiN(p);if(u&&u.kadi&&(k===u.kadi||k.includes(u.kadi)))return 'Şifre kullanıcı adınla aynı olamaz';
   return ''}
-async function pwSave(){
+async function pwSave(){if(BULUT)return CL.pwSave();
   const u=U(PWU);if(!u||!authOK(u)||!u.mustChange){sesClear();return showLogin()}
   const a=$('#pwA').value,b=$('#pwB').value;
   if(!a||!b)return pwErr('Yeni şifreyi iki kutuya da yaz');
@@ -5453,10 +5743,10 @@ $('#pwEye').addEventListener('click',()=>{const a=$('#pwA'),b=$('#pwB'),e=$('#pw
 /* Şifremi değiştir (giriş yapmış kullanıcı): ilk giriş ekranının pwRule/sha/newSalt/dnFail yardımcılarını kullanır. Ortak veritabanı gelene kadar bu cihazda geçerli. */
 ACT.pwcEye=()=>{const on=$('#pwcA').type==='password',e=$('#pwcEye');['pwcO','pwcA','pwcB'].forEach(i=>{const x=$('#'+i);if(x)x.type=on?'text':'password'});e.innerHTML=ico(on?'eyeoff':'eye',22);e.setAttribute('aria-pressed',on?'true':'false');e.setAttribute('aria-label',on?'Şifreleri gizle':'Şifreleri göster')};
 ACT.pwChg=()=>{const u=me();if(!u||!AUTH)return;
-  openM('Şifremi değiştir',`<form id="pwcf" novalidate autocomplete="off"><div class="lgfld"><label for="pwcO">Mevcut şifre</label><div class="lgpw"><input id="pwcO" name="current-password" type="password" autocomplete="current-password"><button type="button" id="pwcEye" class="lgeye" data-act="pwcEye" aria-label="Şifreleri göster" aria-pressed="false">${ico('eye',22)}</button></div></div><div class="lgfld"><label for="pwcA">Yeni şifre</label><input id="pwcA" name="new-password" type="password" autocomplete="new-password"></div><div class="lgfld"><label for="pwcB">Yeni şifre (tekrar)</label><input id="pwcB" name="new-password-2" type="password" autocomplete="new-password"></div><p class="lgn pwh">En az 8 karakter, en az 1 harf ve 1 rakam olsun. Kullanıcı adınla ya da eski şifrenle aynı olamaz.</p><p class="lgn pwh pwcn">Şifre değişikliği bu cihazda geçerlidir.</p><p id="pwcE" class="lge" role="alert" aria-live="polite"></p></form>`,
+  openM('Şifremi değiştir',`<form id="pwcf" novalidate autocomplete="off"><div class="lgfld"><label for="pwcO">Mevcut şifre</label><div class="lgpw"><input id="pwcO" name="current-password" type="password" autocomplete="current-password"><button type="button" id="pwcEye" class="lgeye" data-act="pwcEye" aria-label="Şifreleri göster" aria-pressed="false">${ico('eye',22)}</button></div></div><div class="lgfld"><label for="pwcA">Yeni şifre</label><input id="pwcA" name="new-password" type="password" autocomplete="new-password"></div><div class="lgfld"><label for="pwcB">Yeni şifre (tekrar)</label><input id="pwcB" name="new-password-2" type="password" autocomplete="new-password"></div><p class="lgn pwh">En az 8 karakter, en az 1 harf ve 1 rakam olsun. Kullanıcı adınla ya da eski şifrenle aynı olamaz.</p>${BULUT?'':'<p class="lgn pwh pwcn">Şifre değişikliği bu cihazda geçerlidir.</p>'}<p id="pwcE" class="lge" role="alert" aria-live="polite"></p></form>`,
     B('Vazgeç','closeM')+`<button type="button" class="btn pri" id="pwcS" data-act="pwcSave">Şifremi değiştir</button>`);
   if(!narrow())setTimeout(()=>{const x=$('#pwcO');if(x)x.focus()},60)};
-async function pwcSave(){
+async function pwcSave(){if(BULUT)return CL.pwcSave();
   const u=me();if(!u||!AUTH||!$('#pwcO'))return;const er=m=>{const e=$('#pwcE');if(e)e.textContent=m};
   const o=$('#pwcO').value,a=$('#pwcA').value,b=$('#pwcB').value,k=u.kadi;
   const lk=m=>'Çok deneme yaptın, '+Math.max(1,Math.ceil(m/60000))+' dk bekle';
@@ -5477,7 +5767,7 @@ ACT.pwcSave=()=>{pwcSave().catch(err=>{console.error(err);const e=$('#pwcE');if(
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.closest&&e.target.closest('#pwcf')){e.preventDefault();ACT.pwcSave()}});
 ACT.logout=()=>{
   if(AUTH){try{S.route='ozet';L('Çıkış yaptı','');save()}catch(e){}}
-  sesClear();AUTH=false;try{closeM();closeLb();zmPrintClose()}catch(e){}
+  if(BULUT)CL.cikis();sesClear();AUTH=false;try{closeM();closeLb();zmPrintClose()}catch(e){}
   const np=$('#npanel');if(np)np.hidden=true;$('#main').innerHTML='';$('#nav').innerHTML='';$('#bnav').innerHTML='';NAVS=[];TMP={};
   try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}
   $('#lgU').value='';showLogin()};
@@ -6041,9 +6331,30 @@ sonW('trOk',id=>{const x=S.mv.find(m=>m.id===id),p=P(x.u);return{baslik:'Teslim 
 sonW('satisSave',l=>{const n=PA().filter(x=>x.kat==='kantin'&&val('sa_'+x.id).trim()&&num(val('sa_'+x.id))>0).length;return{baslik:'Günlük satış kaydedildi',acik:LOC(l).ad+' · '+n+' ürün stoktan düştü.',kime:[],ikon:'receipt'}});
 sonW('depoSayimGo',l=>({baslik:'Sayım kaydedildi',acik:LOC(l).ad+' · farklar stoğa işlendi.',kime:[...usersR('satinalma'),...usersR('tesis')],ikon:'box'}));
 sonW('dcSave',()=>({baslik:'Depodan çıkış yapıldı',acik:LOC(DC.l).ad+' stoğundan düşüldü.',kime:[],ikon:'truck'}));
+/* ---- bulut: admin hesap işlemleri sunucu fonksiyonunda ---- */
+if(BULUT){
+  const gbPw0=ACT.gbPw;ACT.gbPw=()=>toast('Bulut modunda şifreyi sen belirleyemezsin, "Şifreyi sıfırla" ile geçici şifre üret',1);
+  ACT.gbReset=async id=>{if(!gbCan())return toast('Bu işlem için yetkin yok',1);const u=U(id);if(!u)return;if(id===S.me)return toast('Kendi şifreni Profil → Şifremi değiştir ile değiştir',1);if(!u.kadi)return toast('Önce kullanıcı adı belirle',1);
+    const p=await CL.sifirla(u);if(!p)return;L('[Admin] '+nm(id)+' için şifre sıfırlandı (geçici şifre, ilk girişte değiştirecek)','kisi-'+id);save();gbReopen(id);TMP.gbGen=p;const g=document.getElementById('gbGen'),v=document.getElementById('gbGv');if(g&&v){v.textContent=p;g.hidden=false}toast('Geçici şifre üretildi, kişiye ilet')};
+  const gbKadi0=ACT.gbKadi;ACT.gbKadi=async id=>{if(!gbCan())return toast('Bu işlem için yetkin yok',1);const u=U(id);if(!u)return;const k=kadiN(val('gbK'));
+    if(u.kadi&&u.kadi!==k)return toast('Bulut modunda kullanıcı adı değiştirilemez',1);if(u.kadi===k)return toast('Kullanıcı adı zaten bu');
+    if(!/^[a-z0-9.]{3,40}$/.test(k))return toast('Kullanıcı adı 3-40 karakter: a-z, rakam, nokta',1);if(S.users.some(x=>x.id!==id&&x.kadi===k))return toast('Bu kullanıcı adı başkasında var',1);
+    const r=await CL.hesap({kadi:k},!!u.pasif);if(!r)return;u.kadi=k;L('[Admin] '+nm(id)+' için hesap açıldı','kisi-'+id);save();gbReopen(id);
+    if(r.gecici){TMP.gbGen=r.gecici;const g=document.getElementById('gbGen'),v=document.getElementById('gbGv');if(g&&v){v.textContent=r.gecici;g.hidden=false}toast('Hesap açıldı, geçici şifreyi kişiye ilet')}else toast('Hesap zaten vardı, açık')};
+  const gbLock0=ACT.gbLock;ACT.gbLock=async id=>{if(!gbCan())return toast('Bu işlem için yetkin yok',1);const u=U(id);if(!u)return;if(id===S.me)return toast('Kendi hesabını kilitleyemezsin',1);
+    if(u.kadi&&!(await CL.hesap(u,!u.kilit||!!u.pasif)))return;gbLock0(id)};
+  const pkApply0=pkApply;pkApply=function(id,o,sc){const u0=U(id),was=u0?!!u0.pasif:null;pkApply0(id,o,sc);const u=U(id);if(u&&u.kadi&&was!==null&&!!u.pasif!==was)CL.hesap(u,!!u.pasif||!!u.kilit).then(r=>{if(!r)toast('Hesap durumu sunucuya yazılamadı, tekrar dene',1)})};
+  const gbBody0=gbBody;gbBody=function(u){const t=document.createElement('template');t.innerHTML=gbBody0(u);const r=t.content,self=u.id===S.me;
+    const k=r.getElementById('gbK');if(k&&u.kadi){k.setAttribute('readonly','');const kb=r.querySelector('[data-act=gbKadi]');if(kb)kb.remove();const w=k.closest('.wide'),hp=w&&w.querySelector('p');if(hp)hp.textContent='Kullanıcı adı giriş kimliğidir, değiştirilemez.'}
+    const sec=r.querySelector('.gbsec');if(sec){const h=sec.querySelector('h3');if(h)h.textContent='Şifre';const p=sec.querySelector('p');if(p)p.textContent=self?'Kendi şifreni Profil → Şifremi değiştir ile değiştir.':'Şifreyi sen belirleyemezsin. Sıfırlayınca geçici şifre üretilir, kişi ilk girişte kendi şifresini belirler.';
+      const f=sec.querySelector('.form');if(f)f.remove();const b1=sec.querySelector('[data-act=gbPw]');if(b1)b1.closest('.btns').remove()}
+    return t.innerHTML};
+  const rs0=ACT.admRsGo;ACT.admRsGo=()=>{rs0();CL.forceAll()};
+  ACT.resetAsk=()=>toast('Bulut modunda demo sıfırlama kapalı (herkesin verisini siler)',1);
+}
 /* ---- açılış ---- */
 authInit();
-{const s=sesRead(),u=s&&U(s.u);if(u&&authOK(u)){if(u.mustChange)pwShow(u.id);else startApp(u.id)}else{sesClear();showLogin()}}
+if(BULUT)CL.baslat();else{if(!window.__BULUT_YEREL)CL.serit('Çevrimdışı/yerel mod · değişiklikler sadece bu cihazda');else CL.serit('Yerel mod');{const s=sesRead(),u=s&&U(s.u);if(u&&authOK(u)){if(u.mustChange)pwShow(u.id);else startApp(u.id)}else{sesClear();showLogin()}}}
 
 
 }
