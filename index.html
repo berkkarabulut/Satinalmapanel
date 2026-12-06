@@ -1321,7 +1321,8 @@ main:has(.abtn.sat) .hgroup{overflow:visible}
 .pkh .pkno{position:absolute;top:12px;right:62px;display:none}
 .pkhm .chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.pkhm .pkno{display:inline-block;position:static;padding:2px 10px}
 .pkedit{all:unset;box-sizing:border-box;position:absolute;top:8px;right:8px;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--line);color:var(--brand);cursor:pointer;background:var(--card)}
-.pkact{display:none}
+.pkact{display:flex;margin:-2px 0 8px}.pkact [data-act=pkMy]{display:none}.pkact .btn{min-height:44px;flex:1}.pkpw{display:none}
+@media(min-width:821px){.pkact{display:none}.pkpw{display:inline-flex;position:absolute;top:8px;right:60px;min-height:44px;align-items:center}.pkh .pkhm{padding-right:210px}}
 .pktabs.seg{display:grid!important;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;overflow:visible!important;padding:0!important;-webkit-mask-image:none!important;mask-image:none!important}
 .pktabs button{flex:none;min-width:0;padding:0 2px;font-size:13px;min-height:44px;justify-content:center}
 .pkh+.pktabs,.pkh+.btns+.pktabs{margin-top:2px}
@@ -2397,16 +2398,15 @@ VR.ozet=T=>{
   let stat='';if(mgr){const open=reqBase().filter(r=>!CLOSED.includes(r.d)).length,cr=critical().length,fk=S.invs.filter(i=>i.durum==='fark'||i.durum==='eslesmedi').length,al=canSee('rapor')?kantinLoss(KANTINS()).tl:0;
     const kzAy=saveData().filter(x=>x.t.slice(0,7)===TODAY.slice(0,7)).reduce((s,x)=>s+x.kz,0);const tdl=canSee('satin-teslim')?reqBase().filter(r=>r.d==='teslim').length:null;const KP=[['satin',open,'Açık talep',0],canSee('kazanc')?['kazanc',tl(kzAy),'Bu ay kazanç',0,!kzAy]:null,['stok',cr,'Kritik stok',cr],canSee('rapor')?['rapor',tl(al),'Kantin kaybı',al>0,!al]:null,canSee('fatura')?['fatura',fk,'Fatura farkı',fk]:null,tdl==null?null:['satin-teslim',tdl,'Teslimatta',0,0,1]].filter(Boolean);const k6=KP.length===6||KP.length===3;stat=`<section class="card side"><h2 class="sh2">Genel durum</h2><div class="mini ${k6?'kst':'kzm'}">${KP.map(x=>`<button type="button" class="mstat${x[5]?' mob':''}${x[3]?' hot':''}${x[4]||x[1]===0?' zero':''}" data-act="go" data-id="${x[0]}"><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div></section>`}
   return(kan?`<div class="kbtns"><button type="button" class="kbtn main" data-act="irGo" data-id="sip">${ico('truck',26)}<span>Mal geldi</span></button><button type="button" class="kbtn sec" data-act="go" data-id="satis">${ico('receipt',22)}<span>Günlük satış</span></button></div>`:'')+`<div class="hello"><h1>${sel}, ${esc(me().ad)}</h1><span class="mob hmeta">${trD(TODAY)}</span><span class="mob hcnt${T.length?'':' z'}">${T.length?T.length+' iş bekliyor':'Bekleyen iş yok'}</span><p class="dsk">${trD(TODAY)} · ${T.length?`Senden beklenen <b>${T.length} iş</b> var.`:'Bugün senden beklenen iş yok.'}</p></div>`+
-  
-  bekCard()+
-  (Q.length?`<div class="qgrid" aria-label="Hızlı işlemler">${Q.join('')}</div>`:'')+pkBdCard()+zmHomeCard()+depoCritCard()+(ymH?`<div class="dsk">${ymH}</div>`:'')+(pwaH?`<div class="dsk">${pwaH}</div>`:'')+
+  (pwaH||'')+bekCard()+
+  (Q.length?`<div class="qgrid" aria-label="Hızlı işlemler">${Q.join('')}</div>`:'')+pkBdCard()+zmHomeCard()+depoCritCard()+(ymH?`<div class="dsk">${ymH}</div>`:'')+
   `<div class="homegrid"><div class="hmainc">`+
   (groups.length?groups.map(({g,items})=>{const hot=g[0]==='onay'&&any('satinalma','tesis');const open=hgOpen(g[0]);const show=hg[g[0]+'_all']?items:items.slice(0,3);return`<section class="card hgroup${hot?' hot':''}"><button type="button" class="hgh" data-act="hgT" data-id="${g[0]}" aria-expanded="${open}"><span class="hgi">${ico(g[2],18)}</span><span class="hgt">${g[1]}</span><span class="cnt">${items.length}</span>${ico('chev',18)}</button>${open?`<div class="hgl">${show.map(hrow).join('')}${items.length>3&&!hg[g[0]+'_all']?`<button type="button" class="hmore" data-act="hgAll" data-id="${g[0]}">${items.length-3} tane daha göster</button>`:''}</div>`:''}</section>`}).join(''):`<section class="card empty">${ico('check',28)}<b>Hepsi tamam.</b><span>Şu an senden beklenen bir iş yok.</span></section>`)+(ymH?`<div class="mob">${ymH}</div>`:'')+
   `</div><div class="hside">`+stat+
   (mine.length?`<section class="card side"><h2 class="sh2">Açtığım talepler</h2>${mine.map((r,i)=>`<button type="button" class="srow${i>2?' dsk':''}" data-act="go" data-id="${esc(r.id)}"><b>${esc(r.id)}</b><small>Sırada: ${esc(nextTxt(r))}</small></button>`).join('')}${canSee('satin')?'<button type="button" class="mob srall" data-act="go" data-id="satin">Tümü ›</button>':''}</section>`:'')+
   (on.length?`<section class="card side mob izs"><h2 class="sh2">Bugün izinli <span class="cnt">${on.length}</span></h2><div class="izc">${on.map(l=>{const q=U(l.u);return`<span class="izch">${esc(shortNm(q))} <small>${esc(q.birim)}</small></span>`}).join('')}</div></section>`:'')+
   `<section class="card side dsk"><h2 class="sh2">Bugün izinli <span class="cnt">${on.length}</span></h2>${on.length?on.map(l=>`<div class="srow" style="cursor:default"><b>${esc(nm(l.u))}</b><small>${esc(U(l.u).birim)} · ${esc(l.tur)} · ${trD(l.b)}'e kadar</small></div>`).join(''):emptyS('cal','Bugün izinli kimse yok','','','flat')}</section>`+
-  `</div></div>`+(pwaH?`<div class="mob">${pwaH}</div>`:'');
+  `</div></div>`;
 };
 const kpiStrip=(u,hk,us)=>`<div class="kpis kst4"><div class="kpi"><b>${kidem(u)} yıl</b><span>Kıdem</span><small>${trD(u.giris)}</small></div><div class="kpi"><b>${hk}</b><span><span class="dsk">Yıllık izin hakkı</span><span class="mob">Hak</span></span></div><div class="kpi"><b>${us}</b><span>Kullanılan</span></div><div class="kpi${hk-us<=0?' hot':''}${hk-us===0?' kz':''}"><b>${hk-us}</b><span>Kalan</span></div></div>`;
 const lvFormM=h=>`<div class="form f2"><div class="wide"><label for="lvT">Tür</label><select id="lvT">${LVT.map(x=>opt(x,x)).join('')}</select></div><div><label for="lvA">Başlangıç</label><input type="date" id="lvA" value="${TODAY}"></div><div><label for="lvB">Bitiş</label><input type="date" id="lvB" value="${TODAY}"></div><div class="wide"><p class="small muted" id="lvG" style="margin:0">= ${workdays(TODAY,TODAY)} iş günü</p></div><div class="wide"><label for="lvN">Açıklama</label><input id="lvN" placeholder="İsteğe bağlı"></div></div>${h===0?'<div class="callout">1 yılı doldurmadığın için yıllık izin hakkın henüz yok; mazeret veya ücretsiz izin seçebilirsin.</div>':''}`;
@@ -2704,11 +2704,11 @@ VR.ayar=()=>{const dark=document.documentElement.dataset.ari==='dark';const u=me
   `<div class="dsk">`+
   `<section class="card"><h2 class="sh">Görünüm</h2><p class="muted" style="margin:6px 0 12px">Şu an ${dark?'koyu':'açık'} tema kullanılıyor.</p>${B(dark?'Açık temaya geç':'Koyu temaya geç','thm')}</section>`+
   `<section class="card"><h2 class="sh">Bildirimler</h2><p class="muted" style="margin:6px 0 12px">${un?`Okumadığın <b>${un}</b> bildirim var.`:'Okumadığın bildirim yok.'} Canlıda her bildirim e-postana da gider.<br>Zildeki sayı bildirimlerin, alt çubuktaki Ana sayfa sayısı senden bekleyen işlerin sayısıdır.</p><div class="btns">${B('Bildirimlerimi aç','bell')}${un?B('Hepsini okundu say','nAll'):''}</div></section>`+
-  `<section class="card"><h2 class="sh">Kendi bilgilerim</h2><dl class="facts" style="margin:8px 0 12px">${fact('Ad soyad',esc(nm(S.me)))}${fact('Birim',esc(u.birim))}${fact('Görev',esc(u.unvan))}${fact('Dahili',u.dah?esc(u.dah):'—')}${fact('E-posta',u.eposta?esc(u.eposta):'—')}</dl><div class="btns">${B('Kartımı aç','go','kisi-'+S.me)}${B('Cep, adres ve acil kişilerimi güncelle','pkMy',S.me,'pri')}</div></section>`+
+  `<section class="card"><h2 class="sh">Kendi bilgilerim</h2><dl class="facts" style="margin:8px 0 12px">${fact('Ad soyad',esc(nm(S.me)))}${fact('Birim',esc(u.birim))}${fact('Görev',esc(u.unvan))}${fact('Dahili',u.dah?esc(u.dah):'—')}${fact('E-posta',u.eposta?esc(u.eposta):'—')}</dl><div class="btns">${B('Kartımı aç','go','kisi-'+S.me)}${B('Cep, adres ve acil kişilerimi güncelle','pkMy',S.me,'pri')}${B('Şifremi değiştir','pwChg','')}</div></section>`+
   (admOK()?`<section class="card"><h2 class="sh">Yönetim</h2><p class="muted" style="margin:6px 0 12px">Kullanıcılar, ürün kataloğu, onay limiti, yedek ve diğer sistem ayarları Admin panelinde.</p>${B('Admin paneline git','go','admin')}</section>`:'')+`</div><div class="mob">${(()=>{const ch=(t,sub,act,id,cls)=>`<button type="button" class="arow${cls?' '+cls:''}" data-act="${act}" data-id="${esc(id||'')}"><span><b>${esc(t)}</b>${sub?`<small>${esc(sub)}</small>`:''}</span>${ico('back',14)}</button>`;
     return `<h2 class="agh">Görünüm</h2><div class="aseg" role="group" aria-label="Tema"><button type="button" data-act="thmSet" data-id="dark" aria-pressed="${dark}">Koyu</button><button type="button" data-act="thmSet" data-id="light" aria-pressed="${!dark}">Açık</button></div>`+
     `<h2 class="agh">Bildirimler</h2><div class="agl">${ch('Bildirimlerimi aç',un?un+' okunmamış':'Okunmamış yok','bell','')}${un?ch('Hepsini okundu say','','nAll',''):''}</div><p class="ags">Zildeki sayı bildirimlerin, alt çubuktaki Ana sayfa sayısı senden bekleyen işlerin sayısıdır.</p>`+
-    `<h2 class="agh">Hesabım</h2><div class="agl"><div class="arow me"><span class="pkav">${esc(ini(u))}</span><span><b>${esc(nm(S.me))}</b><small>${esc(u.unvan)} · ${esc(u.birim)}</small></span></div>${ch('Kartımı aç','','go','kisi-'+S.me)}${ch('Cep, adres ve acil kişilerimi güncelle','','pkMy',S.me)}</div>`+
+    `<h2 class="agh">Hesabım</h2><div class="agl"><div class="arow me"><span class="pkav">${esc(ini(u))}</span><span><b>${esc(nm(S.me))}</b><small>${esc(u.unvan)} · ${esc(u.birim)}</small></span></div>${ch('Kartımı aç','','go','kisi-'+S.me)}${ch('Cep, adres ve acil kişilerimi güncelle','','pkMy',S.me)}${ch('Şifremi değiştir','Bu cihazda geçerli','pwChg','')}</div>`+
     (pwaInstalled()?'':`<h2 class="agh">Uygulama</h2><div class="agl">${ch('Ana ekrana ekle','Panel telefonda uygulama gibi açılır','pwaAdd','')}</div>`)+
     (admOK()?`<h2 class="agh">Yönetim</h2><div class="agl">${ch('Admin paneli','Kullanıcılar, katalog, onay limiti, yedek','go','admin')}</div>`:'')+
     `<div class="agl" style="margin-top:16px">${ch('Çıkış yap','','logout','','dng')}</div>`})()}</div>`};
@@ -3906,8 +3906,8 @@ function pkPage(u){
   const tabs=[['genel','Genel'],['iletisim','İletişim']];if(sens)tabs.push(['acil','Acil']);if(zmTabOk(u))tabs.push(['zimmet','Zimmet']);if(info)tabs.push(['izin','İzin']);
   const pt=ui().pkTab;const cur=pt&&pt.u===u.id&&tabs.some(t=>t[0]===pt.t)?pt.t:'genel';
   const fact=(a,b,w)=>{const emp=b===''||b==='—';return`<div class="kvc${w?' wide':''}${emp?' emp':''}"><dt>${esc(a)}</dt><dd>${b}</dd></div>`};const dash=v=>v?esc(v):'—';
-  let h=backBar(pkAll()?'Personel':'Sabit no')+`<div class="card pkh"><span class="pkav big">${esc(ini(u))}</span><div class="pkhm"><h1>${esc(u.ad+' '+u.soyad)}</h1><p>${bUn(u)}</p><div class="chips"><span class="pkno">No ${u.no||'—'}</span>${u.pasif?chip('Pasif'):''}${u.off?chip('Sisteme girmiyor','wait'):''}</div></div>${u.id===S.me?`<button type="button" class="pkedit" data-act="pkMy" data-id="${esc(u.id)}" aria-label="Bilgilerimi güncelle"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>`:''}</div>`;
-  if(u.id===S.me)h+=`<div class="btns pkact">${B('Bilgilerimi güncelle','pkMy',u.id,'pri')}</div>`;
+  let h=backBar(pkAll()?'Personel':'Sabit no')+`<div class="card pkh"><span class="pkav big">${esc(ini(u))}</span><div class="pkhm"><h1>${esc(u.ad+' '+u.soyad)}</h1><p>${bUn(u)}</p><div class="chips"><span class="pkno">No ${u.no||'—'}</span>${u.pasif?chip('Pasif'):''}${u.off?chip('Sisteme girmiyor','wait'):''}</div></div>${u.id===S.me?`<button type="button" class="pkedit" data-act="pkMy" data-id="${esc(u.id)}" aria-label="Bilgilerimi güncelle"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" class="btn sm pkpw" data-act="pwChg" data-id="">Şifremi değiştir</button>`:''}</div>`;
+  if(u.id===S.me)h+=`<div class="btns pkact">${B('Bilgilerimi güncelle','pkMy',u.id,'pri')}${B('Şifremi değiştir','pwChg','')}</div>`;
   h+=`<div class="seg pktabs" role="tablist">${tabs.map(t=>`<button type="button" role="tab" data-act="pkTab" data-id="${u.id}|${t[0]}" aria-pressed="${cur===t[0]}">${t[1]}</button>`).join('')}</div>`;
   let b='';
   if(cur==='genel'){
@@ -5450,6 +5450,31 @@ async function pwSave(){
 $('#pwf').addEventListener('submit',e=>{e.preventDefault();pwSave().catch(err=>{console.error(err);pwErr('Bir sorun oldu, tekrar dene');$('#pwS').disabled=false})});
 $('#pwOut').addEventListener('click',()=>ACT.logout());
 $('#pwEye').addEventListener('click',()=>{const a=$('#pwA'),b=$('#pwB'),e=$('#pwEye'),on=a.type==='password';a.type=b.type=on?'text':'password';e.innerHTML=ico(on?'eyeoff':'eye',22);e.setAttribute('aria-pressed',on?'true':'false');e.setAttribute('aria-label',on?'Şifreyi gizle':'Şifreyi göster');a.focus()});
+/* Şifremi değiştir (giriş yapmış kullanıcı): ilk giriş ekranının pwRule/sha/newSalt/dnFail yardımcılarını kullanır. Ortak veritabanı gelene kadar bu cihazda geçerli. */
+ACT.pwcEye=()=>{const on=$('#pwcA').type==='password',e=$('#pwcEye');['pwcO','pwcA','pwcB'].forEach(i=>{const x=$('#'+i);if(x)x.type=on?'text':'password'});e.innerHTML=ico(on?'eyeoff':'eye',22);e.setAttribute('aria-pressed',on?'true':'false');e.setAttribute('aria-label',on?'Şifreleri gizle':'Şifreleri göster')};
+ACT.pwChg=()=>{const u=me();if(!u||!AUTH)return;
+  openM('Şifremi değiştir',`<form id="pwcf" novalidate autocomplete="off"><div class="lgfld"><label for="pwcO">Mevcut şifre</label><div class="lgpw"><input id="pwcO" name="current-password" type="password" autocomplete="current-password"><button type="button" id="pwcEye" class="lgeye" data-act="pwcEye" aria-label="Şifreleri göster" aria-pressed="false">${ico('eye',22)}</button></div></div><div class="lgfld"><label for="pwcA">Yeni şifre</label><input id="pwcA" name="new-password" type="password" autocomplete="new-password"></div><div class="lgfld"><label for="pwcB">Yeni şifre (tekrar)</label><input id="pwcB" name="new-password-2" type="password" autocomplete="new-password"></div><p class="lgn pwh">En az 8 karakter, en az 1 harf ve 1 rakam olsun. Kullanıcı adınla ya da eski şifrenle aynı olamaz.</p><p class="lgn pwh pwcn">Şifre değişikliği bu cihazda geçerlidir.</p><p id="pwcE" class="lge" role="alert" aria-live="polite"></p></form>`,
+    B('Vazgeç','closeM')+`<button type="button" class="btn pri" id="pwcS" data-act="pwcSave">Şifremi değiştir</button>`);
+  if(!narrow())setTimeout(()=>{const x=$('#pwcO');if(x)x.focus()},60)};
+async function pwcSave(){
+  const u=me();if(!u||!AUTH||!$('#pwcO'))return;const er=m=>{const e=$('#pwcE');if(e)e.textContent=m};
+  const o=$('#pwcO').value,a=$('#pwcA').value,b=$('#pwcB').value,k=u.kadi;
+  const lk=m=>'Çok deneme yaptın, '+Math.max(1,Math.ceil(m/60000))+' dk bekle';
+  let left=dnLeft(k);if(left)return er(lk(left));
+  if(!o||!a||!b)return er('Üç kutuyu da doldur');
+  const btn=$('#pwcS');btn.disabled=true;
+  try{
+    if(await sha((u.salt||'0')+o)!==u.hash){dnFail(k);left=dnLeft(k);return er(left?lk(left):'Mevcut şifre yanlış')}
+    dnClear(k);
+    const m=pwRule(a,u);if(m)return er(m);
+    if(a!==b)return er('İki şifre aynı değil');
+    if(a===o)return er('Yeni şifre eskisiyle aynı olamaz');
+    const salt=newSalt(),h=await sha(salt+a);
+    u.salt=salt;u.hash=h;u.mustChange=false;u.sifT=stamp();L('Şifresini değiştirdi','');save();
+    MDIRTY=false;sonuc({baslik:'Şifren değişti',acik:'Bir sonraki girişte yeni şifreni kullan. Bu değişiklik bu cihazda geçerlidir.',ikon:'check',kime:[],btn:'Tamam'})
+  }finally{const b2=$('#pwcS');if(b2)b2.disabled=false}}
+ACT.pwcSave=()=>{pwcSave().catch(err=>{console.error(err);const e=$('#pwcE');if(e)e.textContent='Bir sorun oldu, tekrar dene';const b=$('#pwcS');if(b)b.disabled=false})};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.closest&&e.target.closest('#pwcf')){e.preventDefault();ACT.pwcSave()}});
 ACT.logout=()=>{
   if(AUTH){try{S.route='ozet';L('Çıkış yaptı','');save()}catch(e){}}
   sesClear();AUTH=false;try{closeM();closeLb();zmPrintClose()}catch(e){}
@@ -5596,7 +5621,7 @@ const snapR=r=>{UNDO={id:r.id,snap:JSON.stringify(r)}};
 const nextReqs=exc=>S.reqs.filter(x=>x.id!==exc&&canAct(x)&&!CLOSED.includes(x.d));
 function sonuc(o){const r=o.r;const nx=r?nextReqs(r.id):[];const ad=[...new Set((o.kime||[]).filter(i=>i&&i!==S.me&&U(i)&&!U(i).off))].map(nm);
   const tt=$('#toast');if(tt)tt.hidden=true;const m=$('#modal');m.classList.remove('sheet','sebep','wiz');m.classList.add('sonuc');
-  m.innerHTML=`<div class="mbg" data-act="closeM"></div><div class="mbox snx" role="dialog" aria-modal="true" aria-label="${esc(o.baslik)}"><div class="mb"><div class="sno"><span class="snh">${ico(o.ikon||'check',28)}</span><h3>${esc(o.baslik)}</h3>${o.acik?`<p>${esc(o.acik)}</p>`:''}<p class="snb">${ico('bell',16)} ${ad.length?'Bildirim gitti: '+esc(ad.join(', '))+'.':'Bildirim gidecek kimse yok.'}</p></div></div><div class="mf">${o.geri&&UNDO&&r&&UNDO.id===r.id?B('Geri al','sonGeri','','sm'):''}${B(nx.length?'Tamam':'Listeye dön','closeM','')}${nx.length?B('Sıradaki ('+nx.length+')','sonNext',r.id,'pri'):''}</div></div>`;m.hidden=false}
+  m.innerHTML=`<div class="mbg" data-act="closeM"></div><div class="mbox snx" role="dialog" aria-modal="true" aria-label="${esc(o.baslik)}"><div class="mb"><div class="sno"><span class="snh">${ico(o.ikon||'check',28)}</span><h3>${esc(o.baslik)}</h3>${o.acik?`<p>${esc(o.acik)}</p>`:''}<p class="snb">${ico('bell',16)} ${ad.length?'Bildirim gitti: '+esc(ad.join(', '))+'.':'Bildirim gidecek kimse yok.'}</p></div></div><div class="mf">${o.geri&&UNDO&&r&&UNDO.id===r.id?B('Geri al','sonGeri','','sm'):''}${B(o.btn||(nx.length?'Tamam':'Listeye dön'),'closeM','')}${nx.length?B('Sıradaki ('+nx.length+')','sonNext',r.id,'pri'):''}</div></div>`;m.hidden=false}
 ACT.sonGeri=()=>{if(!UNDO)return;const i=S.reqs.findIndex(x=>x.id===UNDO.id);if(i<0)return;S.reqs[i]=JSON.parse(UNDO.snap);L('İşlemi geri aldı',UNDO.id);notify([S.reqs[i].by,S.reqs[i].adina],S.reqs[i].id+': son işlem geri alındı',S.reqs[i].id);UNDO=null;save();closeM();render();toast('Geri alındı')};
 ACT.sonNext=id=>{const n=nextReqs(id)[0];closeM();if(!n)return;ui().saSel=n.id;if(wide()&&/^SAT-/.test(S.route)===false)render();else go(n.id)};
 /* ---- belge no / küçük yardımcılar ---- */
