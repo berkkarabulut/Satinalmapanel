@@ -721,7 +721,19 @@ body.zprn .zsheet{box-shadow:none;border-radius:0;max-width:none;margin:0;paddin
 .admra{display:flex;flex-wrap:wrap;gap:8px}
 .admchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 @media(min-width:821px){.admr{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 16px}.admra{justify-content:flex-end}}
-.admmx table{border-collapse:collapse;font-size:14px;min-width:720px;width:100%}.admmx th,.admmx td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center}.admmx thead th{font-size:12px;font-weight:600;vertical-align:bottom;color:var(--mute);min-width:64px}.admmx tbody th{text-align:left;font-weight:500;position:sticky;left:0;background:var(--card);box-shadow:1px 0 0 var(--line);min-width:128px}.admmx thead th:first-child{text-align:left;position:sticky;left:0;background:var(--card);z-index:1}.admmx tr.mg th{background:var(--panel);text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);position:static;box-shadow:none}.admmx td.y{color:var(--okink);font-weight:700}.admmx td.n{color:var(--mute);opacity:.5}
+.amx{margin:0}.amxc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.amxchip{font:inherit;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 6px 5px 12px;min-height:34px;cursor:pointer}.amxchip i{font-style:normal;font-size:11px;font-weight:700;min-width:22px;text-align:center;padding:1px 6px;border-radius:99px;background:var(--panel);color:var(--mute)}.amxchip:hover{border-color:var(--honey)}.amxchip[aria-pressed=true]{background:var(--gold);color:#2a2720;border-color:transparent}.amxchip[aria-pressed=true] i{background:rgb(42 39 32/.14);color:#2a2720}
+.amxs{overflow:auto;max-height:min(52vh,460px);border:1px solid var(--line);border-radius:12px;background:var(--card)}.amxt{border-collapse:separate;border-spacing:0;table-layout:fixed;width:100%;font-size:14px}.amxt col.c0{width:200px}
+.amxt th,.amxt td{padding:0;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle;height:38px;background:var(--card)}
+.amxt thead th{position:sticky;top:0;z-index:3;background:var(--panel);height:auto;padding:8px 2px;font-size:11.5px;font-weight:600;line-height:1.2;color:var(--ink);vertical-align:bottom;border-bottom:2px solid var(--line)}.amxt thead th span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;hyphens:none;word-break:normal;overflow-wrap:normal}.amxt thead th:first-child{left:0;z-index:5;text-align:left;padding-left:14px}
+.amxt tbody th.sc{position:sticky;left:0;z-index:2;text-align:left;font-weight:500;padding:0 10px 0 14px;box-shadow:1px 0 0 var(--line);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.amxt tr.mg th{height:30px;background:var(--panel);text-align:left;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--brand);border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-left:4px solid var(--honey)}.amxt tr.mg th span{position:sticky;left:12px}
+.amxt tr.z1 th.sc,.amxt tr.z1 td{background:var(--ld2)}.amxt tbody tr.mxr:hover th.sc,.amxt tbody tr.mxr:hover td{background:var(--brand2)}
+.amxt thead th.hl{background:var(--honeysoft)}.amxt td.hl{background:var(--brand2)}.amxt tr.z1 td.hl{background:var(--honeysoft)}.amxt tbody tr.mxr:hover td.hl{background:var(--honeysoft)}
+.mxk{display:grid;place-items:center;width:22px;height:22px;margin:0 auto;border-radius:50%}.mxk.y{background:var(--okink);color:var(--okbg)}.mxk.n::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--mute);opacity:.35}
+.mxM{display:none}.mxD{display:block}
+.mxM .amxsel{display:block;width:100%;min-height:48px;font-size:16px;margin:2px 0 8px}.mxM .amxsum{font-size:13px;color:var(--mute);margin:0 0 8px}.mxM .amxl{max-height:min(46vh,380px);overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}.mxM .amxg h4{margin:0;padding:7px 14px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--brand);background:var(--panel);border-left:4px solid var(--honey);border-bottom:1px solid var(--line)}.mxM .amxg ul{list-style:none;margin:0;padding:0}.mxM .amxg li{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px;border-bottom:1px solid var(--line);font-size:15px}.mxM .amxg li .mxk{flex:none;margin:0}.mxM .amxg li.no{color:var(--mute)}
+.mxM .amxno{margin-top:8px}.mxM .amxno>summary{padding:0 14px 0 2px;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;font-weight:600;color:var(--mute)}.mxM .amxno .amxl{opacity:.85}
+@media(max-width:899px){.mxD{display:none}.mxM{display:block}}
 .admol{margin:0;padding-left:22px;display:grid;gap:6px}
 .admsr{max-width:none;width:100%}
 /* depo stoğu + yemek menüsü */
@@ -786,7 +798,7 @@ h1,.hello h1,.dhl h1,.pkhm h1{font-size:var(--fs-h1)}
 .card>h3,h2.sh,.sh2,.zh3,.admh h2,.kkgh,.mh h3,h3.sub,.gbsec h3,.card h3{font-size:var(--fs-h2);font-weight:600}
 .head p{font-size:15px;line-height:1.45;max-width:62ch}
 /* yazı tabanı 13px (12px yalnız rozet sayısı) */
-.nrow small,.npf,#nav .ng,#nav .me span,.hmain small,.srow small,.mstat span,.pipe button span,.rmain small,.rst small,.ramt small,.stepper li,.oline label,.oline small,.odoc label,.kkhd,.mlbest,.offer.best::after,.admmx thead th,.admmx tr.mg th,.ymm b,.ymsa,.fmeta,.mlf,.mlin i,.zrs,.pkside small{font-size:13px}
+.nrow small,.npf,#nav .ng,#nav .me span,.hmain small,.srow small,.mstat span,.pipe button span,.rmain small,.rst small,.ramt small,.stepper li,.oline label,.oline small,.odoc label,.kkhd,.mlbest,.offer.best::after,.ymm b,.ymsa,.fmeta,.mlf,.mlin i,.zrs,.pkside small{font-size:13px}
 th,.zt th{font-size:13px;text-transform:none;letter-spacing:0}
 #bnav button,#bnav button span{font-size:13px}
 @media screen{.zdr small,.zper small,.zsg small,.zsd,.zft,.zsheet .zt th,.ymp,.ymp th,.ympn,.ympm b,.zsheet.nr .ymp td::before{font-size:13px}.ympd{font-size:15px}}
@@ -4722,9 +4734,25 @@ function admRoleMatrix(){
   const me0=S.me;S.users.push(fake);const cells={};
   try{roles.forEach(r=>{fake.roller=r==='personel'?['personel']:['personel',r];S.me=fake.id;cells[r]=views.map(v=>{try{return!!v[4]()}catch(e){return false}})})}finally{S.me=me0;const i=S.users.indexOf(fake);if(i>=0)S.users.splice(i,1)}
   return{roles,views,cells}}
-function admMatrixHtml(){const m=admRoleMatrix();let g0='';
-  const rows=m.views.map((v,i)=>{let o='';if(v[3]!==g0){g0=v[3];o=`<tr class="mg"><th colspan="${m.roles.length+1}" scope="colgroup">${esc(g0||'Genel')}</th></tr>`}return o+`<tr><th scope="row">${esc(v[1])}</th>${m.roles.map(r=>`<td class="${m.cells[r][i]?'y':'n'}" aria-label="${m.cells[r][i]?'Görür':'Görmez'}">${m.cells[r][i]?'✓':'–'}</td>`).join('')}</tr>`}).join('');
-  return`<div class="scroll admmx"><table><thead><tr><th scope="col">Ekran</th>${m.roles.map(r=>`<th scope="col"><span>${esc(ROL[r])}</span></th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div><p class="muted small" style="margin:10px 0 0">Bir kişi birden fazla role sahipse hepsinin ekranlarını görür. Zimmetlerim ekranını zimmet yöneticisi (yönetici, İK) olmayanlar görür. Admin paneli sadece Yönetici rolündedir. Bu tablo bilgi içindir, buradan değişiklik yapılmaz.</p>`}
+const admRolSh=r=>String(ROL[r]||r).replace(/\s*\(.*?\)/,'');
+function admMxInner(){const m=admRoleMatrix();const o=ui();const hl=m.roles.includes(o.mxHl)?o.mxHl:'';const sel=m.roles.includes(o.mxSel)?o.mxSel:'personel';
+  const cnt=r=>m.cells[r].filter(Boolean).length,tot=m.views.length;
+  const chips=m.roles.map(r=>`<button type="button" class="amxchip" data-act="admMxHl" data-id="${esc(r)}" aria-pressed="${hl===r}" title="${esc(ROL[r])} · ${cnt(r)} ekran görür">${esc(admRolSh(r))}<i>${cnt(r)}</i></button>`).join('');
+  let g0=null,z=0;
+  const rows=m.views.map((v,i)=>{let h='';const g=v[3]||'Genel';if(g!==g0){g0=g;z=0;h=`<tr class="mg"><th colspan="${m.roles.length+1}" scope="colgroup"><span>${esc(g)}</span></th></tr>`}
+    const t=m.roles.map(r=>{const y=m.cells[r][i];return`<td class="${r===hl?'hl':''}" aria-label="${y?'Görür':'Görmez'}"><span class="mxk ${y?'y':'n'}">${y?ico('check',14):''}</span></td>`}).join('');
+    return h+`<tr class="mxr${(z++)%2?' z1':''}"><th scope="row" class="sc" title="${esc(v[1])}">${esc(v[1])}</th>${t}</tr>`}).join('');
+  const head=m.roles.map(r=>`<th scope="col" class="${r===hl?'hl':''}" title="${esc(ROL[r])}"><span>${esc(admRolSh(r))}</span></th>`).join('');
+  const grp=(yes)=>{const mp=new Map();m.views.forEach((v,i)=>{if(!!m.cells[sel][i]!==yes)return;const g=v[3]||'Genel';if(!mp.has(g))mp.set(g,[]);mp.get(g).push(v[1])});
+    return[...mp].map(([g,a])=>`<div class="amxg"><h4>${esc(g)}</h4><ul>${a.map(n=>`<li class="${yes?'yes':'no'}"><span class="mxk ${yes?'y':'n'}">${yes?ico('check',14):''}</span><span>${esc(n)}</span></li>`).join('')}</ul></div>`).join('')};
+  const c=cnt(sel),no=tot-c;
+  return`<div class="mxD"><div class="amxc" role="group" aria-label="Rol vurgula">${chips}</div><div class="amxs"><table class="amxt"><colgroup><col class="c0">${m.roles.map(()=>'<col>').join('')}</colgroup><thead><tr><th scope="col">Ekran</th>${head}</tr></thead><tbody>${rows}</tbody></table></div></div>`+
+  `<div class="mxM"><label for="amxSel">Rol seç</label><select id="amxSel" class="amxsel" data-chg="admMxSel">${m.roles.map(r=>`<option value="${esc(r)}"${r===sel?' selected':''}>${esc(ROL[r])}</option>`).join('')}</select><p class="amxsum">${c} ekran görür${no?' · '+no+' ekran görmez':''}</p>${c?`<div class="amxl">${grp(true)}</div>`:'<p class="muted small">Bu rol hiçbir ekranı görmez.</p>'}${no?`<details class="amxno"${o.mxNo?' open':''}><summary>Görmediği ekranlar (${no})</summary><div class="amxl">${grp(false)}</div></details>`:''}</div>`}
+function admMatrixHtml(){return`<div class="amx" data-amx>${admMxInner()}</div><p class="muted small" style="margin:10px 0 0">Bir kişi birden fazla role sahipse hepsinin ekranlarını görür. Zimmetlerim ekranını zimmet yöneticisi (yönetici, İK) olmayanlar görür. Admin paneli sadece Yönetici rolündedir. Bu tablo bilgi içindir, buradan değişiklik yapılmaz.</p>`}
+function admMxRefresh(){const w=document.querySelector('[data-amx]');if(!w)return;const sc=w.querySelector('.amxs'),l=w.querySelector('.mxM .amxl'),x=sc?[sc.scrollLeft,sc.scrollTop]:[0,0],y=l?l.scrollTop:0;w.innerHTML=admMxInner();const n=w.querySelector('.amxs');if(n){n.scrollLeft=x[0];n.scrollTop=x[1]}}
+ACT.admMxHl=r=>{const o=ui();o.mxHl=o.mxHl===r?'':r;save();admMxRefresh()};
+document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.dataset.chg==='admMxSel'){ui().mxSel=el.value;save();admMxRefresh()}});
+document.addEventListener('toggle',e=>{const el=e.target;if(el&&el.classList&&el.classList.contains('amxno')){ui().mxNo=el.open;save()}},true);
 function admUsers(){
   const o=admA();const st=o.uSt||'aktif',q=trFold(o.uQ||'');const pm=pkMgr()&&admOK();
   const cnt=k=>S.users.filter(u=>k==='hepsi'||(k==='pasif'?u.pasif:!u.pasif)).length;
@@ -6081,7 +6109,7 @@ function lpMark(w,sel){w.querySelectorAll('.mdl .sel').forEach(x=>x.classList.re
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.lp.md .mdl [data-act=go]');const r=S.route,MD=LPMD[r];if(!b||!MD||!wide()||!b.dataset.id.startsWith(MD[0]))return;
   e.preventDefault();e.stopPropagation();const w=b.closest('.lp.md'),D=w.querySelector('.mdd');LPD[r]=b.dataset.id;D.innerHTML=MD[1](b.dataset.id);D.scrollTop=0;lpMark(w,b.dataset.id)},true);
 const lpRows=c=>c.tagName==='TBODY'?[...c.children].filter(x=>x.tagName==='TR'):[...c.children].filter(x=>!x.matches('.lpmore,.more,.empty,.lpemp,.btn,h2,h3,.tgh'));
-const lpConts=root=>[...root.querySelectorAll('tbody,.card.flush')].filter(c=>lpRows(c).length>LPPS&&!(c.nextElementSibling&&c.nextElementSibling.matches('.more')));
+const lpConts=root=>[...root.querySelectorAll('tbody,.card.flush')].filter(c=>lpRows(c).length>LPPS&&!c.closest('.amx')&&!(c.nextElementSibling&&c.nextElementSibling.matches('.more')));
 const LPR3=['izin','zimmet','zimmetim','yemekmenu','ayar','sform','miel','yemek'];
 const lpOk=r=>LPR.includes(r)||LPR3.includes(r)||/^admin-/.test(r);
 function lpWrap(r){
