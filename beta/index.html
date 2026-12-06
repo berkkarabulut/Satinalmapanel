@@ -1963,7 +1963,7 @@ const satNo=n=>'SAT-'+String(n).padStart(4,'0');
 const birimOnayOn=()=>!!(typeof S==='object'&&S&&S.formAyar&&S.formAyar.birimOnay===true);
 /* yetkiler kişiye değil role bağlı. admin: admin paneli + rol verme + onay limiti. Finans onayı sadece finans rolünde; evrakı fevrak rolü girer.
    Bulutta admin ekranı ayrıca sunucu token'ındaki rol ile de doğrulanır (TOKROL). */
-let TOKROL=null,SIFRE_API=null,TOPLU=null;
+let TOKROL=null,SIFRE_API=null,TOPLU=null,DURUM_API=null;   /* DURUM_API: sadece bulut + yönetici; {get(),yukle(zorla)} — şifre/son giriş verisi bellekte */
 const YEREL_MSG='Sunucuya bağlanılamadı, internet bağlantını kontrol edip sayfayı yenile';
 const canAdina=()=>any(...adimRol('adina'));
 const srvRol=u=>!u?'user':(u.roller||[]).includes('admin')?'admin':(u.roller||[]).includes('ik')?'ik':'user';
@@ -2473,6 +2473,18 @@ const CL=(()=>{
     if(yetkili){const u=st.auth.currentUser;if(!u)return {status:401,j:{hata:'Oturum yok'}};h.Authorization='Bearer '+await u.getIdToken()}
     let r;try{r=await fetch(FN,{method:'POST',headers:h,body:JSON.stringify(body)})}catch(e){return {status:0,j:{hata:'Sunucuya ulaşılamadı, interneti kontrol et'}}}
     let j={};try{j=await r.json()}catch(e){}return {status:r.status,j}}
+  /* şifre/son giriş durumu: sadece yönetici çağırır, sadece bellekte, 60 sn önbellek; hata ya da yetkisizlikte sessizce boş */
+  const dur={d:null,t:0,p:null,g:0};
+  function durYukle(zorla){
+    if(!admin()||!st.user||st.mc)return Promise.resolve();
+    if(!zorla){if(dur.p)return dur.p;if(dur.t&&Date.now()-dur.t<60000)return Promise.resolve()}
+    const g=++dur.g,kul=st.user;
+    const p=(async()=>{let d=null;
+      try{const r=await fn({islem:'durumlar'},true);if(r.status===200&&r.j&&r.j.durum&&typeof r.j.durum==='object')d=r.j.durum}catch(e){}
+      if(g!==dur.g||st.user!==kul||!admin())return;
+      dur.d=d;dur.t=Date.now();try{plDurYaz()}catch(e){console.error(e)}})();
+    dur.p=p;p.finally(()=>{if(dur.p===p)dur.p=null});return p}
+  const durSifir=()=>{dur.g++;dur.d=null;dur.t=0;dur.p=null};
   const lk=m=>'Çok deneme yaptın, '+Math.max(1,Math.ceil(m/60000))+' dk bekle';
   async function login(){
     const k=kadiN(val('lgU')),pw=val('lgP'),rem=$('#lgR').checked;
@@ -2513,7 +2525,7 @@ const CL=(()=>{
   function birak(){if(st.unsub){try{st.unsub()}catch(e){}st.unsub=null}st.ready=false;st.first=false;st.base={};st.baseJ={};st.raw={};st.meta=null;st.force.clear();st.rolMap={};st.rolOn=false;st.rolMig=false;st.seqSet=null}
   async function authDegisti(u,zorla){
     $('#lgB')&&($('#lgB').disabled=false);
-    if(!u){TOKROL=null;TOPLU=null;const vardi=!!st.user,istek=st.cikisIstek;st.cikisIstek=false;st.user=null;st.mc=false;birak();try{localStorage.removeItem(KEY)}catch(e){}
+    if(!u){TOKROL=null;TOPLU=null;const vardi=!!st.user,istek=st.cikisIstek;st.cikisIstek=false;st.user=null;st.mc=false;durSifir();birak();try{localStorage.removeItem(KEY)}catch(e){}
       if(vardi&&!istek)try{if(!sessionStorage.getItem(MSGK))sessionStorage.setItem(MSGK,'Oturumun sonlandı, yeniden giriş yap')}catch(e){}
       if(AUTH||vardi||!st.boot){st.boot=true;if(AUTH)ACT.logout();else{kurulumKapat();PWU=null;showLogin();mesaj()}}return}
     st.boot=true;
@@ -2589,19 +2601,19 @@ const CL=(()=>{
       MDIRTY=false;sonuc({baslik:'Şifren değişti',acik:'Bir sonraki girişte, her cihazda yeni şifreni kullan.',ikon:'check',kime:[],btn:'Tamam'})
     }finally{const b2=$('#pwcS');if(b2)b2.disabled=false}}
   async function hesap(u,pasif,rol){const b={islem:'hesapAc',kadi:u.kadi,pasif:!!pasif};if(admin())b.rol=rol||srvRol(u);const r=await fn(b,true);
-    if(r.status===401){oturumBitti();return null}if(r.status===403){toast('Bu işlem için yetkin yok',1);return null}if(r.status!==200){toast(r.j.hata||'Sunucuya ulaşılamadı',1);return null}return r.j}
+    if(r.status===401){oturumBitti();return null}if(r.status===403){toast('Bu işlem için yetkin yok',1);return null}if(r.status!==200){toast(r.j.hata||'Sunucuya ulaşılamadı',1);return null}durYukle(true);return r.j}
   async function sifirla(u){const r=await fn({islem:'sifreSifirla',kadi:u.kadi},true);
-    if(r.status===401){oturumBitti();return null}if(r.status===403){toast('Bu işlem için yetkin yok',1);return null}if(r.status===404){toast('Bu kişinin bulutta hesabı yok',1);return null}if(r.status!==200){toast(r.j.hata||'Sunucuya ulaşılamadı',1);return null}return r.j.gecici}
+    if(r.status===401){oturumBitti();return null}if(r.status===403){toast('Bu işlem için yetkin yok',1);return null}if(r.status===404){toast('Bu kişinin bulutta hesabı yok',1);return null}if(r.status!==200){toast(r.j.hata||'Sunucuya ulaşılamadı',1);return null}durYukle(true);return r.j.gecici}
   async function rolVer(u,rol){if(!admin()){toast('Sunucu rolünü sadece yönetici değiştirir',1);return false}const r=await hesap(u,!!u.pasif||!!u.kilit,rol);return !!r}
   async function toplu(){if(!admin()){toast('Bu işlem için yetkin yok',1);return null}const r=await fn({islem:'topluSifirla'},true);
     if(r.status===401){oturumBitti();return null}if(r.status===403){toast('Bu işlem için yetkin yok',1);return null}if(r.status!==200||!r.j||!Array.isArray(r.j.liste)){toast((r.j&&r.j.hata)||'Sunucuya ulaşılamadı',1);return null}
-    return r.j.liste.filter(x=>x&&x.kadi&&x.gecici&&x.kadi!==st.user)}
+    durYukle(true);return r.j.liste.filter(x=>x&&x.kadi&&x.gecici&&x.kadi!==st.user)}
   /* --- şerit --- */
   const ROLUY='Yetkilerin değişti. Tam geçerli olması için çıkış yapıp yeniden gir.';
   function rolUyari(){st.rolUy=true;serit(ROLUY);try{toast(ROLUY)}catch(e){}}
   function serit(m){if(!m&&st.rolUy&&st.user)m=ROLUY;let d=document.getElementById('bserit');if(!m){if(d)d.hidden=true;return}if(!d){d=document.createElement('div');d.id='bserit';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=m;d.hidden=false}
   function baslat(){
-    st.boot=false;SIFRE_API={toplu,rol:rolVer};
+    st.boot=false;SIFRE_API={toplu,rol:rolVer};DURUM_API={get:()=>dur.d,yukle:durYukle};
     firebase.initializeApp(CFG);st.auth=firebase.auth();st.db=firebase.firestore();
     try{st.db.enablePersistence({synchronizeTabs:true}).catch(()=>{})}catch(e){}
     st.col=st.db.collection('panel');
@@ -3647,6 +3659,16 @@ async function saveFile(name,data,mime,note){
   try{const blob=data instanceof Blob?data:new Blob([data],{type:mime||'application/octet-stream'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast(note||name+' indiriliyor')}catch(e){toast('Dosya kaydedilemedi',1)}
 }
 const xrow=(cols,rows)=>({cols,rows});
+/* kişi listesi dışa aktarımı: ekrandaki plist süzgeçleri ve sıralamayla birebir (arama, aktif/pasif, rol, birim, şifre, görünüm) */
+function plXd(k,ttl){const c=PLC[k];if(!c)return null;const o=plSt(k),arr=plFiltered(k),G=plGroups(k,arr),gr=!(o.v==='az'||c.flat);
+  const us=G.flatMap(g=>g.l),grp=gr?G.flatMap(g=>g.l.map(()=>g.n||'Birimi yok')):null,f=[],t=[gr?'Birime göre':'A–Z'];
+  if(o.bi){const b=o.bi==='_'?'Birimi yok':o.bi;f.push(b);t.push('Birim: '+b)}
+  if(o.rol&&c.roles){const r=ROL[o.rol]||o.rol;f.push(r);t.push('Rol: '+r)}
+  if(!c.onlyAct&&o.a!==o.p){const x=o.a?'Aktif':'Pasif';f.push(x);t.push(x)}
+  if(o.pw&&plPwOn()){f.push('Şifresini değiştirmedi');t.push('Şifresini değiştirmedi')}
+  const q=(o.q||'').trim();if(q){f.push('Arama '+q);t.push('Arama: “'+q+'”')}
+  return{us,grp,sub:t.join(' · ')+' · '+us.length+' kişi',fname:[ttl,...f].join(' - ')}}
+const fnSafe=t=>String(t).replace(/[^\p{L}\p{N} ._-]/gu,'').replace(/\s+/g,' ').replace(/\s*-\s*(?:-\s*)+/g,' - ').trim().slice(0,100).trim()||'Liste';
 function expData(r){
   if(!canView(r))return null;const d=expData0(r);if(!d)return d;
   const rd=(v,n)=>{const m=Math.pow(10,n);return Math.sign(v)*Math.round(Math.abs(v)*m+1e-7)/m};
@@ -3676,9 +3698,9 @@ function expData0(r){
     return{title:'Kantin sorgulama',sub:(sel==='all'?'Tüm kantinler':LOC(sel).ad)+' · son '+per+' gün',sheets:[{name:'Son sayım',cols:['Ürün','Kantin','Olması gereken','Sayılan','Fark','Değeri (₺)','Sayan','Tarih'],rows:L.rows.filter(x=>x.q).map(x=>[P(x.u).ad,LOC(x.l).ad,x.sis??'',x.fiili??'',x.q,x.q*fp(x.u),nm(x.by),trD(x.t)])},{name:'Ürün hareket',cols:['Ürün','Gelen','Satılan (POS)','Fire','Başka yere giden','Şu an rafta'],rows:hr}]}}
   if(r==='stok'){const ml=myLoks();const l=ml.includes(ui().lok)?ui().lok:ml[0];if(!l)return null;const st=stock(),a=addD(TODAY,-29),oa=outAgg(a,TODAY),wd=Math.max(1,workdays(a,TODAY));return{title:'Stok — '+LOC(l).ad,sub:trD(TODAY),sheets:[{name:'Stok',cols:['Ürün','Mevcut','Birim','Günlük ort. çıkış','Kaç gün yeter','Durum','Değer (₺)','Min stok','Muhasebe kodu'],rows:stockRows(l,st,oa,wd).map(x=>[x.p.ad,Math.round(x.q*10)/10,x.p.b,Math.round(x.dd*10)/10,x.gun==null?'':Math.round(x.gun*10)/10,x.s[0],Math.max(0,x.q)*fp(x.p.id),x.p.min==null||LOC(l).t!=='depo'?'':x.p.min,x.p.mkod||''])}]}}
   if(r==='izin'){const arr=has('ik')?S.leaves:S.leaves.filter(l=>l.u===S.me||U(l.u).yon===S.me);return{title:'İzinler',sheets:[{name:'İzinler',cols:['Personel','Birim','Tür','Başlangıç','Bitiş','İş günü','Durum'],rows:arr.map(l=>[nm(l.u),U(l.u).birim,l.tur,trD(l.a),trD(l.b),workdays(l.a,l.b),LV[l.d]])}]}}
-  if(r==='personel'){if(!pkAll())return null;const sx=pkMgr();const cols=['Personel no','Ad soyad','Birim','Görev','Dahili','E-posta','Yönetici','İşe giriş','Kıdem (yıl)','İzin hakkı','Kalan izin','Sisteme giriyor mu','Durum',...(sx?['Doğum tarihi','Kan grubu','Cep','Adres','Acil kişiler']:[])];
-    return{title:'Personel listesi',sheets:[{name:'Personel',cols,rows:S.users.slice().sort((a,b)=>(a.no||1e9)-(b.no||1e9)).map(u=>[u.no||'',u.ad+' '+u.soyad,u.birim,u.unvan,u.dah||'',u.eposta||'',u.yon?nm(u.yon):'',trD(u.giris),kidem(u),hak(u),hak(u)-used(u),u.off?'Hayır (belgeyle)':'Evet',u.pasif?'Pasif':'Aktif',...(sx?[pkDog(u)?trD(pkDog(u)):'',u.kan||'',u.cep||'',u.adres||'',(u.acil||[]).map(a=>a.ad+' ('+a.yak+') '+a.tel).join('; ')]:[])])}]}}
-  if(r==='sabitno'){const o=pkSt('sn');return{title:'Sabit no rehberi',sub:'Dahili numaralar'+(o.q||o.b?' · filtreli':''),sheets:[{name:'Sabit no',cols:['Ad soyad','Birim','Görev','Dahili','E-posta'],rows:pkFilter({q:o.q,b:o.b,st:'aktif'}).map(u=>[u.ad+' '+u.soyad,u.birim,u.unvan,u.dah||'',u.eposta||''])}]}}
+  if(r==='personel'){if(!pkAll())return null;const sx=pkMgr();const X=plXd('pers','Personel');if(!X)return null;const cols=['Personel no','Ad soyad','Birim','Görev','Dahili','E-posta','Yönetici','İşe giriş','Kıdem (yıl)','İzin hakkı','Kalan izin','Sisteme giriyor mu','Durum',...(sx?['Doğum tarihi','Kan grubu','Cep','Adres','Acil kişiler']:[])];
+    return{title:'Personel listesi',sub:X.sub,fname:X.fname,sheets:[{name:'Personel',cols,grp:X.grp,rows:X.us.map(u=>[u.no||'',u.ad+' '+u.soyad,plUnit(u),u.unvan,u.dah||'',u.eposta||'',u.yon?nm(u.yon):'',trD(u.giris),kidem(u),hak(u),hak(u)-used(u),u.off?'Hayır (belgeyle)':'Evet',u.pasif?'Pasif':'Aktif',...(sx?[pkDog(u)?trD(pkDog(u)):'',u.kan||'',u.cep||'',u.adres||'',(u.acil||[]).map(a=>a.ad+' ('+a.yak+') '+a.tel).join('; ')]:[])])}]}}
+  if(r==='sabitno'){const X=plXd('sabit','Sabit no');if(!X)return null;return{title:'Sabit no rehberi',sub:'Dahili numaralar · '+X.sub,fname:X.fname,sheets:[{name:'Sabit no',cols:['Ad soyad','Birim','Görev','Dahili','E-posta'],grp:X.grp,rows:X.us.map(u=>[u.ad+' '+u.soyad,plUnit(u),u.unvan,u.dah||'',u.eposta||''])}]}}
   if(r==='log')return{title:'Hareket logu',sheets:[{name:'Log',cols:['Zaman','Kişi','İşlem','Kayıt'],rows:S.log.slice(0,1000).map(x=>[x.t,nm(x.by),x.a,x.ref])}]};
   if(r==='satis'){const ml=me().lok.filter(l=>LOC(l).t==='kantin');const l=ml.includes(ui().slok)?ui().slok:ml[0];if(!l)return null;const t=ui().sT||TODAY;const ent=S.mv.filter(x=>x.k==='c'&&x.n==='satis'&&x.l===l&&x.t===t);return{title:'Günlük satış — '+LOC(l).ad,sub:trD(t),sheets:[{name:'Satış',cols:['Ürün','Adet','Giren'],rows:ent.map(x=>[P(x.u).ad,x.q,nm(x.by)])}]}}
   if(r.startsWith('cikis-')){const m=r.match(/^cikis-([a-z0-9]+)-([A-Za-z0-9]+)$/);if(!m)return null;const u=m[1],lk=m[2],w=ui().rW||30,cS=addD(TODAY,-(w-1));const rows=S.mv.filter(x=>x.k==='c'&&x.u===u&&x.n!=='fire'&&inL(lk,x.l)&&x.t>=cS).sort((a,b)=>a.t<b.t?1:-1).map(x=>[trD(x.t),LOC(x.l).ad,nm(x.al||x.by),x.q,P(u).b]);return{title:P(u).ad+' — kim, ne zaman, ne kadar',sub:'Son '+w+' gün',sheets:[{name:'Gün gün',cols:['Tarih','Yer','Kişi','Miktar','Birim'],rows}]}}
@@ -3686,15 +3708,15 @@ function expData0(r){
   return null;
 }
 const fileBase=t=>norm(t).slice(0,40)+'-'+TODAY;
-ACT.expX=()=>{const d=expData(S.route||'ozet');if(!d)return;const name=(d.title.replace(/[^\wçğıöşüÇĞİÖŞÜ —-]/g,'').replace(/\s+/g,'-').toLowerCase().slice(0,50))+'-'+TODAY;
+ACT.expX=()=>{const d=expData(S.route||'ozet');if(!d)return;const name=d.fname?fnSafe(d.fname):(d.title.replace(/[^\wçğıöşüÇĞİÖŞÜ —-]/g,'').replace(/\s+/g,'-').toLowerCase().slice(0,50))+'-'+TODAY;
   if(window.XLSX){const wb=XLSX.utils.book_new();d.sheets.forEach(sh=>{const ws=XLSX.utils.aoa_to_sheet([sh.cols,...sh.rows],{cellDates:true});if(sh.fx)kkApplyFx(XLSX,ws,sh);ws['!cols']=sh.cols.map((c,i)=>({wch:Math.min(42,Math.max(String(c).length+2,...sh.rows.slice(0,200).map(r=>(r[i] instanceof Date?10:String(r[i]??'').length)+2)))}));for(const k in ws){if(k[0]==='!')continue;const c=ws[k];if(c.t==='d')c.z='yyyy-mm-dd';else if(c.t==='n'){const ci=XLSX.utils.decode_cell(k).c,dc=(sh.dec||[])[ci];if(dc!=null&&XLSX.utils.decode_cell(k).r>0)c.z=dc>2?'#,##0.00##':'#,##0.00'}}XLSX.utils.book_append_sheet(wb,ws,sh.name.slice(0,31))});const out=XLSX.write(wb,{bookType:'xlsx',type:'array'});saveFile(name+'.xlsx',new Blob([out],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}
   else{const sh=d.sheets[0];const csv='﻿'+[sh.cols,...sh.rows].map(r=>r.map(v=>{const s=v instanceof Date?isoD(v):typeof v==='number'?String(v).replace('.',','):String(v??'');return/[;"\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}).join(';')).join('\r\n');saveFile(name+'.csv',csv,'text/csv','Excel aracı yüklenemedi, CSV olarak indirildi')}};
 const pv=v=>v instanceof Date?isoD(v):typeof v==='number'?(Number.isInteger(v)?fmt(v):fmt(v,4)):esc(v??'');
 ACT.expP=async()=>{const d=expData(S.route||'ozet');if(!d)return;if(['kokteyl','admin-kokteyl'].includes(S.route||''))return kkPdf();if(!window.html2canvas||!window.jspdf){toast('PDF aracı yüklenemedi (internet gerekli). Excel ile dene.',1);return}
   toast('PDF hazırlanıyor…');const land=d.sheets.some(s=>s.cols.length>6);const w=document.createElement('div');w.style.cssText='position:fixed;left:-12000px;top:0;width:'+(land?1400:1000)+'px;background:#fff;color:#1f1d17;padding:40px;font:14px Inter,Arial,sans-serif;box-sizing:border-box';
-  w.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #e3bd4a;padding-bottom:12px;margin-bottom:10px"><div><div style="font-weight:700;font-size:13px;color:#7a6214">ARI SPOR VE DİNLENME TESİSLERİ</div><div style="font-weight:700;font-size:24px;margin-top:2px">${esc(d.title)}</div>${d.sub?`<div style="color:#6b665a;margin-top:4px">${esc(d.sub)}</div>`:''}</div><div style="color:#6b665a;font-size:12px;text-align:right">Hazırlayan: ${esc(nm(S.me))}<br>${trD(TODAY)}</div></div>`+d.sheets.map(sh=>`<div style="font-weight:700;font-size:16px;margin:20px 0 8px">${esc(sh.name)}</div><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>${sh.cols.map((c,i)=>`<th style="text-align:${sh.rows.some(r=>typeof r[i]==='number')?'right':'left'};background:#f2f0e8;padding:7px 8px;border-bottom:1px solid #d9d4c4">${esc(c)}</th>`).join('')}</tr></thead><tbody>${sh.rows.map((r,ri)=>`<tr style="background:${ri%2?'#fbfaf6':'#fff'}">${r.map(v=>`<td style="padding:6px 8px;border-bottom:1px solid #eee9dc;text-align:${typeof v==='number'?'right':'left'}">${pv(v)}</td>`).join('')}</tr>`).join('')||`<tr><td style="padding:8px;color:#6b665a" colspan="${sh.cols.length}">Kayıt yok</td></tr>`}</tbody></table>`).join('');
+  w.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #e3bd4a;padding-bottom:12px;margin-bottom:10px"><div><div style="font-weight:700;font-size:13px;color:#7a6214">ARI SPOR VE DİNLENME TESİSLERİ</div><div style="font-weight:700;font-size:24px;margin-top:2px">${esc(d.title)}</div>${d.sub?`<div style="color:#6b665a;margin-top:4px">${esc(d.sub)}</div>`:''}</div><div style="color:#6b665a;font-size:12px;text-align:right">Hazırlayan: ${esc(nm(S.me))}<br>${trD(TODAY)}</div></div>`+d.sheets.map(sh=>`<div style="font-weight:700;font-size:16px;margin:20px 0 8px">${esc(sh.name)}</div><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr>${sh.cols.map((c,i)=>`<th style="text-align:${sh.rows.some(r=>typeof r[i]==='number')?'right':'left'};background:#f2f0e8;padding:7px 8px;border-bottom:1px solid #d9d4c4">${esc(c)}</th>`).join('')}</tr></thead><tbody>${sh.rows.map((r,ri)=>{const g=sh.grp&&sh.grp[ri],hd=g!=null&&(ri===0||sh.grp[ri-1]!==g)?`<tr><td colspan="${sh.cols.length}" style="background:#f3e9c4;font-weight:700;padding:8px;border-bottom:1px solid #d9d4c4">${esc(g)} <span style="font-weight:400;color:#6b665a">(${sh.grp.filter(x=>x===g).length})</span></td></tr>`:'';return hd+`<tr style="background:${ri%2?'#fbfaf6':'#fff'}">${r.map(v=>`<td style="padding:6px 8px;border-bottom:1px solid #eee9dc;text-align:${typeof v==='number'?'right':'left'}">${pv(v)}</td>`).join('')}</tr>`}).join('')||`<tr><td style="padding:8px;color:#6b665a" colspan="${sh.cols.length}">Kayıt yok</td></tr>`}</tbody></table>`).join('');
   document.body.appendChild(w);try{const c=await html2canvas(w,{scale:2,backgroundColor:'#ffffff'});const pdf=new window.jspdf.jsPDF({orientation:land?'landscape':'portrait',unit:'pt',format:'a4'});const pw=pdf.internal.pageSize.getWidth(),ph=pdf.internal.pageSize.getHeight();const ratio=pw/c.width;const step=Math.floor(ph/ratio);let y=0,first=true;while(y<c.height){const h=Math.min(step,c.height-y);const pc=document.createElement('canvas');pc.width=c.width;pc.height=h;pc.getContext('2d').drawImage(c,0,y,c.width,h,0,0,c.width,h);if(!first)pdf.addPage();pdf.addImage(pc.toDataURL('image/jpeg',0.9),'JPEG',0,0,pw,h*ratio);first=false;y+=h}
-    const name=(d.title.replace(/[^\wçğıöşüÇĞİÖŞÜ —-]/g,'').replace(/\s+/g,'-').toLowerCase().slice(0,50))+'-'+TODAY;await saveFile(name+'.pdf',pdf.output('blob'))}catch(e){toast('PDF oluşturulamadı: '+e.message,1)}finally{w.remove()}};
+    const name=d.fname?fnSafe(d.fname):(d.title.replace(/[^\wçğıöşüÇĞİÖŞÜ —-]/g,'').replace(/\s+/g,'-').toLowerCase().slice(0,50))+'-'+TODAY;await saveFile(name+'.pdf',pdf.output('blob'))}catch(e){toast('PDF oluşturulamadı: '+e.message,1)}finally{w.remove()}};
 
 /* ---------- tedarikçi sayfaları ---------- */
 const supSorted=()=>S.sup.slice().sort((a,b)=>a.ad.localeCompare(b.ad,'tr'));
@@ -4391,7 +4413,7 @@ VR.sabitno=()=>head('Sabit no','Dahili numaralar. Aramak için numaraya dokun.',
 VR.personel=()=>{const sx=pkMgr();
   return head('Personel','Personel kartları ve izin hakları. Personel no bir kez verilir, değişmez.')+
   plHtml('pers',{users:()=>S.users,qid:'pkQpl',ph:'Ara: ad, birim, görev, dahili',roles:sx,pw:admOK(),
-    rows:u=>[plRow('Personel no',u.no?String(u.no):''),plRow('Kullanıcı adı',sx&&u.kadi?esc(u.kadi):''),plRow('Dahili',u.dah?esc(u.dah):''),pkSens(u)?plRow('Cep',u.cep?esc(u.cep):''):null,plRow('İşe giriş',u.giris?esc(trD(u.giris)):''),plRow('Kalan izin',(hak(u)-used(u))+' gün',hak(u)-used(u)<=0?'plwn':''),plRow('Son giriş',admOK()&&u.son?esc(trS(u.son)):''),plPwWarn(u)&&admOK()?['Şifre','İlk şifre, değiştirmedi','plwn']:null,plRow('Durum',[u.pasif?'Pasif':'',u.off?'Sisteme girmiyor':''].filter(Boolean).join(' · '))],
+    rows:u=>[plRow('Personel no',u.no?String(u.no):''),plRow('Kullanıcı adı',sx&&u.kadi?esc(u.kadi):''),plRow('Dahili',u.dah?esc(u.dah):''),pkSens(u)?plRow('Cep',u.cep?esc(u.cep):''):null,plRow('İşe giriş',u.giris?esc(trD(u.giris)):''),plRow('Kalan izin',(hak(u)-used(u))+' gün',hak(u)-used(u)<=0?'plwn':''),plRow('Son giriş',admOK()?esc(plSon(u)):''),admOK()?plPwRow(u):null,plRow('Durum',[u.pasif?'Pasif':'',u.off?'Sisteme girmiyor':''].filter(Boolean).join(' · '))],
     actions:u=>[['Personel kartı','go','kisi-'+u.id,'pri'],sx?['Kartı düzenle','pkEd',u.id]:null],tap:u=>ACT.go('kisi-'+u.id)})};
 ACT.pkSt=k=>{pkSt('pl').st=k;render()};
 CHG.pkB=el=>{pkSt(el.dataset.k).b=el.value;render()};
@@ -4749,8 +4771,16 @@ const PLROL={admin:'Yönetici',birim_yon:'Birim sor.',ik:'İK',satinalma:'Satın
 const plRolSh=r=>PLROL[r]||admRolSh(r);
 const plDesk=()=>innerWidth>=900;
 const plUnit=u=>u.birim||bolumAd(u.bolum)||'';
-const plPwOn=()=>admOK()&&S.users.some(u=>!u.pasif&&u.mustChange);   /* veri yoksa (bulutta mustChange hiç gelmez) çip ve uyarı gizli */
-const plPwWarn=u=>!u.pasif&&!!u.mustChange;
+/* şifre durumu: yerelde u.mustChange; bulutta sadece yöneticiye sunucudan gelen durum (DURUM_API, bellekte 60 sn). Veri yoksa çip ve uyarı gizli. */
+const plDur=u=>{if(!DURUM_API||!u||!u.kadi)return null;const d=DURUM_API.get();return d&&d[u.kadi]||null};
+const plMC=u=>DURUM_API?!!(plDur(u)&&plDur(u).mc):!!u.mustChange;
+const plPwOn=()=>admOK()&&S.users.some(u=>!u.pasif&&plMC(u));
+const plPwWarn=u=>!u.pasif&&plMC(u);
+const plSonTxt=ms=>{if(!(ms>0))return'';const d=new Date(ms),n=new Date(),g=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),f=Math.round((g(n)-g(d))/864e5),hm=pad(d.getHours())+':'+pad(d.getMinutes());return f===0?'Bugün '+hm:f===1?'Dün '+hm:trD(isoD(d))+' '+hm};
+const plSon=u=>{const d=plDur(u);if(d&&d.son>0)return plSonTxt(d.son);return u.son?trS(u.son):''};
+const plPwRow=u=>{if(plPwWarn(u))return['Şifre','İlk şifre, değiştirmedi','plwn'];const d=plDur(u);return d&&d.degisti>0&&!u.pasif?['Şifre','Değiştirdi ('+trD(isoD(new Date(d.degisti)))+')']:null};
+function plDurYaz(){if(!plPwOn())Object.keys(PL).forEach(k=>{PL[k].pw=false});document.querySelectorAll('.plist[data-pl]').forEach(r=>{const k=r.dataset.pl;if(PLC[k]&&PLC[k].pw)plRepaint(k)})}
+const plDurIste=()=>{if(DURUM_API&&admOK())DURUM_API.yukle()};
 const plSt=k=>PL[k]||(PL[k]={q:'',v:'birim',a:true,p:false,pw:false,rol:'',bi:'',sel:'',sc:0});
 const plColl=k=>{try{const a=JSON.parse(sessionStorage.getItem('plc:'+k)||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 const plCollSet=(k,a)=>{try{sessionStorage.setItem('plc:'+k,JSON.stringify(a))}catch(e){}};
@@ -4759,7 +4789,7 @@ function plFiltered(k){const c=PLC[k],o=plSt(k),q=trFold(o.q);
   return c.users().filter(u=>{
     if(q&&!trFold([u.ad,u.soyad,plUnit(u),u.unvan,u.kadi,u.no,u.dah].join(' ')).includes(q))return false;
     if(!c.onlyAct&&!(o.a===o.p||(o.a&&!u.pasif)||(o.p&&u.pasif)))return false;
-    if(o.pw&&!plPwWarn(u))return false;
+    if(o.pw&&plPwOn()&&!plPwWarn(u))return false;
     if(o.rol&&!(u.roller||[]).includes(o.rol))return false;
     if(o.bi&&(o.bi==='_'?plUnit(u):plUnit(u)!==o.bi))return false;
     return true})}
@@ -4794,6 +4824,7 @@ function plSide(k){const c=PLC[k],o=plSt(k);if(c.pick||!o.sel)return'';const u=c
   const rows=(c.rows?c.rows(u):[]).filter(Boolean);
   return`<aside class="plside" aria-label="Kişi ayrıntısı"><button type="button" class="plx" data-act="plClose" data-id="${k}" aria-label="Paneli kapat">×</button><span class="pkav big">${esc(ini(u))}</span><h2>${esc(u.ad+' '+u.soyad)}</h2><div class="plsub">${bUn(u)||'—'}</div>${roles.length?`<div class="plrz big">${roles.map(r=>`<span title="${esc(ROL[r]||r)}">${esc(plRolSh(r))}</span>`).join('')}</div>`:''}<dl class="plrows">${rows.map(r=>`<div><dt>${esc(r[0])}</dt><dd${r[2]?` class="${r[2]}"`:''}>${r[1]}</dd></div>`).join('')}</dl><div class="plact">${(c.actions?c.actions(u):[]).filter(Boolean).map(a=>B(a[0],a[1],a[2],a[3])).join('')}</div></aside>`}
 function plHtml(k,c){PLC[k]=c;const o=plSt(k);if(c.flat){o.v='az'}
+  if(c.pw)plDurIste();
   if(c.reset){c.reset=0;Object.assign(o,{q:'',a:true,p:false,pw:false,rol:'',bi:'',sc:0},c.init||{})}
   const side=plDesk()&&!c.pick&&o.sel&&c.users().some(u=>u.id===o.sel);
   requestAnimationFrame(()=>{const s=document.querySelector(`.plist[data-pl="${k}"] .plsc`);if(s&&plSt(k).sc)s.scrollTop=plSt(k).sc});
@@ -4934,7 +4965,7 @@ document.addEventListener('change',e=>{const el=e.target;if(el&&el.dataset&&el.d
 document.addEventListener('toggle',e=>{const el=e.target;if(el&&el.classList&&el.classList.contains('amxno')){ui().mxNo=el.open;save()}},true);
 function admUsers(){
   const o=admA();const pm=pkMgr()&&admOK();const tab=o.uTab==='mx'?'mx':'kisi';
-  const rows=u=>[plRow('Personel no',u.no?String(u.no):''),plRow('Kullanıcı adı',u.kadi?esc(u.kadi):'Giriş bilgisi yok',u.kadi?'':'plwn'),plRow('Son giriş',u.son?esc(trS(u.son)):''),plPwWarn(u)?['Şifre','İlk şifre, değiştirmedi','plwn']:null,
+  const rows=u=>[plRow('Personel no',u.no?String(u.no):''),plRow('Kullanıcı adı',u.kadi?esc(u.kadi):'Giriş bilgisi yok',u.kadi?'':'plwn'),plRow('Son giriş',esc(plSon(u))),plPwRow(u),
     plRow('Durum',[u.pasif?'Pasif':'',u.kilit?'Kilitli':'',u.off?'Sisteme girmiyor':''].filter(Boolean).join(' · ')),plRow('Belge kısaltması',u.kisaltma?esc(u.kisaltma):'')];
   const acts=u=>[['Rol, birim, yönetici','usEd',u.id,'pri'],['Giriş bilgileri · şifre','gbEd',u.id],pm?['Kartı düzenle','pkEd',u.id]:null,['Personel kartı','go','kisi-'+u.id],pm&&u.id!==S.me?[u.pasif?'Aktif et':'Pasife al','admPas',u.id,(u.pasif?'':'danger')]:null];
   return head('Kullanıcılar ve yetkiler','Kişi ekle; rol, birim ve yöneticisini değiştir ya da pasife al.'+(pm?'':' Kart düzenleme ve pasife alma sadece yönetici ve İK içindir.'),pm?B('Personel ekle','pkNew','','pri'):B('Personel ekle','usEd','','pri'))+
@@ -5925,7 +5956,7 @@ const YT_ROL=()=>Object.keys(ROL);
 const ADM_HARIC=['finans','gm'];
 function admYetki(){
   const o=admA();const tab=o.yTab==='adim'?'adim':'kisi';
-  const rows=u=>[plRow('Kullanıcı adı',u.kadi?esc(u.kadi):'Giriş bilgisi yok',u.kadi?'':'plwn'),plRow('Son giriş',u.son?esc(trS(u.son)):''),plPwWarn(u)?['Şifre','İlk şifre, değiştirmedi','plwn']:null];
+  const rows=u=>[plRow('Kullanıcı adı',u.kadi?esc(u.kadi):'Giriş bilgisi yok',u.kadi?'':'plwn'),plRow('Son giriş',esc(plSon(u))),plPwRow(u)];
   const acts=u=>[['Yetkileri düzenle','ytEd',u.id,'pri'],['Giriş bilgileri · şifre','gbEd',u.id],['Personel kartı','go','kisi-'+u.id]];
   return head('Yetkiler','Kişiye dokun, rollerini ve birimini değiştir. Yönetici rolünü de buradan verirsin. Değişiklik kişi yeniden girince tam geçerli olur.')+
     admSeg('yTab',[['kisi','Kişiler'],['adim','İş adımı kimde']],tab)+
@@ -6041,7 +6072,7 @@ function sesClear(){for(const st of ['localStorage','sessionStorage']){try{windo
 function sesWrite(id,rem){sesClear();const o={u:id,exp:Date.now()+(rem?OGUN*864e5:864e5)};try{(rem?localStorage:sessionStorage).setItem(OKEY,JSON.stringify(o))}catch(e){}}
 function startApp(id){
   {const u0=U(id);if(!u0||!authOK(u0)){sesClear();return showLogin()}if(BULUT?CL.mc(u0):u0.mustChange)return pwShow(id)}
-  AUTH=true;S.me=id;TMP={};document.body.classList.remove('nologin');
+  AUTH=true;S.me=id;TMP={};document.body.classList.remove('nologin');plDurIste();
   let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}if(!h||h==='giris')h='ozet';
   const h0=h;h=guardRoute(h);if(h!==h0){try{location.replace('#'+h)}catch(e){}}
   try{if(history.state&&history.state.ariM)history.replaceState(null,'',location.href)}catch(e){}
