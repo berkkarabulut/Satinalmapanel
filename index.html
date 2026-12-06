@@ -2059,6 +2059,9 @@ function persUsers(){
     return u}).sort((a,b)=>a.no-b.no)}
 /* bir kerelik geçiş: örnek kullanıcıları gerçek listeyle değiştirir, demo verisini eşlenmiş haliyle yeniden yükler, oturumları kapatır.
    Korunanlar: onay limiti, menüler, katalog, kokteyl, form ayarları, tedarikçiler, birim yapısı (S.org). */
+/* Uzaktan şifre sıfırlama (ortak sunucu yokken): listedeki kullanıcının şifresi her cihazda bir kez ilk şifreye döner ve ilk girişte yeniden belirlenir. Yeni sıfırlama için yeni etiket ekle. */
+const PWRESET={'berk.karabulut':'2026-12-06'};
+function pwResetMig(){let ch=0;try{if(!S.users)return;S._pwr=S._pwr||{};for(const k of Object.keys(PWRESET)){if(S._pwr[k]===PWRESET[k])continue;ch=1;const p=PERS.find(x=>x[4]===k),u=S.users.find(x=>x.kadi===k);if(p&&u&&!p[3]){u.salt=p[5];u.hash=p[6];u.mustChange=true}S._pwr[k]=PWRESET[k];try{const o=JSON.parse(localStorage.getItem('ari-deneme')||'{}');delete o[k];localStorage.setItem('ari-deneme',JSON.stringify(o))}catch(e){}}}catch(e){}if(ch){try{save()}catch(e){}}}
 function persMig(){
   if(S._personel===PERS_V)return;
   S.users=persUsers();S.pk={max:PERS.length};
@@ -5269,7 +5272,7 @@ function admRsPlan(d){const meta=d&&d.yedek&&d.veri?d.yedek:null;const v=meta?d.
   TMP.admBk=v;const a=admCnt(v),b=admCnt(S);
   openM('Yedeği geri yükle',`<div class="callout">Şu anki verinin <b>üzerine yazılır</b>. Yedekten sonra yapılan işlemler kaybolur.</div><p style="margin:0 0 8px">Yedek tarihi: <b>${esc(meta&&meta.tarih?trS(meta.tarih):'bilinmiyor')}</b>${meta&&meta.alan?' · alan: '+esc(meta.alan):''}</p><div class="scroll"><table><thead><tr><th>Kayıt</th><th class="n">Yedekte</th><th class="n">Şu an</th></tr></thead><tbody>${a.map((x,i)=>`<tr><td>${esc(x[0])}</td><td class="n">${x[1]}</td><td class="n">${b[i][1]}</td></tr>`).join('')}</tbody></table></div>`,B('Vazgeç','closeM')+B('Evet, geri yükle','admRsGo','','danger'))}
 ACT.admRsGo=()=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);const v=TMP.admBk;if(!v)return toast('Önce yedek dosyasını seç',1);const m=S.me,rt=cur();TMP.admBk=null;
-  S=v;persMig();supInit();orgInit();formInit();catInit();pkInit();zmInit();depoInit();belgeInit();authInit();unvanInit();if(!S._temiz)S._temiz=TEMIZ;if(!S._demo)S._demo=DEMO_V;if(!S.ui)S.ui={};delete S.ui.fold;delete S.ui.hg;delete S.ui.fv;S.me=U(m)?m:'u1';S.route=rt;S.view=parentOf(rt);PMC=null;
+  S=v;persMig();pwResetMig();supInit();orgInit();formInit();catInit();pkInit();zmInit();depoInit();belgeInit();authInit();unvanInit();if(!S._temiz)S._temiz=TEMIZ;if(!S._demo)S._demo=DEMO_V;if(!S.ui)S.ui={};delete S.ui.fold;delete S.ui.hg;delete S.ui.fv;S.me=U(m)?m:'u1';S.route=rt;S.view=parentOf(rt);PMC=null;
   L('[Admin] Yedekten geri yüklendi','');save();closeM();render();toast('Yedek geri yüklendi')};
 
 /* ---- bölüm tanımları ve ana sayfa ---- */
@@ -5298,7 +5301,7 @@ VR.admin=()=>{const q=trFold(admA().q||'');const list=ADM_S.filter(x=>x.ok()&&(!
   return`<div class="admtop">${admBc('')}</div>`+head('Admin paneli','Ayar ve tanımlar burada. Günlük işler normal ekranlarında kalır.')+admSearch('admQ','q','Ara: kullanıcı, zimmet, KDV, yedek…')+(list.length?body:admEmpty('search','Eşleşen bölüm yok','Başka bir kelime dene.'))};
 
 
-persMig();
+persMig();pwResetMig();
 zmInit();
 catInit();pkInit();unvanInit();
 depoInit();belgeInit();
@@ -5327,7 +5330,7 @@ const authOK=u=>!!(u&&u.kadi&&u.hash&&!u.pasif&&!u.kilit);
 const dnR=()=>{try{const o=JSON.parse(localStorage.getItem(DKEY)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return {}}};
 const dnW=o=>{try{localStorage.setItem(DKEY,JSON.stringify(o))}catch(e){}};
 const dnLeft=k=>{const e=dnR()[k];return e&&e.t&&e.t>Date.now()?e.t-Date.now():0};
-function dnFail(k){const o=dnR(),now=Date.now();for(const x of Object.keys(o)){if(o[x].t&&o[x].t<=now&&!o[x].n)delete o[x]}let e=o[k]||{n:0,t:0};if(e.t&&e.t<=now)e={n:0,t:0};e.n++;if(e.n>=5){e.t=now+300000;e.n=0}o[k]=e;if(Object.keys(o).length>60)delete o[Object.keys(o)[0]];dnW(o)}
+function dnFail(k){const o=dnR(),now=Date.now();for(const x of Object.keys(o)){if(o[x].t&&o[x].t<=now&&!o[x].n)delete o[x]}let e=o[k]||{n:0,t:0};if((e.t&&e.t<=now)||(e.f&&now-e.f>900000))e={n:0,t:0};if(!e.n)e.f=now;e.n++;if(e.n>=5){e.t=now+300000;e.n=0}o[k]=e;if(Object.keys(o).length>60)delete o[Object.keys(o)[0]];dnW(o)}
 function dnClear(k){const o=dnR();if(k in o){delete o[k];dnW(o)}}
 /* oturum */
 function sesRead(){for(const st of ['localStorage','sessionStorage']){try{const raw=window[st].getItem(OKEY);if(!raw)continue;const o=JSON.parse(raw);if(o&&o.u&&o.exp>Date.now())return o;window[st].removeItem(OKEY)}catch(e){}}return null}
