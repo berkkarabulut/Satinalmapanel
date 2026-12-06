@@ -2467,6 +2467,42 @@ const CL=(()=>{
       if(S.seq&&typeof S.seq==='object'&&(+S.seq.sa||0)<=ust&&mx<ust){S.seq.sa=mx;st.seqSet={sa:mx,ust}}
       L('[Admin] Bulut test talepleri temizlendi ('+ids.length+' talep, '+nN+' bildirim, '+nL+' kayıt); talep sayacı geri alındı','')}
     S.ayar.testSil=TSIL;console.info('bulut: test talep temizliği',ids,nN,nL);save()}
+  /* --- tek seferlik: örnek (demo) ürünler ve onları kullanan 5 Aralık test kayıtları (Berk onayladı, 6 Ara 2026) --- */
+  const DSIL='2026-12-06-demo-urun';
+  function demoSil(){
+    if(!admin()||st.user!=='berk.karabulut'||!Array.isArray(S.prods)||!Array.isArray(S.reqs))return;
+    if(!S.ayar||typeof S.ayar!=='object')S.ayar={};if(S.ayar.demoSil===DSIL)return;
+    if(/[?&]stub=1(&|$)/.test(location.search)&&!window.__DEMOSIL_TEST)return;   // eski testlerin örnek verisi korunur
+    const D=new Set(S.prods.filter(p=>p&&p.kay==='mevcut'&&!p.mkod).map(p=>p.id));
+    const ADAY=['SAT-0001','SAT-0002','SAT-0003','SAT-0004','SAT-0005','SAT-0006','SAT-0007','SAT-0008'];
+    const rq=S.reqs.filter(r=>r&&ADAY.includes(r.id));
+    const demoReq=r=>r.t==='2026-12-05'&&Array.isArray(r.kal)&&r.kal.length&&r.kal.every(k=>k&&k.u&&D.has(k.u));
+    if(rq.some(r=>!demoReq(r))){console.warn('bulut: demo temizliği: '+rq.filter(r=>!demoReq(r)).map(r=>r.id).join(',')+' örnek talebe benzemiyor, hiçbir şey silinmedi');return}
+    const rids=new Set(rq.map(r=>r.id));
+    const c={urun:0,talep:0,fatura:0,hareket:0,form:0,sayim:0,bildirim:0,kayit:0};
+    const inv=(S.invs||[]).filter(i=>i&&(rids.has(i.req)||(Array.isArray(i.lines)&&i.lines.length&&i.lines.every(l=>l&&l.u&&D.has(l.u)))));
+    const invNo=new Set(inv.map(i=>i.no).filter(Boolean)),invId=new Set(inv.map(i=>i.id));
+    const sf=(S.sform||[]).filter(f=>f&&Array.isArray(f.rows)&&f.rows.length&&f.rows.every(x=>x&&(!x.u||D.has(x.u)))&&f.rows.some(x=>x&&x.u)&&(f.reqs||[]).every(x=>rids.has(x)));
+    const sfNo=new Set(sf.map(f=>f.no).filter(Boolean)),sfId=new Set(sf.map(f=>f.id));
+    const sy=(S.sayim||[]).filter(x=>x&&Array.isArray(x.sat)&&x.sat.length&&x.sat.every(k=>k&&D.has(k.u)));
+    const syId=new Set(sy.map(x=>x.id));
+    const all=[...rids,...invNo,...sfNo,...syId].filter(Boolean).map(x=>String(x).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
+    const re=all.length?new RegExp('(^|[^0-9A-Za-z])('+all.join('|')+')(?![0-9])'):null,iz=x=>!!re&&re.test(String(x==null?'':x));
+    const n0=S.prods.length;S.prods=S.prods.filter(p=>!(p&&D.has(p.id)));c.urun=n0-S.prods.length;
+    const r0=S.reqs.length;S.reqs=S.reqs.filter(r=>!rids.has(r.id));c.talep=r0-S.reqs.length;
+    if(Array.isArray(S.invs)){const a=S.invs.length;S.invs=S.invs.filter(i=>!invId.has(i.id));c.fatura=a-S.invs.length}
+    if(Array.isArray(S.mv)){const a=S.mv.length;S.mv=S.mv.filter(x=>!(x&&D.has(x.u)));c.hareket=a-S.mv.length}
+    if(Array.isArray(S.sform)){const a=S.sform.length;S.sform=S.sform.filter(f=>!sfId.has(f.id));c.form=a-S.sform.length}
+    if(Array.isArray(S.sayim)){const a=S.sayim.length;S.sayim=S.sayim.filter(x=>!syId.has(x.id));c.sayim=a-S.sayim.length}
+    if(S.depoAyar&&S.depoAyar.ac)Object.keys(S.depoAyar.ac).forEach(l=>{const a=S.depoAyar.ac[l];if(a&&syId.has(a.fis))delete S.depoAyar.ac[l]});
+    if(Array.isArray(S.dishes))S.dishes.forEach(d=>{if(d&&d.r&&typeof d.r==='object')Object.keys(d.r).forEach(k=>{if(D.has(k))delete d.r[k]})});
+    if(S.kokteyl&&Array.isArray(S.kokteyl.items))S.kokteyl.items.forEach(it=>{if(it&&D.has(it.pid))delete it.pid});
+    if(Array.isArray(S.belge))S.belge=S.belge.filter(b=>!iz(J(b)));
+    if(Array.isArray(S.notif)){const a=S.notif.length;S.notif=S.notif.filter(n=>!(n&&(iz(n.msg)||iz(n.go))));c.bildirim=a-S.notif.length}
+    if(Array.isArray(S.log)){const a=S.log.length;S.log=S.log.filter(l=>!(l&&(iz(l.ref)||iz(l.a))));c.kayit=a-S.log.length}
+    if(S.seq&&typeof S.seq==='object'){if(!(S.invs||[]).length)S.seq.inv=0;if(!(S.mv||[]).length)S.seq.mv=0;if(!(S.sform||[]).length){S.seq.sform=0;S.seq.sf=0;if(S.seq.belge)Object.keys(S.seq.belge).forEach(k=>{if(/^(AL|SF)\|/.test(k))delete S.seq.belge[k]})}}
+    L('[Admin] Örnek ürünler ve test kayıtları silindi ('+c.urun+' ürün, '+c.talep+' talep, '+c.fatura+' fatura, '+c.hareket+' stok hareketi, '+c.form+' sipariş formu, '+c.sayim+' sayım)','katalog');
+    S.ayar.demoSil=DSIL;console.info('bulut: demo temizliği',c);st.demoSonuc=c;save()}
   /* --- giriş akışı --- */
   async function fn(body,yetkili){
     const h={'Content-Type':'application/json'};
@@ -2514,6 +2550,7 @@ const CL=(()=>{
     if(admin()&&S.ayar&&S.ayar.rolV!==ROLV){try{const n=rolMig();save();console.info('bulut: rol migrasyonu',n)}catch(e){console.warn('bulut: rol migrasyonu',e)}}
     if(admin()&&!st.rolOn&&!st.raw.roller){st.rolMig=true;save();console.info('bulut: roller panel/roller dokümanına taşınıyor')}
     try{testSil()}catch(e){console.warn('bulut: test talep temizliği',e)}
+    try{demoSil()}catch(e){console.warn('bulut: demo temizliği',e)}
     startApp(u.id)}
   function dinle(){if(st.unsub)return;st.unsub=st.col.onSnapshot({includeMetadataChanges:true},snap,e=>{console.warn('bulut okuma',e&&e.code);serit('Buluta bağlanılamadı');if(e&&e.code==='permission-denied'){st.unsub=null;tokKontrol(true)}})}
   /* oturum kontrolü: sunucu oturumu iptal ettiyse (şifre sıfırlama, pasif) token yenilemesi düşer → temiz çıkış */
