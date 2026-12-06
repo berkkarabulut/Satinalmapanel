@@ -2187,9 +2187,16 @@ const CL=(()=>{
   const PARCA=700000, MSGK='ari-bulut-msg';
   const YON=new Set(['users','org','ayar','formAyar']);              // users: admin ya da ik; diğerleri sadece admin (kurallar)
   const KISI=['son','sifT','cep','adres','acil'];                    // kişiye özel alanlar → panel/kisi_{kadi} (sahibi ya da admin yazar)
-  const st={kisi:{},mc:false,cikisIstek:false,auth:null,db:null,col:null,user:null,rol:'user',ready:false,meta:null,base:{},baseJ:{},raw:{},unsub:null,t:0,busy:false,again:false,force:new Set(),pend:false,first:false,boot:false};
+  const ROLF=['roller','birim','lok','yon','off'];                   // ekranı/yetkiyi belirleyen alanlar → panel/roller (sadece admin yazar)
+  const RDEF={roller:['personel'],birim:'',lok:[],yon:null,off:false};
+  const st={rolMap:{},rolOn:false,rolMig:false,seqSet:null,kisi:{},mc:false,cikisIstek:false,auth:null,db:null,col:null,user:null,rol:'user',ready:false,meta:null,base:{},baseJ:{},raw:{},unsub:null,t:0,busy:false,again:false,force:new Set(),pend:false,first:false,boot:false};
   const J=v=>JSON.stringify(v===undefined?null:v);
-  const temizU=u=>{if(!u||typeof u!=='object')return u;const o={...u};GIZLI.forEach(k=>delete o[k]);KISI.forEach(k=>delete o[k]);return o};
+  const temizU=u=>{if(!u||typeof u!=='object')return u;const o={...u};GIZLI.forEach(k=>delete o[k]);KISI.forEach(k=>delete o[k]);if(st.rolOn||st.rolMig)ROLF.forEach(k=>delete o[k]);return o};
+  /* roller: anahtar giriş kimliği (kadi) → users'taki kayıt değiştirilse bile roller kişiye bağlı kalır. kadi'siz kayıt: '#'+id */
+  const rKey=u=>u&&(u.kadi||(u.id!=null?'#'+u.id:''));
+  const rPick=u=>({roller:Array.isArray(u&&u.roller)?u.roller.slice():['personel'],birim:(u&&u.birim)||'',lok:Array.isArray(u&&u.lok)?u.lok.slice():[],yon:(u&&u.yon)||null,off:!!(u&&u.off)});
+  function rolLocal(){const m={};for(const u of S.users||[]){const k=rKey(u);if(k&&!(k in m))m[k]=rPick(u)}return m}
+  function rolDirty(base){if(!st.rolOn&&!st.rolMig)return {};if(st.rolMig)return rolLocal();const b=base||st.rolMap,m={},loc=rolLocal();for(const k of Object.keys(loc))if(J(loc[k])!==J(b[k]||RDEF))m[k]=loc[k];return m}
   const pick=u=>{const o={};KISI.forEach(f=>{if(u&&u[f]!==undefined)o[f]=u[f]});return o};
   const temiz=(k,v)=>k==='users'&&Array.isArray(v)?v.map(temizU):v;
   const keys=()=>Object.keys(S).filter(k=>!LOCALK.has(k)&&!/^__/.test(k));
@@ -2246,7 +2253,10 @@ const CL=(()=>{
     for(let i=0;i<n;i++)tx.set(ref(k+'__'+i),{j:j.slice(i*PARCA,(i+1)*PARCA),g,_t:ts,_by:by});
     tx.set(ref(k),{j:null,n,g,_t:ts,_by:by})}
   function kirliKisi(){const m={};for(const u of S.users||[]){if(!u||!u.kadi)continue;const ov=pick(u);if(J(ov)!==J(st.kisi[u.kadi]||{}))m[u.kadi]=ov}return m}
-  function ovEkle(arr,kirli){return Array.isArray(arr)?arr.map(u=>{if(!u||typeof u!=='object')return u;const o={...u};KISI.forEach(f=>delete o[f]);return Object.assign(o,(u.kadi&&((kirli||{})[u.kadi]||st.kisi[u.kadi]))||{})}):arr}
+  function ovEkle(arr,kirli,rk0){if(!Array.isArray(arr))return arr;const rk=rk0||(st.rolOn&&st.first&&admin()?rolDirty():{});
+    return arr.map(u=>{if(!u||typeof u!=='object')return u;const o={...u};KISI.forEach(f=>delete o[f]);Object.assign(o,(u.kadi&&((kirli||{})[u.kadi]||st.kisi[u.kadi]))||{});
+      if(st.rolOn){ROLF.forEach(f=>delete o[f]);const k=rKey(u);Object.assign(o,JSON.parse(J(rk[k]||st.rolMap[k]||RDEF)))}   // users'taki rol alanları yok sayılır
+      return o})}
   const admin=()=>st.rol==='admin';
   const yazabilir=k=>admin()||(k==='users'&&st.rol==='ik');          // kurallar: users → admin|ik, org/ayar/formAyar → admin
   const kisiYaz=kd=>admin()||st.rol==='ik'||kd===st.user;
@@ -2266,23 +2276,34 @@ const CL=(()=>{
             if(st.baseJ[k]!==undefined){koy(k,k==='users'?ovEkle(JSON.parse(st.baseJ[k]),kk):JSON.parse(st.baseJ[k]));st.pend=true}st.force.delete(k)}
           ks=ks.filter(k=>!YON.has(k)||yazabilir(k))}
         const kks=Object.keys(kk);
-        if(!ks.length&&!kks.length)break;
+        let rd=rolDirty();
+        if(Object.keys(rd).length&&!admin()){console.warn('bulut: yetkisiz yerel değişiklik geri alındı: roller ['+Object.keys(rd).slice(0,5).join(',')+']');koy('users',ovEkle(S.users,kk));st.pend=true;rd={}}
+        if(st.rolMig&&!(S.users||[]).some(u=>(u.roller||[]).some(r=>r!=='personel'))){console.warn('bulut: rol taşıma atlandı (kişilerde rol yok)');st.rolMig=false;rd={}}
+        const rks=Object.keys(rd);
+        if(!ks.length&&!kks.length&&!rks.length)break;
         const gon={};for(const k of ks)gon[k]=JSON.parse(J(temiz(k,S[k])));
         const out=await st.db.runTransaction(async tx=>{
           const srv={};for(const k of ks)srv[k]=await txOku(tx,k);
           for(const kd of kks)await tx.get(ref('kisi_'+kd));
+          const rsrv=rks.length?await txOku(tx,'roller'):null;
           const ad={};
           for(const k of ks){if(st.force.has(k))continue;for(const id of cakisma(k,st.base[k],S[k],srv[k].v))ad[id]={k,...yeniNo(id,k,srv[k].v)}}
           if(Object.keys(ad).length)return {ad,srv};
           const yaz={};
-          for(const k of ks){const v=st.force.has(k)?temiz(k,S[k]):merge(k,st.base[k],temiz(k,S[k]),temiz(k,srv[k].v));yaz[k]=v;txYaz(tx,k,v,srv[k].n)}
+          for(const k of ks){let v=st.force.has(k)?temiz(k,S[k]):merge(k,st.base[k],temiz(k,S[k]),temiz(k,srv[k].v));
+            if(k==='seq'&&st.seqSet&&v&&typeof v==='object'){const sv=srv[k].v&&+srv[k].v.sa||0;if(sv<=st.seqSet.ust)v={...v,sa:st.seqSet.sa}}   // tek seferlik sayaç geri alma
+            yaz[k]=v;txYaz(tx,k,v,srv[k].n)}
+          let rolY=null;if(rks.length){rolY=Object.assign({},(rsrv&&rsrv.var&&rsrv.v)||{},rd);txYaz(tx,'roller',rolY,rsrv?rsrv.n:0)}
           for(const kd of kks)txYaz(tx,'kisi_'+kd,kk[kd],0);
-          return {yaz,gon}});
+          return {yaz,gon,rolY}});
         if(out.ad){ // yeniden numarala, sayaçları ilerlet, tekrar dene
           if(out.srv.seq&&out.srv.seq.v)S.seq=maxMerge(S.seq,out.srv.seq.v);
           adVer(out.ad);
           try{localStorage.setItem(KEY,J(S))}catch(e){}st.pend=true;continue}
         for(const kd of kks)st.kisi[kd]=JSON.parse(J(kk[kd]));
+        let rpend={};if(out.rolY){const eski=st.rolMap;st.rolOn=true;st.rolMig=false;rpend=rolDirty(Object.assign({},eski,rd));st.rolMap=JSON.parse(J(out.rolY))}
+        if(out.yaz.seq)st.seqSet=null;
+        if(out.rolY&&koy('users',ovEkle(S.users,kirliKisi(),rpend))){PMC=null;st.pend=true}
         for(const [k,v] of Object.entries(out.yaz)){const y=st.force.has(k)?temiz(k,S[k]):merge(k,out.gon[k],temiz(k,S[k]),v);st.base[k]=JSON.parse(J(v));st.baseJ[k]=J(v);st.force.delete(k);if(koy(k,k==='users'?ovEkle(y,kirliKisi()):y)){PMC=null;st.pend=true}}
         try{localStorage.setItem(KEY,J(S))}catch(e){}
       }
@@ -2304,6 +2325,7 @@ const CL=(()=>{
     let yeni=!st.first||J(loc)===st.baseJ[k]?srvV:merge(k,st.base[k],loc,srvV);
     st.base[k]=JSON.parse(J(srvV));st.baseJ[k]=J(srvV);
     if(k==='users')yeni=ovEkle(yeni,st.first?kirliKisi():{});
+    if(k==='seq'&&st.seqSet&&yeni&&typeof yeni==='object'&&+yeni.sa>st.seqSet.sa&&+yeni.sa<=st.seqSet.ust)yeni={...yeni,sa:st.seqSet.sa};
     return koy(k,yeni)}
   function snap(qs){
     const fromCache=!!(qs.metadata&&qs.metadata.fromCache);
@@ -2312,10 +2334,17 @@ const CL=(()=>{
     if(!st.first)Object.keys(st.raw).forEach(id=>ch.add(id.replace(/__\d+$/,'')));
     st.meta=st.raw.meta||null;let deg=false;
     if(!st.meta){if(fromCache)return;if(PWU)return;kurulumEkran();return}
+    const topla=k=>{const d=st.raw[k];if(!d)return {yok:true};try{if(d.n>0){let j='';for(let i=0;i<d.n;i++){const p=st.raw[k+'__'+i];if(!p||p.g!==d.g)return {eksik:true};j+=p.j}return {v:JSON.parse(j)}}return {v:d.j==null?undefined:JSON.parse(d.j)}}catch(e){return {eksik:true}}};
+    if(ch.has('roller')){const r=topla('roller');
+      if(r.yok){if(st.rolOn){st.rolOn=false;st.rolMap={}}}
+      else if(!r.eksik){const ben=st.user&&J(st.rolMap[st.user]);const ilk0=!st.rolOn;const pend=st.rolOn&&st.first&&admin()?rolDirty():{};   // bekleyen yerel değişiklik ESKİ haritaya göre
+        st.rolMap=r.v&&typeof r.v==='object'?r.v:{};st.rolOn=true;st.rolMig=false;
+        if(Array.isArray(S.users)){const y=ovEkle(S.users,st.first?kirliKisi():{},pend);if(J(y)!==J(S.users)){koy('users',y);deg=true}}
+        if(st.first&&!ilk0&&st.user&&J(st.rolMap[st.user])!==ben){if(srvRol(st.rolMap[st.user]||RDEF)!==st.rol)rolUyari();else if(st.rolUy){st.rolUy=false;serit('')}}}}
     {const kirli=st.first?kirliKisi():{};let kd=false;
       for(const k of ch){if(!/^kisi_/.test(k))continue;const d=st.raw[k];let ov={};try{ov=d&&d.j?JSON.parse(d.j):{}}catch(e){}st.kisi[k.slice(5)]=ov;kd=true}
       if(kd&&Array.isArray(S.users)){const y=ovEkle(S.users,kirli);if(J(y)!==J(S.users)){koy('users',y);deg=true}}}
-    for(const k of ch){if(k==='meta'||LOCALK.has(k)||/^kisi_/.test(k))continue;const d=st.raw[k];if(!d)continue;let v;
+    for(const k of ch){if(k==='meta'||k==='roller'||LOCALK.has(k)||/^kisi_/.test(k))continue;const d=st.raw[k];if(!d)continue;let v;
       try{if(d.n>0){let j='';for(let i=0;i<d.n;i++){const p=st.raw[k+'__'+i];if(!p||p.g!==d.g){j=null;break}j+=p.j}if(j==null)continue;v=JSON.parse(j)}else v=d.j==null?undefined:JSON.parse(d.j)}catch(e){continue}
       if(uygula(k,v))deg=true}
     const ilk=!st.first;st.first=true;st.ready=true;
@@ -2326,6 +2355,30 @@ const CL=(()=>{
   const formAcik=()=>{const m=document.getElementById('modal');if(m&&!m.hidden)return true;for(const w of document.querySelectorAll('#main [data-wz]')){const id=w.dataset.wz;try{if(WZD[id]||wizDirty(id)||(WZ[id]&&WZ[id].i>0))return true}catch(e){return true}}const a=document.activeElement;return !!(a&&a.closest&&a.closest('#main')&&(a.tagName==='TEXTAREA'||(a.tagName==='INPUT'&&!/^(search|checkbox|radio|button|submit)$/.test(a.type)&&a.value!=='')))};
   function cizmeyeCalis(){if(!st.pend||!AUTH)return;if(formAcik())return;st.pend=false;const y=window.scrollY;try{render();window.scrollTo(0,y)}catch(e){console.error(e)}}
   setInterval(cizmeyeCalis,700);
+  /* --- tek seferlik: Berk'in bulut testinde açtığı SAT-0009/0010 talepleri ("BULUT TEST A/B - silinecek") ve izleri --- */
+  const TSIL='2026-12-06-sat0910';
+  function testSil(){
+    if(!admin()||st.user!=='berk.karabulut'||!Array.isArray(S.reqs))return;
+    if(!S.ayar||typeof S.ayar!=='object')S.ayar={};if(S.ayar.testSil===TSIL)return;
+    const ben=(S.users||[]).find(u=>u.kadi===st.user);if(!ben)return;
+    const ADAY=['SAT-0009','SAT-0010'];
+    const testAd=a=>/^bulut\s+test\s+[ab]\s*[-–—]\s*silinecek$/.test(String(a||'').trim().toLocaleLowerCase('tr-TR').replace(/ı/g,'i'));
+    const var_=S.reqs.filter(r=>r&&ADAY.includes(r.id));
+    const hedef=var_.filter(r=>r.by===ben.id&&Array.isArray(r.kal)&&r.kal.length&&r.kal.every(k=>k&&!k.u&&testAd(k.ad)));
+    if(hedef.length<var_.length){console.warn('bulut: test talep temizliği: '+var_.filter(r=>!hedef.includes(r)).map(r=>r.id).join(',')+' test talebine benzemiyor, dokunulmadı');return}   // bayrak yazılmaz
+    const ids=hedef.map(r=>r.id);let nN=0,nL=0;
+    if(ids.length){
+      const re=new RegExp('(^|[^0-9A-Za-z])('+ids.join('|')+')(?![0-9])'),iz=x=>re.test(String(x==null?'':x));
+      const diger=['invs','mv','sip','belge','fteklif','sform'].filter(k=>Array.isArray(S[k])&&S[k].some(x=>iz(J(x))));
+      if(diger.length)console.warn('bulut: test talepleri başka kayıtlarda geçiyor (dokunulmadı): '+diger.join(','));
+      S.reqs=S.reqs.filter(r=>!ids.includes(r.id));
+      if(Array.isArray(S.notif)){const n0=S.notif.length;S.notif=S.notif.filter(n=>!(n&&(iz(n.msg)||iz(n.go))));nN=n0-S.notif.length}
+      if(Array.isArray(S.log)){const l0=S.log.length;S.log=S.log.filter(l=>!(l&&(iz(l.ref)||iz(l.a))));nL=l0-S.log.length}
+      let mx=0;S.reqs.forEach(r=>{const m=/^SAT-(\d+)$/.exec(r&&r.id);if(m)mx=Math.max(mx,+m[1])});
+      const ust=Math.max(...ids.map(i=>+i.slice(4)));
+      if(S.seq&&typeof S.seq==='object'&&(+S.seq.sa||0)<=ust&&mx<ust){S.seq.sa=mx;st.seqSet={sa:mx,ust}}
+      L('[Admin] Bulut test talepleri temizlendi ('+ids.length+' talep, '+nN+' bildirim, '+nL+' kayıt); talep sayacı geri alındı','')}
+    S.ayar.testSil=TSIL;console.info('bulut: test talep temizliği',ids,nN,nL);save()}
   /* --- giriş akışı --- */
   async function fn(body,yetkili){
     const h={'Content-Type':'application/json'};
@@ -2359,6 +2412,8 @@ const CL=(()=>{
     lgErr('');
     if(mc(u))return pwShow(u.id);
     if(admin()&&S.ayar&&S.ayar.rolV!==ROLV){try{const n=rolMig();save();console.info('bulut: rol migrasyonu',n)}catch(e){console.warn('bulut: rol migrasyonu',e)}}
+    if(admin()&&!st.rolOn&&!st.raw.roller){st.rolMig=true;save();console.info('bulut: roller panel/roller dokümanına taşınıyor')}
+    try{testSil()}catch(e){console.warn('bulut: test talep temizliği',e)}
     startApp(u.id)}
   function dinle(){if(st.unsub)return;st.unsub=st.col.onSnapshot({includeMetadataChanges:true},snap,e=>{console.warn('bulut okuma',e&&e.code);serit('Buluta bağlanılamadı');if(e&&e.code==='permission-denied'){st.unsub=null;tokKontrol(true)}})}
   /* oturum kontrolü: sunucu oturumu iptal ettiyse (şifre sıfırlama, pasif) token yenilemesi düşer → temiz çıkış */
@@ -2367,7 +2422,7 @@ const CL=(()=>{
     if(zorla&&st.user&&!st.mc){ /* token geçerli ama okuma yine reddediliyorsa: oturum sunucuda iptal edilmiş (şifre sıfırlama, pasif) */
       try{await st.col.doc('meta').get()}catch(e){if(e&&e.code==='permission-denied'){if(st.auth.currentUser)oturumBitti();return}}
       serit('Buluta bağlanılamadı');setTimeout(()=>{if(st.user&&!st.unsub&&!st.mc)dinle()},5000)}}
-  function birak(){if(st.unsub){try{st.unsub()}catch(e){}st.unsub=null}st.ready=false;st.first=false;st.base={};st.baseJ={};st.raw={};st.meta=null;st.force.clear()}
+  function birak(){if(st.unsub){try{st.unsub()}catch(e){}st.unsub=null}st.ready=false;st.first=false;st.base={};st.baseJ={};st.raw={};st.meta=null;st.force.clear();st.rolMap={};st.rolOn=false;st.rolMig=false;st.seqSet=null}
   async function authDegisti(u,zorla){
     $('#lgB')&&($('#lgB').disabled=false);
     if(!u){TOKROL=null;TOPLU=null;const vardi=!!st.user,istek=st.cikisIstek;st.cikisIstek=false;st.user=null;st.mc=false;birak();try{localStorage.removeItem(KEY)}catch(e){}
@@ -2375,7 +2430,7 @@ const CL=(()=>{
       if(AUTH||vardi||!st.boot){st.boot=true;if(AUTH)ACT.logout();else{kurulumKapat();PWU=null;showLogin();mesaj()}}return}
     st.boot=true;
     if(!zorla&&st.user===u.uid&&st.unsub)return;
-    st.user=u.uid;try{const t=await u.getIdTokenResult();st.rol=t.claims&&t.claims.rol||'user';st.mc=!!(t.claims&&t.claims.mc)}catch(e){st.rol='user';st.mc=false}
+    st.user=u.uid;st.rolUy=false;try{const t=await u.getIdTokenResult();st.rol=t.claims&&t.claims.rol||'user';st.mc=!!(t.claims&&t.claims.mc)}catch(e){st.rol='user';st.mc=false}
     TOKROL=st.rol;
     if(st.mc){ // mc:true token veri okuyamaz: sadece şifre belirleme ekranı
       if(st.unsub){try{st.unsub()}catch(e){}st.unsub=null}
@@ -2400,14 +2455,16 @@ const CL=(()=>{
       let v=null;try{v=JSON.parse(localStorage.getItem('ari-panel-v12')||'null')}catch(e){}
       if(v&&v.v===2){S=v;persMig();supInit();orgInit();formInit();catInit();pkInit();zmInit();depoInit();belgeInit();authInit();unvanInit();if(!S._temiz)S._temiz=TEMIZ;if(!S._demo)S._demo=DEMO_V;satNoMig()}
       try{rolMig()}catch(e){}
-      const ks=keys();const ts=firebase.firestore.FieldValue.serverTimestamp();
+      const ks=keys();const ts=firebase.firestore.FieldValue.serverTimestamp();st.rolMig=true;const rm=rolLocal();
       await st.db.runTransaction(async tx=>{const m=await tx.get(ref('meta'));if(m.exists)throw Object.assign(new Error('var'),{code:'already-exists'});
         for(const k of ks)txYaz(tx,k,S[k],0);
         for(const u of S.users||[]){if(!u.kadi)continue;const ov=pick(u);if(Object.keys(ov).length){txYaz(tx,'kisi_'+u.kadi,ov,0);st.kisi[u.kadi]=ov}}
+        txYaz(tx,'roller',rm,0);
         tx.set(ref('meta'),{v:1,t:ts,by:st.user})});
+      st.rolMap=rm;st.rolOn=true;st.rolMig=false;
       (S.users||[]).forEach(u=>GIZLI.forEach(f=>delete u[f]));try{localStorage.setItem(KEY,J(S))}catch(e){}
       kurulumKapat()
-    }catch(e){if(e&&e.code==='already-exists'){kurulumKapat();return}console.warn(e);er('Yüklenemedi, tekrar dene');b.disabled=false}}
+    }catch(e){st.rolMig=false;if(e&&e.code==='already-exists'){kurulumKapat();return}console.warn(e);er('Yüklenemedi, tekrar dene');b.disabled=false}}
   /* --- şifre işlemleri --- */
   async function pwSave(){
     if(!st.user||!st.mc){return signOut()}
@@ -2452,7 +2509,9 @@ const CL=(()=>{
     if(r.status===401){oturumBitti();return null}if(r.status===403){toast('Bu işlem için yetkin yok',1);return null}if(r.status!==200||!r.j||!Array.isArray(r.j.liste)){toast((r.j&&r.j.hata)||'Sunucuya ulaşılamadı',1);return null}
     return r.j.liste.filter(x=>x&&x.kadi&&x.gecici&&x.kadi!==st.user)}
   /* --- şerit --- */
-  function serit(m){let d=document.getElementById('bserit');if(!m){if(d)d.hidden=true;return}if(!d){d=document.createElement('div');d.id='bserit';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=m;d.hidden=false}
+  const ROLUY='Yetkilerin değişti. Tam geçerli olması için çıkış yapıp yeniden gir.';
+  function rolUyari(){st.rolUy=true;serit(ROLUY);try{toast(ROLUY)}catch(e){}}
+  function serit(m){if(!m&&st.rolUy&&st.user)m=ROLUY;let d=document.getElementById('bserit');if(!m){if(d)d.hidden=true;return}if(!d){d=document.createElement('div');d.id='bserit';d.setAttribute('role','status');document.body.appendChild(d)}d.textContent=m;d.hidden=false}
   function baslat(){
     st.boot=false;SIFRE_API={toplu,rol:rolVer};
     firebase.initializeApp(CFG);st.auth=firebase.auth();st.db=firebase.firestore();
@@ -4262,7 +4321,7 @@ function pkEditBody(id,scope){
   return`<div class="form">`+
     (full?`<div class="wide"><p class="small muted" style="margin:0">Personel no: <b>${u.no||'kayıtta otomatik verilir'}</b> ${u.no?'(değişmez)':''}</p></div>
     <div><label for="pkAd">Ad</label><input id="pkAd" value="${esc(u.ad)}" autocomplete="off"></div><div><label for="pkSo">Soyad</label><input id="pkSo" value="${esc(u.soyad)}" autocomplete="off"></div>
-    <div><label for="pkBi">Birim</label><select id="pkBi">${birimOpts(u.birim)}</select></div><div><label for="pkGo">Görev</label><input id="pkGo" value="${esc(u.unvan)}"></div><div><label for="pkBo">Bölüm</label><select id="pkBo">${opt('','Bölüm yok',!u.bolum)}${bolumList().map(b=>opt(b,bolumAd(b),b===u.bolum)).join('')}</select></div>
+    <div><label for="pkBi">Birim</label>${admOK()?`<select id="pkBi">${birimOpts(u.birim)}</select>`:`<input id="pkBi" value="${esc(u.birim||'Atanmadı')}" readonly aria-readonly="true" style="opacity:.65;cursor:default;box-shadow:none" aria-describedby="pkBiH"><small id="pkBiH" class="muted">Birimi ve yetkileri yönetici verir.</small>`}</div><div><label for="pkGo">Görev</label><input id="pkGo" value="${esc(u.unvan)}"></div><div><label for="pkBo">Bölüm</label><select id="pkBo">${opt('','Bölüm yok',!u.bolum)}${bolumList().map(b=>opt(b,bolumAd(b),b===u.bolum)).join('')}</select></div>
     <div><label for="pkGi">İşe giriş tarihi</label><input type="date" id="pkGi" value="${esc(u.giris)}"></div><div><label for="pkDg">Doğum tarihi</label><input type="date" id="pkDg" value="${esc(u.id?pkDog(u):'')}"></div>
     <div><label for="pkKn">Kan grubu</label><select id="pkKn">${opt('','Seçilmedi',!u.kan)}${KANS.map(k=>opt(k,k,k===u.kan)).join('')}</select></div><div><label for="pkDh">Dahili</label><input id="pkDh" inputmode="numeric" value="${esc(u.dah)}"></div>
     <div><label for="pkEp">E-posta</label><input id="pkEp" type="email" inputmode="email" value="${esc(u.eposta)}" placeholder="ad.soyad@aritesisleri.example"></div>`:'')+
@@ -4286,7 +4345,7 @@ function pkRead(scope){
     const gi=val('pkGi');if(!gi)return{err:'İşe giriş tarihini gir'};const dg=val('pkDg');if(dg&&(dg>TODAY||dg<'1930-01-01'))return{err:'Doğum tarihini kontrol et'};
     const ep=val('pkEp').trim();if(ep&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(ep))return{err:'E-posta adresini kontrol et'};
     const dh=val('pkDh').trim();if(dh&&!/^[\d\s]{2,8}$/.test(dh))return{err:'Dahili sadece rakam olmalı'};
-    Object.assign(o,{ad,soyad:so,birim:val('pkBi'),bolum:val('pkBo'),unvan:val('pkGo').trim()||'Personel',giris:gi,dog:dg,kan:val('pkKn'),dah:dh,eposta:ep});
+    if(admOK())o.birim=val('pkBi');Object.assign(o,{ad,soyad:so,bolum:val('pkBo'),unvan:val('pkGo').trim()||'Personel',giris:gi,dog:dg,kan:val('pkKn'),dah:dh,eposta:ep});
     const ak=document.getElementById('pkAk');if(ak)o.pasif=!ak.checked}
   return{o}}
 ACT.pkSave=id=>{const u=U(id);if(id&&!u)return;const sc=id?(TMP.pkSc==='self'&&u&&u.id===S.me?'self':pkEditScope(u)):(pkMgr()?'full':'');if(!sc)return toast('Bu kartı düzenleme yetkin yok',1);
@@ -4299,7 +4358,7 @@ ACT.pkPasifZim=id=>{TMP.pkPend=null;if(!zmMgr())return;ui().pkTab={u:id,t:'zimme
 ACT.pkPasifGo=()=>{const p=TMP.pkPend;TMP.pkPend=null;if(!p||!pkMgr())return;pkApply(p.id,p.o,p.sc)};
 function pkApply(id,o,sc){
   let u=U(id);const yeni=!u;const ch=[];
-  if(yeni){u={id:'u'+Date.now().toString(36),roller:['personel'],yon:null,lok:[],off:false,pasif:false,bolum:'',acil:[],dog:'',kan:'',cep:'',dah:'',eposta:'',adres:'',no:pkNoNext()};S.pk.max=u.no;S.users.push(u)}
+  if(yeni){u={id:'u'+Date.now().toString(36),birim:'',roller:['personel'],yon:null,lok:[],off:false,pasif:false,bolum:'',acil:[],dog:'',kan:'',cep:'',dah:'',eposta:'',adres:'',no:pkNoNext()};S.pk.max=u.no;S.users.push(u)}
   const set=(k,lab,cur)=>{if(!(k in o))return;const c=cur!==undefined?cur:u[k];if(String(c??'')!==String(o[k]??'')){ch.push(lab);u[k]=o[k]}};
   set('ad','ad soyad');if('soyad' in o&&o.soyad!==u.soyad){if(!ch.includes('ad soyad'))ch.push('ad soyad');u.soyad=o.soyad}
   set('birim','birim');set('bolum','bölüm');set('unvan','görev');set('giris','işe giriş');set('dah','dahili');set('eposta','e-posta');
@@ -5655,17 +5714,23 @@ function admYetki(){
   const q=trFold(admA().yQ||'');
   const arr=S.users.filter(u=>!u.pasif&&(!q||trFold(u.ad+' '+u.soyad+' '+(u.birim||'')+' '+(u.bolum||'')+' '+u.unvan).includes(q))).sort((a,b)=>(a.no||1e9)-(b.no||1e9));
   const row=u=>`<button type="button" class="am ytr" data-act="ytEd" data-id="${esc(u.id)}"><span class="pkav">${esc(ini(u))}</span><b>${esc(u.ad+' '+u.soyad)}</b><span class="rdots">${ico('more',20)}</span><small>${esc(u.birim||'Birim yok')}${u.kadi?' · @'+esc(u.kadi):''}</small><span class="rst">${u.roller.filter(r=>r!=='personel').map(r=>chip(ROL[r]||r,r==='admin'?'wait':'')).join('')||chip('Personel')}</span></button>`;
-  return head('Yetkiler','Kişiye dokun, rollerini ve birimini değiştir. Yönetici rolü buradan verilmez.')+admSearch('admQy','yQ','Ara: ad, birim')+
+  return head('Yetkiler','Kişiye dokun, rollerini ve birimini değiştir. Yönetici rolünü de buradan verirsin. Değişiklik kişi yeniden girince tam geçerli olur.')+admSearch('admQy','yQ','Ara: ad, birim')+
     (arr.length?`<div class="card flush ytl">${arr.map(row).join('')}</div>`:admEmpty('search','Kimse bulunamadı.','Aramayı değiştir.'))}
-ACT.ytEd=id=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);const u=U(id);if(!u)return;const self=u.id===S.me;
+const admSay=()=>S.users.filter(x=>!x.pasif&&(x.roller||[]).includes('admin')).length;
+ACT.ytEd=id=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);const u=U(id);if(!u)return;const self=u.id===S.me;const sonAdm=u.roller.includes('admin')&&admSay()<=1;
   const body=`<p class="muted small" style="margin:0 0 10px">${esc([u.unvan,u.kadi?'@'+u.kadi:''].filter(Boolean).join(' · '))}</p>`+
-    (self?`<p class="callout" style="margin:0 0 10px">Kendi yetkilerini değiştiremezsin. Yönetici her zaman tüm yetkilere sahiptir.</p>`:'')+
+    (self?`<p class="callout" style="margin:0 0 10px">Kendi yetkilerini değiştiremezsin. Yönetici her zaman tüm yetkilere sahiptir; kendi yöneticiliğini kaldıramazsın.</p>`:sonAdm?`<p class="callout" style="margin:0 0 10px">Son yönetici bu kişi. Yöneticiliği kaldırılamaz, önce başka birine ver.</p>`:'')+
     `<div class="form"><div class="wide"><label for="ytB">Birim</label><select id="ytB"${self?' disabled':''}>${birimOpts(u.birim)}</select></div>`+
-    `<div class="wide"><label>Roller</label><div class="btns ytrol">${YT_ROL().map(r=>{const kil=self||r==='personel'||r==='admin';return`<label class="chk"><input type="checkbox" data-yrol="${r}"${u.roller.includes(r)||r==='personel'?' checked':''}${kil?' disabled':''}> ${esc(ROL[r])}${r==='admin'?' <small class="muted">(verilemez)</small>':''}</label>`}).join('')}</div></div></div>`;
+    `<div class="wide"><label>Roller</label><div class="btns ytrol">${YT_ROL().map(r=>{const kil=self||r==='personel'||(r==='admin'&&sonAdm);return`<label class="chk"><input type="checkbox" data-yrol="${r}"${u.roller.includes(r)||r==='personel'?' checked':''}${kil?' disabled':''}> ${esc(ROL[r])}${r==='admin'&&!self?' <small class="muted">'+(sonAdm?'(son yönetici, kaldırılamaz)':'(yönetim paneli ve tüm yetkiler)')+'</small>':''}</label>`}).join('')}</div></div></div>`+
+    (self?'':`<p class="muted small" style="margin:10px 0 0">Değişiklik kişi yeniden girince tam geçerli olur.</p>`);
   openM('Yetkiler · '+u.ad+' '+u.soyad,body,self?B('Kapat','closeM','','pri'):B('Vazgeç','closeM','')+B('Kaydet','ytSave',id,'pri'))};
 ACT.ytSave=async id=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);const u=U(id);if(!u)return;if(u.id===S.me)return toast('Kendi yetkilerini değiştiremezsin',1);
-  const sec=new Set(Array.from(document.querySelectorAll('[data-yrol]:checked')).map(i=>i.dataset.yrol));sec.add('personel');sec.delete('admin');if(u.roller.includes('admin'))sec.add('admin');
+  const sec=new Set(Array.from(document.querySelectorAll('[data-yrol]:checked')).map(i=>i.dataset.yrol));sec.add('personel');
+  const admV=sec.has('admin')&&!u.roller.includes('admin'),admA=!sec.has('admin')&&u.roller.includes('admin');
+  if(admA&&admSay()<=1)return toast('Son yöneticinin yöneticiliği kaldırılamaz',1);
+  if(admV)YT_ROL().forEach(r=>sec.add(r));   // Yönetici = tüm yetkiler
   const roller=YT_ROL().filter(r=>sec.has(r)),birim=val('ytB');
+  if((admV||admA)&&!TMP.ytOk){const ad=u.ad+' '+u.soyad;return cfmAsk({baslik:admV?ad+' yönetici olsun mu?':ad+' yöneticilikten çıkarılsın mı?',metin:admV?'Yönetim paneline, şifre yönetimine ve tüm yetkilere erişecek. Tam geçerli olması için kişinin çıkış yapıp yeniden girmesi gerekir.':'Yönetim paneline erişimi kalkar. Diğer işaretli rolleri kalır. Tam geçerli olması için kişinin çıkış yapıp yeniden girmesi gerekir.',iptal:'Vazgeç',ok:admV?'Evet, yönetici yap':'Evet, çıkar',onOk:()=>{TMP.ytOk=1;Promise.resolve(ACT.ytSave(id)).finally(()=>{TMP.ytOk=0})}})}
   if(JSON.stringify(roller)===JSON.stringify(u.roller)&&birim===(u.birim||''))return toast('Değişiklik yok');
   const r0=srvRol(u),r1=srvRol({roller});
   if(r0!==r1&&u.kadi&&SIFRE_API){const b=document.querySelector('[data-act=ytSave]');if(b)b.disabled=true;const ok=await SIFRE_API.rol(u,r1);if(b)b.disabled=false;if(!ok)return}
@@ -5673,7 +5738,7 @@ ACT.ytSave=async id=>{if(!admOK())return toast('Bu işlem için yetkin yok',1);c
   u.roller=roller;if(birim!==(u.birim||''))u.birim=birim;PMC=null;
   const yeni=roller.filter(r=>r!=='personel').map(r=>ROL[r]).join(', ')||'Personel';
   L('Yetki değişti: '+u.ad+' '+u.soyad+' → '+yeni+(birim?' ('+birim+')':''),'kisi-'+u.id);save();render();
-  sonuc({baslik:'Yetkiler kaydedildi',acik:u.ad+' '+u.soyad+': '+eski+' → '+yeni+'.'+(r0!==r1?' Sunucu rolü de güncellendi ('+r1+').':'')+' Kişinin ekranı birkaç saniye içinde değişir.',ikon:'check',kime:[],btn:'Tamam'})};
+  sonuc({baslik:'Yetkiler kaydedildi',acik:u.ad+' '+u.soyad+': '+eski+' → '+yeni+'.'+(r0!==r1?' Sunucu rolü de güncellendi ('+r1+').':'')+(admV?' Yönetim paneli kişi çıkış yapıp yeniden girince açılır.':admA?' Yönetim paneli kişinin ekranından hemen kalkar; sunucu yetkisi kişi yeniden girince düşer.':' Kişinin ekranı birkaç saniye içinde değişir; tam geçerli olması için yeniden girmesi gerekir.'),ikon:'check',kime:[],btn:'Tamam'})};
 /* ---- şifre yönetimi (sadece yönetici, bulutta) ---- */
 function admSifre(){
   const on=!!SIFRE_API,n=S.users.filter(u=>!u.pasif&&u.kadi&&u.id!==S.me).length;
