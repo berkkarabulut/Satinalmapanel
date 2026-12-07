@@ -1601,6 +1601,10 @@ main:has(>.sfpg) .demo{display:none}
 .tpg.lp .lpb .stky,.tpg.lp .lpb .stkt,.tpg.lp .lpb .mgh,.tpg.lp .lpb .kkv .kkgh{top:0}
 .tpg{--tpTop:60px;--tpBot:0px;box-sizing:border-box;height:calc(100vh - var(--tpTop) - var(--tpBot));height:calc(100dvh - var(--tpTop) - var(--tpBot));display:flex;flex-direction:column;min-height:0;padding:12px clamp(12px,2vw,24px) 10px;overflow:hidden}
 main:has(>.tpg){padding:0!important;max-width:none!important}
+/* kısa masaüstü ekran (Berk 7 Ara): tek ekran düzeni kapanır, sayfa bütün halinde kayar; iç kutular ezilmesin */
+@media(min-width:821px) and (max-height:759px){.tpg{height:auto!important;overflow:visible!important;min-height:calc(100dvh - 60px)}
+.tpg .tpb,.tpg .lpb,.tpg.md>section,.tpg .mdd,.tpg .mdl,.lpb>.plist,.plist:not(.pick) .plsc{overflow:visible!important;flex:none!important;min-height:auto!important;max-height:none!important;height:auto!important}
+.ytl{max-height:none;overflow:visible}}
 main:has(>.tpg) .demo{display:none}
 main>.tpg .empty{padding:24px 12px}
 @media(max-width:820px){.tpg:not(.det){--tpBot:calc(68px + env(safe-area-inset-bottom,0px))}}
