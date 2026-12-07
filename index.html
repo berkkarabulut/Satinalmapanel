@@ -102,7 +102,7 @@ section{margin-bottom:22px}
 .mini{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mstat{all:unset;box-sizing:border-box;cursor:pointer;background:var(--panel);border-radius:10px;padding:10px 12px}.mstat b{display:block;font:700 22px "Inter Tight",sans-serif}.mstat span{font-size:12px;color:var(--mute)}.mstat.hot{background:var(--coralbg)}.mstat.hot b{color:var(--coralink)}
 @media(max-width:980px){.homegrid{grid-template-columns:minmax(0,1fr)}}
 /* masaüstü ana sayfa: tek ekran, alt kısım kendi kutusunda kayar */
-@media(min-width:821px){main:has(>.homegrid){box-sizing:border-box;height:calc(100vh - 60px);height:calc(100dvh - 60px);display:flex;flex-direction:column;overflow:hidden;padding-top:16px;padding-bottom:12px}main:has(>.homegrid)>*{flex:none}main:has(>.homegrid)>.homegrid{flex:1 1 0;min-height:0;align-items:stretch}main:has(>.homegrid)>.homegrid>.hmainc,main:has(>.homegrid)>.homegrid>.hside{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:6px}}
+@media(min-width:981px) and (min-height:860px){main:has(>.homegrid){box-sizing:border-box;height:calc(100vh - 60px);height:calc(100dvh - 60px);display:flex;flex-direction:column;overflow:hidden;padding-top:16px;padding-bottom:12px}main:has(>.homegrid)>*{flex:none}main:has(>.homegrid)>.homegrid{flex:1 1 0;min-height:0;align-items:stretch}main:has(>.homegrid)>.homegrid>.hmainc,main:has(>.homegrid)>.homegrid>.hside{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding-bottom:6px}}
 @media(max-width:600px){.hrow{flex-wrap:wrap;gap:4px 10px}.hverb{width:100%;padding-left:0}.hrow .udot{order:-1}}
 .tasks{display:grid;gap:10px}
 .task,.qa,.rrow,.row{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
@@ -3440,7 +3440,7 @@ const lstQ=(sel,ph)=>`<input type="search" class="srch lstq" data-lq="${sel}" pl
 const pQ=p=>esc(trFold(p.ad+' '+(p.mkod||'')));
 const pMk=p=>p.mkod?`<small class="mkd" style="display:block">${esc(p.mkod)}</small>`:'';
 const rwKd=k=>!k.u&&!!(k.kd||String(k.ad||'').trim()); const rwHead=k=>opt('','Ürün seç…',!k.u&&!rwKd(k))+opt('__kd','Listede yok, adını yazacağım',rwKd(k)); const rwOpts=(k,lz)=>{const q=trFold(k._s||'');const pl=x=>opt(x.id,x.ad+' ('+x.b+')'+(x.mkod?' · '+x.mkod:''),true);if(lz&&!q&&PA().length>60){const p=k.u&&PA().find(x=>x.id===k.u);return rwHead(k)+(p?pl(p):'')}return rwHead(k)+PA().filter(x=>!q||x.id===k.u||trFold(x.ad+' '+(x.mkod||'')+' '+(x.kod||'')).includes(q)).map(x=>opt(x.id,x.ad+' ('+x.b+')'+(x.mkod?' · '+x.mkod:''),k.u===x.id)).join('')};
-const RWC_MAX=40;
+const RWC_MAX=Infinity; /* Berk 7 Ara: tüm ürünler görünsün, "N ürün daha var" yok */
 function rwcList(inp){const k=RW(inp.dataset.p)[+inp.dataset.i];if(!k)return;const box=inp.nextElementSibling;const q=trFold(inp.dataset.q||'');
   const all=PA().filter(x=>!q||trFold(x.ad+' '+(x.mkod||'')+' '+(x.kod||'')).includes(q)).sort((a,b)=>{if(q){const sa=trFold(a.ad).startsWith(q)?0:1,sb=trFold(b.ad).startsWith(q)?0:1;if(sa!==sb)return sa-sb}return a.ad.localeCompare(b.ad,'tr')});
   const L=all.slice(0,RWC_MAX);
