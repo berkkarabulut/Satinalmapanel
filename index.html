@@ -664,6 +664,7 @@ details>summary{display:flex;align-items:center;gap:6px;min-height:44px}details>
 @media(min-width:900px){.otbar{position:sticky;bottom:12px;z-index:6;margin:10px 0 0;padding:12px 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 -6px 18px rgb(0 0 0/.18);display:flex;align-items:center;gap:12px}}
 .otdr{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:3px}.otdrh{display:flex;justify-content:space-between;gap:10px}.otdri{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
 @media(max-width:600px){.otibr,.otil,.otac{margin-left:0}}
+.otuy{background:rgba(227,189,74,.24);color:var(--ink);border-left:4px solid #e3bd4a}
 .otdoc{position:relative;font-size:13.5px;color:#1c1a16;line-height:1.5}.otdoc p{margin:0 0 10px}
 .otwm{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:96px;font-weight:800;color:rgba(200,60,40,.09);transform:rotate(-20deg);pointer-events:none}
 .otdh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.otdu{font-size:15px}.otdm{text-align:right;font-size:13px}.otdm b{display:inline-block;min-width:44px}
@@ -3934,7 +3935,7 @@ ACT.otOlus=()=>{if(!otOK())return toast('Bu işlem için yetkin yok',1);const o=
   otL().push(ot);sat.forEach(x=>x.inv.forEach(id=>{const i=S.invs.find(v=>v.id===id);if(i)i.ot=ot.id}));
   L('Ödeme talimatı hazırladı: '+otNo(ot)+' ('+sat.length+' firma, '+tl(otTop(ot))+')',ot.id);
   notify(S.users.filter(u=>u.id!==S.me&&(u.roller||[]).some(r=>r==='muhasebe'||r==='finans')).map(u=>u.id),otNo(ot)+': ödeme talimatı hazırlandı, imzaya hazır ('+tl(otTop(ot))+')','odeme-'+ot.id);
-  delete ui().ot;save();go('odeme-'+ot.id);setTimeout(()=>ACT.otBas(ot.id),60)};
+  delete ui().ot;save();go('odeme-'+ot.id);setTimeout(()=>ACT.otBas(ot.id,true),60)};
 
 /* belge */
 function otDoc(o){const b=o.banka||otA();const top=otTop(o);const den=ibanDen(b.iban)||(o.satir||[]).some(x=>ibanDen(x.iban));const nInv=(o.satir||[]).reduce((s,x)=>s+(x.inv||[]).length,0);
@@ -3949,7 +3950,9 @@ function otDoc(o){const b=o.banka||otA();const top=otTop(o);const den=ibanDen(b.
   <p>Gereğini bilgilerinize arz ederiz.</p>
   <div class="otsg zcut"><div class="otsb"><b>Yetkili</b><div class="otsl"><span>Ad Soyad:</span><i></i></div><div class="otsl"><span>Unvan:</span><i></i></div><div class="otsk">İmza / Kaşe</div></div></div>
   <div class="zft">Arı Paneli · Ödeme talimatı ${esc(otNo(o))} · ${(o.satir||[]).length} firma · ${nInv} fatura</div></div>`}}
-ACT.otBas=id=>{const o=otL().find(x=>x.id===id);if(!o||!otOK())return;if(o.d==='iptal')return toast('İptal edilen talimat yazdırılamaz',1);zmShow(otDoc(o))};
+ACT.otBas=(id,ilk)=>{const o=otL().find(x=>x.id===id);if(!o||!otOK())return;if(o.d==='iptal')return toast('İptal edilen talimat yazdırılamaz',1);const d=otDoc(o);
+  if(ilk!==true)d.info=`<b>Bu talimat daha önce oluşturuldu</b> · ${esc(nm(o.by))}${o.olus?', '+esc(o.olus):''}. Aynı numarayla (${esc(otNo(o))}) tekrar görüntülüyorsun. `+(o.d==='odendi'?`<b>Ödemesi ${esc(trD(o.odT))} tarihinde yapıldı, bankaya tekrar verme.</b>`:'Bankaya daha önce verdiysen ikinci kez verme.');
+  zmShow(d)};
 
 /* detay */
 function otPage(o){const a=o.banka||otA();const top=otTop(o);
@@ -3958,8 +3961,8 @@ function otPage(o){const a=o.banka||otA();const top=otTop(o);
   if(o.d==='iptal')h+=`<div class="callout red">İptal edildi${o.ipBy?' · '+esc(nm(o.ipBy)):''}${o.ipT?' · '+esc(o.ipT):''}${o.ipN?'. Gerekçe: '+esc(o.ipN):''}. Faturaları yeniden seçilebilir.</div>`;
   h+=`<section class="card"><h2 class="sh">Bilgiler</h2>${kvH([['Gönderen hesap',a.banka+' · '+a.sube],['Şirket IBAN',ibanF(a.iban)],['Hazırlayan',nm(o.by)+(o.olus?' · '+o.olus:'')],...(o.d==='odendi'?[['Ödeme tarihi',trD(o.odT)+(o.odBy?' · '+nm(o.odBy):'')]]:[])])}</section>`;
   h+=`<section class="card"><h2 class="sh">Firmalar <span class="cnt">${(o.satir||[]).length}</span></h2><div class="list">${(o.satir||[]).map(x=>`<div class="otdr"><div class="otdrh"><b>${esc(x.td)}</b><b>${tl(x.tutar)}</b></div><small class="otib">${esc(ibanF(x.iban))}</small><small class="muted">${esc(x.acik)}</small><div class="otdri">${(x.inv||[]).map(id=>{const i=S.invs.find(v=>v.id===id);return i?`<button type="button" class="btn sm" data-act="go" data-id="fatura-${esc(i.id)}">${esc(i.no)}</button>`:`<span class="chip">${esc(id)} (silinmiş)</span>`}).join('')}</div></div>`).join('')}</div></section>`;
-  const f=[];if(o.d!=='iptal')f.push(B('Yazdır / PDF','otBas',o.id,o.d==='hazir'?'':'pri'));
-  if(otOK()){if(o.d==='hazir'){f.push(B('Ödendi olarak işaretle','otOde',o.id,'pri'));f.push(B('İptal et','otIptal',o.id,'danger'))}else if(o.d==='odendi')f.push(B('Ödendi işaretini geri al','otGeri',o.id))}
+  const f=[];if(o.d!=='iptal')f.push(B('Talimatı görüntüle / yazdır','otBas',o.id,'pri'));
+  if(otOK()){if(o.d==='hazir'){f.push(B('Ödendi olarak işaretle','otOde',o.id));f.push(B('İptal et','otIptal',o.id,'danger'))}else if(o.d==='odendi')f.push(B('Ödendi işaretini geri al','otGeri',o.id))}
   if(f.length)h+=`<div class="btns" style="margin-top:12px">${f.join('')}</div>`;
   return h}
 ACT.otOde=id=>{const o=otL().find(x=>x.id===id);if(!o||!otOK()||o.d!=='hazir')return;openM('Ödendi olarak işaretle',`<p style="margin-top:0"><b>${esc(otNo(o))}</b> · ${(o.satir||[]).length} firma · ${tl(otTop(o))}</p><div class="form"><div><label for="otOT">Ödeme tarihi</label><input type="date" id="otOT" value="${TODAY}" max="${TODAY}"></div></div><p class="small muted" style="margin:8px 0 0">Bağlı ${(o.satir||[]).reduce((s,x)=>s+(x.inv||[]).length,0)} fatura da ödendi olarak işaretlenir.</p>`,B('Vazgeç','closeM')+B('Ödendi','otOdeOk',id,'pri'))};
@@ -4940,7 +4943,7 @@ function zmDoc(kind,recs,p,bn){
   <p class="zmet">${esc(txt)}</p><div class="zsgs">${iade?sig('İade eden',veren)+sig('İade alan',alan):sig('Teslim eden',veren)+sig('Teslim alan',alan)}</div><div class="zft">Arı Spor ve Dinlenme Tesisleri · ${esc(trD(TODAY))} tarihinde basıldı</div>`}}
 function zmShow(d){
   let el=document.getElementById('zpr');if(!el){el=document.createElement('div');el.id='zpr';el.className='zpr';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.hidden=true;document.body.appendChild(el)}
-  ZPR=d;closeM();el.innerHTML=`<div class="zbar"><span class="zbt">${d.hazir?'Tutanak hazır · ':''}${esc(d.title)}${d.bn?' · '+esc(d.bn.no):''}</span>${B('Yazdır','zmPrintDo','','pri')}${B(d.hazir?'PDF':'PDF indir','zmPdf')}${B(d.hazir?'Sonra':'Kapat','zmPrintClose')}</div>${d.hazir?'<div class="afinfo">İmza için çıkarılacak: kutular boş, diğer her şey dolu. Numara basılıdır, kâğıtla kabulde bu numarayla ilişkilendirilir.</div>':''}<div class="zwrap"><div class="zsheet${d.land?' zl':''}" id="zsheet">${d.html}</div></div>`;el.hidden=false;el.scrollTop=0;document.body.classList.add('zshow');zFit()}
+  ZPR=d;closeM();el.innerHTML=`<div class="zbar"><span class="zbt">${d.hazir?'Tutanak hazır · ':''}${esc(d.title)}${d.bn?' · '+esc(d.bn.no):''}</span>${B('Yazdır','zmPrintDo','','pri')}${B(d.hazir?'PDF':'PDF indir','zmPdf')}${B(d.hazir?'Sonra':'Kapat','zmPrintClose')}</div>${d.hazir?'<div class="afinfo">İmza için çıkarılacak: kutular boş, diğer her şey dolu. Numara basılıdır, kâğıtla kabulde bu numarayla ilişkilendirilir.</div>':''}${d.info?'<div class="afinfo otuy">'+d.info+'</div>':''}<div class="zwrap"><div class="zsheet${d.land?' zl':''}" id="zsheet">${d.html}</div></div>`;el.hidden=false;el.scrollTop=0;document.body.classList.add('zshow');zFit()}
 function zmPrintClose(){const el=document.getElementById('zpr');if(el&&!el.hidden){el.hidden=true;el.innerHTML=''}document.body.classList.remove('zprn','zshow');ZPR=null;AFP=null}
 ACT.zmPrintClose=()=>zmPrintClose();
 ACT.zmPrint=v=>{v=String(v);const t=v.slice(0,v.indexOf(':')),k=v.slice(v.indexOf(':')+1);let recs=[],kind='teslim';
