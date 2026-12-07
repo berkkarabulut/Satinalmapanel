@@ -2491,6 +2491,15 @@ const CL=(()=>{
       if(S.seq&&typeof S.seq==='object'&&(+S.seq.sa||0)<=ust&&mx<ust){S.seq.sa=mx;st.seqSet={sa:mx,ust}}
       L('[Admin] Bulut test talepleri temizlendi ('+ids.length+' talep, '+nN+' bildirim, '+nL+' kayıt); talep sayacı geri alındı','')}
     S.ayar.testSil=TSIL;console.info('bulut: test talep temizliği',ids,nN,nL);save()}
+  /* --- tek seferlik: kişisel bilgileri sil (Berk 7 Ara 2026, KVKK): cep, adres, acil kişi, kan grubu, e-posta, doğum tarihi.
+     Kalanlar: ad soyad, birim, bölüm, unvan, rol, yönetici, personel no, dahili, işe giriş. kisi_ belgeleri cep/adres/acil olmadan yeniden yazılır. --- */
+  const KSIL='2026-12-07-kisisel-sil', KSA=['cep','adres','acil','kan','eposta','dog','dogDemo'];
+  function kisiSil(){
+    if(!admin()||st.user!=='berk.karabulut'||!Array.isArray(S.users))return;
+    if(!S.ayar||typeof S.ayar!=='object')S.ayar={};if(S.ayar.kisiSil===KSIL)return;
+    if(/[?&]stub=1(&|$)/.test(location.search)&&!window.__KISISIL_TEST)return;
+    let n=0;for(const u of S.users){if(!u)continue;let d=false;for(const f of KSA)if(u[f]!==undefined){delete u[f];d=true}if(d)n++}
+    S.ayar.kisiSil=KSIL;L('[Admin] Kişisel bilgiler silindi (cep, adres, acil kişi, kan grubu, e-posta, doğum tarihi): '+n+' kişi','');console.info('bulut: kişisel bilgiler silindi',n);save()}
   /* --- tek seferlik: tedarikçi kartlarına deneme IBAN'ı (TR + 24 tane 2), Berk istedi 7 Ara 2026; gerçek IBAN'lar sonra girilecek --- */
   const ISIL='2026-12-07-deneme-iban';
   function ibanTest(){
@@ -2584,6 +2593,7 @@ const CL=(()=>{
     try{testSil()}catch(e){console.warn('bulut: test talep temizliği',e)}
     try{demoSil()}catch(e){console.warn('bulut: demo temizliği',e)}
     try{ibanTest()}catch(e){console.warn('bulut: deneme IBAN',e)}
+    try{kisiSil()}catch(e){console.warn('bulut: kişisel bilgi silme',e)}
     startApp(u.id)}
   function dinle(){if(st.unsub)return;st.unsub=st.col.onSnapshot({includeMetadataChanges:true},snap,e=>{console.warn('bulut okuma',e&&e.code);serit('Buluta bağlanılamadı');if(e&&e.code==='permission-denied'){st.unsub=null;tokKontrol(true)}})}
   /* oturum kontrolü: sunucu oturumu iptal ettiyse (şifre sıfırlama, pasif) token yenilemesi düşer → temiz çıkış */
