@@ -566,11 +566,11 @@ details>summary{display:flex;align-items:center;gap:6px;min-height:44px}details>
 .ftdoc{display:flex;flex-direction:column}
 .ftdoc .ftlogo{height:58px;width:auto;flex:none;display:block}
 .ftdoc .zdh{border-bottom-width:2px;border-bottom-color:#c9a227}
-.ftdoc .zo{color:#b08d1e;letter-spacing:.08em;font-size:12px}.ftdoc .zdt{font-size:24px}
+.ftdoc .zo{color:#b08d1e;letter-spacing:.03em;font-size:14.5px}.ftdoc .zdt{font-size:15px;margin-top:1px;letter-spacing:.01em}
 .ftdoc .ftsec{color:#b08d1e;font-size:11.5px;letter-spacing:.16em;margin:18px 0 8px}
 .ftdoc .zper.ftev{background:#fbf8ee;border-color:#d9d2be;padding:14px 16px;row-gap:14px}
 .ftdoc .ftkb{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border-bottom:1.5px solid #c9a227;padding:0 0 5px;margin:0 0 12px}
-.ftdoc .ftkb b{font-size:15px}.ftdoc .ftkb span{font-size:13px;font-weight:700;color:#b08d1e}
+.ftdoc .ftkb b{font-size:15px}.ftdoc .ftkbn{flex-basis:100%;font-size:11.5px;color:#6e675a;font-weight:400}.ftdoc .ftad{color:#6e675a;font-size:12px}.ftdoc .ftkb span{font-size:13px;font-weight:700;color:#b08d1e}
 .ftdoc .ftm{column-gap:36px}.ftdoc .ftmg{margin-bottom:14px}
 .ftdoc .ftmg h4{border-bottom:0;padding-bottom:0;margin-bottom:5px;font-size:14px}
 .ftdoc .ftmg li{font-size:13.5px;padding-top:3px;padding-bottom:3px}.ftdoc .ftmg li::before{background:#c9a227}
@@ -4983,7 +4983,7 @@ function zmTab(u){const all=S.zimmet.filter(z=>z.kisi===u.id&&zmCanSee(z));const
    Sıra tür+yıl+kısaltma başına tutulur (S.seq.belge), yılbaşında sıfırlanır, numara asla tekrar verilmez; iptal edilen numara boş kalır.
    S.belge: {no, tur, yil, ks, sira, il (ilgili kayıt anahtarı), ilt (ilgili kayıt yazısı), by, ts, bas (basım sayısı), son, iptal:{by,ts,ger}|null}.
    Yeni tür eklemek için BELGE_TUR'a bir satır yeter; ZT/ZI aynı ilgili kayıt için aynı numarayı yeniden kullanır (belgeFor), TF her basımda yeni numara alır (belgeNo). */
-const BELGE_TUR={TF:'Talep formu',ZT:'Zimmet teslim tutanağı',ZI:'Zimmet iade tutanağı',SF:'Sipariş formu',AL:'Alım listesi',FT:'Fiyat teklifi (kokteyl)'};
+const BELGE_TUR={TF:'Talep formu',ZT:'Zimmet teslim tutanağı',ZI:'Zimmet iade tutanağı',SF:'Sipariş formu',AL:'Alım listesi',FT:'Organizasyon fiyat teklifi'};
 const ksAsc=t=>String(t||'').toLocaleUpperCase('tr').replace(/Ç/g,'C').replace(/Ğ/g,'G').replace(/İ/g,'I').replace(/Ö/g,'O').replace(/Ş/g,'S').replace(/Ü/g,'U').replace(/[^A-Z]/g,'');
 function ksDerive(u,used){const aw=String(u.ad||'').trim().split(/\s+/).map(ksAsc).filter(Boolean),sw=ksAsc(u.soyad);const f0=(aw[0]||'X')[0],a0=(aw[aw.length-1]||'X')[0],a1=(aw[aw.length-1]||'XX')[1]||'X',s0=(sw||'X')[0],s1=(sw||'XX')[1]||'X';
   const c=[a0+s0,a0+s0+s1,f0+a0+s0,a0+a1+s0,f0+s0+s1];for(let i=0;i<26;i++)c.push(a0+s0+String.fromCharCode(65+i));
@@ -4998,8 +4998,11 @@ function belgeInit(){
 const ksOf=id=>{const u=U(id);if(u&&!/^[A-Z]{2,3}$/.test(u.kisaltma||''))belgeInit();return u?u.kisaltma:'XX'};
 const belgeGet=no=>S.belge.find(b=>b.no===no);
 /* yeni numara ver (her çağrıda yeni). il: ilgili kayıt anahtarı, txt: kullanıcıya gösterilen ilgili kayıt yazısı */
-function belgeNo(tur,il,txt){belgeInit();if(!BELGE_TUR[tur])return null;const yil=+TODAY.slice(0,4),ks=ksOf(S.me),k=tur+'|'+yil+'|'+ks;let n=(S.seq.belge[k]||0)+1;
-  const no=()=>tur+'-'+yil+'-'+ks+'-'+String(n).padStart(4,'0');while(S.belge.some(b=>b.no===no()))n++;S.seq.belge[k]=n;
+/* Organizasyon fiyat teklifi: OFT-YIL-001 biçiminde, kişi kısaltması yok, herkes için tek sıra. OFT-2026-001 elle hazırlanan Word teklifine verildi, panel 002'den başlar. */
+const OFT_ELLE={2026:1};
+function belgeNo(tur,il,txt){belgeInit();if(!BELGE_TUR[tur])return null;const yil=+TODAY.slice(0,4),oft=tur==='FT',ks=oft?'':ksOf(S.me),k=oft?'OFT|'+yil:tur+'|'+yil+'|'+ks;
+  let n=(S.seq.belge[k]||0)+1;if(oft){const mx=S.belge.reduce((a,b)=>b.tur==='FT'&&b.yil===yil&&/^OFT-/.test(b.no)?Math.max(a,b.sira||0):a,OFT_ELLE[yil]||0);n=Math.max(n,mx+1)}
+  const no=()=>oft?'OFT-'+yil+'-'+String(n).padStart(3,'0'):tur+'-'+yil+'-'+ks+'-'+String(n).padStart(4,'0');while(S.belge.some(b=>b.no===no()))n++;S.seq.belge[k]=n;
   const b={no:no(),tur,yil,ks,sira:n,il:il||'',ilt:txt||'',by:S.me,ts:stamp(),bas:0,son:'',iptal:null};S.belge.unshift(b);L('Belge numarası verildi: '+b.no+(txt?' · '+txt:''),b.no);save();return b}
 /* aynı ilgili kayıt için (iptal edilmemiş) numara varsa onu ver, yoksa yeni al */
 function belgeFor(tur,il,txt){belgeInit();return S.belge.find(b=>b.tur===tur&&b.il===il&&!b.iptal)||belgeNo(tur,il,txt)}
@@ -6247,15 +6250,16 @@ const ftTurAd=t=>{const m={'İçecek':'İçecekler','Atıştırmalık':'Atışt�
 function ftDoc(f,bn){const t=ftTot(f);const turs=[];f.items.forEach(x=>{const k=x.tur||'';if(!turs.includes(k))turs.push(k)});
   const saat=f.s1&&f.s2?f.s1+' – '+f.s2:(f.s1||f.s2||'');
   const ev=[['Müşteri / kurum',f.musteri],...(f.etkad?[['Etkinlik adı',f.etkad]]:[]),['Etkinlik tarihi',trD(f.tarih)],...(saat?[['Saat',saat]]:[]),...(f.yer?[['Yer',f.yer]]:[]),['Garanti edilen kişi sayısı',fmt(f.kisi)]];
-  const menu=turs.map(tu=>`<div class="ftmg zcut"><h4>${esc(ftTurAd(tu))}</h4><ul>${f.items.filter(x=>(x.tur||'')===tu).map(x=>`<li>${esc(x.ad)}</li>`).join('')}</ul></div>`).join('');
+  const tek=f.items.every(x=>+x.adet===1);
+  const menu=turs.map(tu=>`<div class="ftmg zcut"><h4>${esc(ftTurAd(tu))}</h4><ul>${f.items.filter(x=>(x.tur||'')===tu).map(x=>`<li>${esc(x.ad)}${+x.adet===1?'':` <span class="ftad">(kişi başı ${esc(fmt(+x.adet,2))} adet)</span>`}</li>`).join('')}</ul></div>`).join('');
   const lg=(document.querySelector('img.arilogo')||{}).src;
-  const hd=docHd('MENÜ TEKLİFİ',bn,f.t).replace(docLogo(),lg?`<img class="ftlogo" src="${lg}" alt="Arı">`:docLogo());
+  const hd=docHd('ORGANİZASYON FİYAT TEKLİFİ',bn,f.t).replace('ARI SPOR VE DİNLENME TESİSLERİ','ARI SPOR VE ETKİNLİK MERKEZİ').replace(docLogo(),lg?`<img class="ftlogo" src="${lg}" alt="Arı">`:docLogo());
   const sig=(ti,n,tar)=>`<div class="zsg zcut"><b>${esc(ti)}</b><div class="zsn">Ad soyad: ${n?'<b>'+esc(n)+'</b>':''}</div><div class="zsl"></div><small>Kaşe / imza</small><div class="zsd">Tarih: ${tar?esc(trD(tar)):''}</div></div>`;
   const body=`<div class="ftsec">Etkinlik bilgileri</div>`+docPer(ev).replace('class="zper"','class="zper ftev"')+
-  `<div class="ftsec">Menü</div><div class="ftkb zcut"><b>Kişi başı fiyat</b><span>·  ${esc(tl(t.kb))} / kişi (KDV dahil)</span></div><div class="ftm">${menu}</div><div class="ftgrow"></div>`+
+  `<div class="ftsec">Menü</div><div class="ftkb zcut"><b>Kişi başı fiyat</b><span>·  ${esc(tl(t.kb))} / kişi (KDV dahil)</span><i class="ftkbn">${tek?'Her üründen kişi başı birer adet olarak hesaplanmıştır.':'Kişi başı adetler ürünlerin yanında yazılıdır, birer adet olanlar ayrıca belirtilmemiştir.'}</i></div><div class="ftm">${menu}</div><div class="ftgrow"></div>`+
   `<p class="zmet">Bu teklif <b>${esc(trD(f.gec))}</b> tarihine kadar geçerlidir.</p>`+(f.not?`<p class="zmet"><b>Not:</b> ${esc(f.not)}</p>`:'<p class="zmet ftnot"><b>Not:</b><i></i></p>')+
   `<div class="zsgs">${sig('Teklifi veren',nm(f.by),f.t)}${sig('Müşteri onayı','','')}</div>`;
-  return{title:'Menü teklifi',bn,file:(bn?bn.no.toLowerCase()+'-':'')+'menu-teklifi-'+norm(f.musteri)+'-'+f.t,html:`<div class="ftdoc">${hd}${body}${docFt()}</div>`}}
+  return{title:'Organizasyon fiyat teklifi',bn,file:(bn?bn.no.toLowerCase()+'-':'')+'organizasyon-fiyat-teklifi-'+norm(f.musteri)+'-'+f.t,html:`<div class="ftdoc">${hd}${body}${docFt().replace('Arı Spor ve Dinlenme Tesisleri','Arı Spor ve Etkinlik Merkezi')}</div>`}}
 const ftShow=f=>{if(!f)return;zmShow(ftDoc(f,belgeGet(f.no)))};
 ACT.ftRe=no=>{if(!kkCan())return toast('Bu işlem için yetkin yok',1);const f=ftByNo(no);if(!f||ftIpt(f))return;ftShow(f)};
 ACT.kkTab=t=>{ui().kkTab=t==='teklif'?'teklif':'liste';save();render()};
