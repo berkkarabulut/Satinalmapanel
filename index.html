@@ -580,6 +580,13 @@ details>summary{display:flex;align-items:center;gap:6px;min-height:44px}details>
 .ftdoc .zft{border-top:1.5px solid #c9a227;margin-top:24px}
 .zpdfw .ftdoc{min-height:1043px}
 @media print{body.zprn .ftdoc{min-height:265mm}.ftdoc .zsg,.zsheet .ftdoc .zsg.zsm{min-height:150px}.ftdoc .ftmg li{font-size:13px}}
+.otr{padding:10px 12px;border-bottom:1px solid var(--line)}.otr:last-child{border-bottom:0}.otr.on{background:color-mix(in srgb,var(--honey) 9%,transparent)}
+.otx{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;margin:8px 0 2px 30px}
+.otks{display:grid;grid-template-columns:1fr 1fr;gap:8px;flex:1 1 320px}
+.otk{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;min-height:48px;padding:7px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.otk small{font-size:12px;color:var(--mute)}.otk small b{color:var(--ink)}.otk.on{border-color:var(--honey);box-shadow:0 0 0 2px color-mix(in srgb,var(--honey) 35%,transparent)}.otk[disabled]{opacity:.55;cursor:not-allowed}
+.otum{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--mute)}.otum input{width:120px;min-height:44px}
+@media(max-width:600px){.otx{margin-left:0}.otks{flex-basis:100%}.otum{flex:1}.otum input{width:100%}}
 .ftmg ul{list-style:none;margin:0;padding:0}.ftmg li{position:relative;padding:2px 0 2px 16px;font-size:13px;line-height:1.35;overflow-wrap:anywhere}.ftmg li::before{content:"";position:absolute;left:2px;top:.62em;width:6px;height:6px;background:#e3bd4a;transform:rotate(45deg)}
 .ftot{border:2px solid #2a2720;border-radius:10px;padding:12px 16px;margin:6px 0 10px;background:#fbfaf6}.ftot>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}.ftot small{font-size:14px;font-weight:700;letter-spacing:.04em}.ftot b{font-size:28px;font-variant-numeric:tabular-nums;color:#1c1a15}.ftot p{margin:4px 0 0;font-size:12px;color:#4a463b}
 @media(max-width:600px){.ftm{column-count:1}.zper.ftev{grid-template-columns:1fr 1fr}.ftot b{font-size:24px}}
@@ -2939,6 +2946,7 @@ function render(){if(!gmOn()&&S&&Array.isArray(S.reqs)&&S.reqs.some(r=>r.d==='gm
   else if(r==='sform-yeni'){html=sfWizard()}
   else if(r.startsWith('sform-')){html=sfDetail(r.slice(6))}
   else if(r==='kteklif-yeni'){html=ftWizard()}
+  else if(r==='kteklif-org'){html=otWizard()}
   else if(r.startsWith('kteklif-')){html=ftDetail(r.slice(8))}
   else if(r.startsWith('cikis-')){const m=r.match(/^cikis-([a-z0-9]+)-([A-Za-z0-9]+)$/);html=m&&S.prods.some(x=>x.id===m[1])?cikisPage(m[1],m[2]):notFound('Sorgulama')}
   else if(r.startsWith('izin-')){const l=S.leaves.find(x=>x.id===r.slice(5));html=l?leavePage(l):notFound('İzin')}
@@ -4434,18 +4442,21 @@ const KK_UB=[['KG',1000,'GR','olcu'],['LİTRE',1000,'ML','olcu'],['750 ML ŞİŞ
 const kkPre=ub=>KK_UB.find(x=>norm(x[0])===norm(ub));
 const kkNew=a=>({id:'',tur:a[0],ad:a[1],ub:a[2],pk:a[3],f:a[4],km:a[5],kb:a[6],hs:a[7],pn:a[8],t:TODAY,h:[]});
 const kkS=()=>{let k=S.kokteyl;if(!k||typeof k!=='object'||Array.isArray(k))k=S.kokteyl={v:0,oran:[70,100,130],seq:0,items:[]};
-  if(!Array.isArray(k.items))k.items=[];if(!Array.isArray(k.oran)||!k.oran.length)k.oran=[70,100,130];if(!(k.seq>0))k.seq=k.items.length;
+  if(!Array.isArray(k.items))k.items=[];if(!Array.isArray(k.oran)||!k.oran.length)k.oran=[70,100,130];if(!k.gg||typeof k.gg!=='object')k.gg={u:100,h:25};if(!(k.seq>0))k.seq=k.items.length;
   if((k.v||0)<KK_V){const have=new Set(k.items.map(x=>norm(x.ad)));KK0.forEach(a=>{if(have.has(norm(a[1])))return;const it=kkNew(a);it.id='K'+(++k.seq);k.items.push(it)});k.v=KK_V}
   return k};
 const kkNum=v=>typeof v==='number'?v:num(v);
 const kkIn=n=>n==null||n===''||isNaN(n)?'':String(n).replace('.',',');
 const kkU=it=>bu(it.kb||'');
 const kkCost=it=>{const f=kkNum(it.f);if(!(f>=0))return NaN;if(it.hs==='adet')return f;const pk=kkNum(it.pk),km=kkNum(it.km);if(!(pk>0)||!(km>=0))return NaN;return f/pk*km};
+/* kendi üretim maliyeti (kişi başı, elle girilir). Boşsa NaN. Genel gider: kendi üretim %u, hazır alım %h (kkS().gg) */
+const kkUm=it=>{const v=it.um;if(v==null||v==='')return NaN;const n=kkNum(v);return n>=0?n:NaN};
+const kkGG=k=>k==='u'?kkNum(kkS().gg.u):kkNum(kkS().gg.h);
 /* kuruş yuvarlama: Excel gibi, 9,775 → 9,78 (kayan nokta hatasına karşı küçük pay; sadece kokteyl ekranı ve çıktıları) */
 const kkR=v=>Math.sign(v)*Math.round(Math.abs(v)*100+1e-7)/100;
 const kkTl=v=>tl(kkR(v));
 const kkFx1=it=>{const c=kkCost(it);if(isNaN(c))return'Hesap için fiyat, paket ve kişi başı miktar gerekli';if(it.hs==='adet')return'Adet fiyatı = '+kkTl(c);const u=kkU(it);return fmt(kkNum(it.f),2)+' ₺ ÷ '+fmt(kkNum(it.pk),2)+' '+u+' × '+fmt(kkNum(it.km),2)+' '+u+' = '+kkTl(c)};
-const kkFxAll=it=>{const c=kkCost(it);let s=kkFx1(it);if(!isNaN(c))kkS().oran.forEach(o=>{s+='\n%'+fmt(o,2)+' kâr: '+kkTl(c)+' × '+fmt(1+o/100,4)+' = '+kkTl(c*(1+o/100))});return s};
+const kkFxAll=it=>{const c=kkCost(it);let s=kkFx1(it);{const g=kkS().gg,u=kkUm(it);s+='\nKendi üretim maliyeti: '+(isNaN(u)?'girilmedi':kkTl(u)+' + %'+fmt(+g.u,2)+' genel gider = '+kkTl(u*(1+g.u/100)));if(!isNaN(c))s+='\nHazır alım: '+kkTl(c)+' + %'+fmt(+g.h,2)+' genel gider = '+kkTl(c*(1+g.h/100))}if(!isNaN(c))kkS().oran.forEach(o=>{s+='\n%'+fmt(o,2)+' kâr: '+kkTl(c)+' × '+fmt(1+o/100,4)+' = '+kkTl(c*(1+o/100))});return s};
 const kkOC=(c,o)=>isNaN(c)?'—':kkTl(c*(1+o/100));
 const kkPer=it=>it.hs==='adet'?(/\d/.test(it.pn||'')?bu(it.pn):'1 '+bu(it.pn||'adet')):fmt(kkNum(it.km),2)+' '+kkU(it);
 const kkUpd=it=>it.t?'· Güncelleme '+trD(it.t):'';
@@ -4460,7 +4471,7 @@ const kkCan=()=>admOK();
 let KKED=false;
 const kkCatAdd=it=>{const r=catKkLink(it);if(r.isNew)L('Ürün kataloğu: '+r.p.kod+' '+r.p.ad+' kokteyl listesinden eklendi','katalog');else if(r.tagged)L('Ürün kataloğu: '+r.p.kod+' '+r.p.ad+' ürününe "kokteyl" etiketi konuldu','katalog')};
 const kkRow=it=>{const k=kkS(),c=kkCost(it),olcu=it.hs!=='adet',ed=KKED&&kkCan();
-  const kq=`<button type="button" class="kkq" data-act="${ed?'kkEd':'kkSheet'}" data-id="${esc(it.id)}" aria-label="${esc(it.ad)}: hesap ve geçmiş"><span class="kkq1"><span class="kkqn">${esc(it.ad)}</span><span class="kkqc">${isNaN(c)?'—':kkTl(c)}</span></span><span class="kkq2">${esc(kkPer(it))} · alış: ${olcu&&!isNaN(kkNum(it.f))?tl(kkNum(it.f))+'/':''}${esc(bu(it.ub))}</span><span class="kkq3${k.oran.some(o=>('%'+fmt(o,2)+kkOC(c,o)).length>=11)?' kk2l':''}">${k.oran.map(o=>`<span class="kkqp"><i>%${fmt(o,2)}</i><em>${kkOC(c,o)}</em></span>`).join('')}</span></button>`;
+  const kq=`<button type="button" class="kkq" data-act="${ed?'kkEd':'kkSheet'}" data-id="${esc(it.id)}" aria-label="${esc(it.ad)}: hesap ve geçmiş"><span class="kkq1"><span class="kkqn">${esc(it.ad)}</span><span class="kkqc">${isNaN(c)?'—':kkTl(c)}</span></span><span class="kkq2">${esc(kkPer(it))}${isNaN(kkUm(it))?'':' · üretim: '+kkTl(kkUm(it))} · alış: ${olcu&&!isNaN(kkNum(it.f))?tl(kkNum(it.f))+'/':''}${esc(bu(it.ub))}</span><span class="kkq3${k.oran.some(o=>('%'+fmt(o,2)+kkOC(c,o)).length>=11)?' kk2l':''}">${k.oran.map(o=>`<span class="kkqp"><i>%${fmt(o,2)}</i><em>${kkOC(c,o)}</em></span>`).join('')}</span></button>`;
   return`<div class="kkr kkr2" data-kkid="${esc(it.id)}">${kq}<div class="kkn"><b>${esc(it.ad)}</b></div>
   <div class="kkc kku" data-l="Alış birimi">${esc(bu(it.ub))}</div>
   <div class="kkc kkf" data-l="Fiyat">${ed?`<span class="mlin"><input data-money inputmode="decimal" data-chg="kkF" data-id="${esc(it.id)}" value="${esc(kkIn(it.f))}" aria-label="Fiyat (₺, KDV dahil): ${esc(it.ad)}"></span>`:`<span class="kkt">${tl(kkNum(it.f))}</span>`}</div>
@@ -4475,16 +4486,18 @@ const kkView=ed=>{KKED=!!ed;const k=kkS();const q=trFold(ui().kkQ||'');const tur
   const hd=`<div class="kkhd" aria-hidden="true"><span>Ürün</span><span>Alış birimi</span><span class="r">Fiyat</span><span class="r">Porsiyon</span><span class="r">Maliyet</span>${k.oran.map(o=>`<span class="r">%${fmt(o,2)} kâr</span>`).join('')}<span></span></div>`;
   return `<div class="card kkor${ed?'':' kkdesk'}"><h3 style="margin-top:0">Kâr oranları</h3><div class="kkchips">${k.oran.map((o,i)=>ed?`<span class="kkch"><span>%</span><input inputmode="decimal" data-chg="kkO" data-i="${i}" value="${esc(kkIn(o))}" aria-label="Kâr oranı ${i+1}"><button type="button" data-act="kkOD" data-id="${i}" aria-label="%${esc(fmt(o,2))} oranını sil">${ico('x',18)}</button></span>`:`<span class="kkch" style="padding-right:14px">%${esc(kkIn(o))}</span>`).join('')}${ed?`<button type="button" class="btn sm" data-act="kkOA">${ico('plus',16)} Oran ekle</button>`:''}</div>
   <p class="muted small" style="margin:10px 0 0">${k.oran.map(o=>`<b>%${fmt(o,2)} kâr</b> = maliyetin üstüne %${fmt(o,2)} (${fmt(1+o/100,2)} katı).`).join(' · ')} Fiyatlar KDV dahildir.</p></div>`+
+  `<div class="card kkor${ed?'':' kkdesk'}"><h3 style="margin-top:0">Genel gider oranları <span class="muted small" style="font-weight:400">· organizasyon fiyat teklifi</span></h3><div class="kkchips">${[['u','Kendi üretim'],['h','Hazır alım']].map(([g,l])=>ed?`<span class="kkch"><span>${l} %</span><input inputmode="decimal" data-chg="kkGG" data-g="${g}" value="${esc(kkIn(k.gg[g]))}" aria-label="${l} genel gider oranı"></span>`:`<span class="kkch" style="padding-right:14px">${l} %${esc(kkIn(k.gg[g]))}</span>`).join('')}</div><p class="muted small" style="margin:10px 0 0">Organizasyon teklifinde satış fiyatı = maliyet + genel gider. Kendi üretimde ürünün üretim maliyeti, hazır alımda alış maliyeti kullanılır.</p></div>`+
   `<div class="card kkflt"><div class="form" style="margin-bottom:8px"><div class="wide"><label for="kkQ">Ürün ara</label><input type="search" id="kkQ" value="${esc(ui().kkQ||'')}" placeholder="Örn. çay, baklava, kanepe"></div></div>
   <div class="seg"><button type="button" data-act="kkT" data-id="" aria-pressed="${!tf}">Hepsi <i>${k.items.length}</i></button>${turs.map(t=>`<button type="button" data-act="kkT" data-id="${esc(t)}" aria-pressed="${tf===t}">${esc(t)} <i>${k.items.filter(x=>x.tur===t).length}</i></button>`).join('')}</div>${ed?'':`<p class="kkmini">Kâr: ${k.oran.map(o=>'%'+fmt(o,2)).join(' · ')} · fiyatlar KDV dahil</p>`}</div>`+
   (gr.length?gr.map(t=>`<section class="card kkg kkv" style="--no:${k.oran.length}"><div class="kkgi"><h2 class="kkgh">${esc(t)} <span class="chip">${list.filter(x=>x.tur===t).length} ürün</span> <span class="kkkdv">fiyatlar KDV dahil</span></h2>${hd}${list.filter(x=>x.tur===t).map(kkRow).join('')}</div></section>`).join(''):`<div class="card empty">${ico('search',28)}<b>${k.items.length?'Eşleşen ürün yok.':'Liste boş.'}</b><span>${k.items.length?'Aramayı ya da tür seçimini değiştir.':'"+ Ürün ekle" ile başla.'}</span></div>`)};
 VR.kokteyl=()=>{const tab=ui().kkTab==='teklif'?'teklif':'liste';const nT=ftS().filter(f=>!ftIpt(f)).length;
-  return '<div class="kkpg">'+head('Kokteyl fiyat listesi','Ürün başına maliyet ve satış fiyatı. Fiyatlar elle tutulur; düzenleme Admin panelindeki Kokteyl ayarlarındadır.',kkCan()?`<button type="button" class="btn pri" data-act="ftNew">${ico('plus',16)} Fiyat teklifi oluştur</button>`:'')+
+  return '<div class="kkpg">'+head('Kokteyl fiyat listesi','Ürün başına maliyet ve satış fiyatı. Fiyatlar elle tutulur; düzenleme Admin panelindeki Kokteyl ayarlarındadır.',kkCan()?`<button type="button" class="btn pri" data-act="otNew">${ico('plus',16)} Organizasyon fiyat teklifi</button><button type="button" class="btn" data-act="ftNew">Kokteyl fiyat teklifi</button>`:'')+
   `<div class="seg"><button type="button" data-act="kkTab" data-id="liste" aria-pressed="${tab==='liste'}">Fiyat listesi</button><button type="button" data-act="kkTab" data-id="teklif" aria-pressed="${tab==='teklif'}">Fiyat teklifleri <i>${nT}</i></button></div>`+(tab==='teklif'?ftListV():kkView(false))+'</div>'};
 ACT.kkT=t=>{ui().kkT=t||'';save();render()};
 ACT.kkSheet=id=>{const it=kkS().items.find(x=>x.id===id);if(!it)return;const c=kkCost(it);
   openM(it.ad,`<p class="small muted" style="margin:0 0 8px">Alış birimi: ${esc(bu(it.ub))} · Porsiyon: ${esc(kkPer(it))} · Maliyet: <b>${isNaN(c)?'—':kkTl(c)}</b> ${esc(kkUpd(it))}</p><b class="small">Hesap</b><div class="kkfx">${esc(kkFxAll(it))}</div><div class="kkh">${kkHist(it)}</div>`,kkCan()?B('Düzenle','kkEd',it.id,'pri'):B('Kapat','closeM','','pri'));
   $('#modal').classList.add('sheet')};
+CHG.kkGG=el=>{if(!kkCan())return;const k=kkS(),g=el.dataset.g==='u'?'u':'h',v=kkNum(el.value);if(!(v>=0&&v<=1000)){toast('Oranı 0 ile 1000 arasında bir sayı yaz',1);render();return}const o=k.gg[g];if(o===v)return render();k.gg[g]=v;L('Genel gider oranı ('+(g==='u'?'kendi üretim':'hazır alım')+'): %'+fmt(o,2)+' → %'+fmt(v,2),'kokteyl');save();render()};
 /* kâr oranları */
 CHG.kkO=el=>{if(!kkCan())return;const k=kkS(),i=+el.dataset.i,v=kkNum(el.value);if(!(v>=0&&v<=1000)){toast('Oranı 0 ile 1000 arasında bir sayı yaz',1);render();return}const o=k.oran[i];if(o===v)return render();k.oran[i]=v;L('Kokteyl kâr oranı: %'+fmt(o,2)+' → %'+fmt(v,2),'kokteyl');save();render()};
 ACT.kkOA=()=>{if(!kkCan())return;const k=kkS();if(k.oran.length>=5)return toast('En fazla 5 oran olur',1);const v=Math.max(...k.oran)+10;k.oran.push(v);L('Kokteyl kâr oranı eklendi: %'+fmt(v,2),'kokteyl');save();render();toast('%'+fmt(v,2)+' eklendi, istediğin sayıyı yazıp değiştir')};
@@ -4502,8 +4515,9 @@ const kkForm=(x)=>{const turs=[...new Set(kkS().items.map(i=>i.tur))];const hs=x
   <div data-kko><label for="kkPk">Paket miktarı (g veya ml)</label><input id="kkPk" data-kkp inputmode="decimal" value="${esc(kkIn(x.pk))}"></div>
   <div data-kko><label for="kkKm">Porsiyon miktarı</label><input id="kkKm" data-kkp inputmode="decimal" value="${esc(kkIn(x.km))}"></div>
   <div data-kko><label for="kkKb">Porsiyon birimi</label><select id="kkKb" data-kkp>${opt('GR','g',x.kb!=='ML')}${opt('ML','ml',x.kb==='ML')}</select></div>
+  <div class="wide"><label for="kkUm">Kişi başı kendi üretim maliyeti (₺, isteğe bağlı)</label><input id="kkUm" data-money data-kkp inputmode="decimal" value="${esc(kkIn(x.um))}" placeholder="Kendi üretmiyorsak boş bırak"></div>
   <div class="wide"><label for="kkPn">Porsiyon notu (Excel'deki yazı)</label><input id="kkPn" data-kkp value="${esc(x.pn||'')}" placeholder="Örn. 150 ML ŞARAP BARDAĞI"></div></div><div class="callout info" id="kkPv" aria-live="polite"></div>`};
-function kkRead(){const x={ad:val('kkAd').trim(),tur:val('kkTur').trim()||'Diğer',ub:val('kkUb').trim(),f:kkNum(val('kkF')),hs:val('kkHs')==='adet'?'adet':'olcu',pk:kkNum(val('kkPk')),km:kkNum(val('kkKm')),kb:val('kkKb')==='ML'?'ML':'GR',pn:val('kkPn').trim()};
+function kkRead(){const x={ad:val('kkAd').trim(),tur:val('kkTur').trim()||'Diğer',ub:val('kkUb').trim(),f:kkNum(val('kkF')),hs:val('kkHs')==='adet'?'adet':'olcu',pk:kkNum(val('kkPk')),km:kkNum(val('kkKm')),kb:val('kkKb')==='ML'?'ML':'GR',pn:val('kkPn').trim(),um:val('kkUm').trim()===''?'':kkNum(val('kkUm'))};
   if(x.hs==='adet'){x.pk=null;x.km=null;x.kb=''}return x}
 function kkPrev(){const pv=document.getElementById('kkPv');if(!pv)return;const x=kkRead();document.querySelectorAll('#modal [data-kko]').forEach(e=>e.hidden=x.hs==='adet');pv.textContent=kkFxAll(x)}
 document.addEventListener('input',e=>{const el=e.target;if(el.id==='kkQ'){ui().kkQ=el.value;const pos=el.selectionStart;render();const n=$('#kkQ');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}return}if(el.dataset&&el.dataset.kkp!==undefined)kkPrev()});
@@ -4511,12 +4525,12 @@ document.addEventListener('change',e=>{const el=e.target;if(!el.dataset||el.data
 ACT.kkEd=id=>{if(!kkCan())return;const it=id?kkS().items.find(x=>x.id===id):null;if(id&&!it)return;const x=it||{tur:ui().kkT||'',ad:'',ub:'KG',pk:1000,f:'',km:'',kb:'GR',hs:'olcu',pn:''};
   openM(it?'Ürünü düzenle':'Ürün ekle',kkForm(x),(it?B('Sil','kkDel',id,'danger'):'')+B('Kaydet','kkSv',id,'pri'));kkPrev();setTimeout(()=>{const a=$('#kkAd');if(a&&!it)a.focus()},30)};
 ACT.kkSv=id=>{if(!kkCan())return;const k=kkS();const x=kkRead();let it=id?k.items.find(y=>y.id===id):null;if(id&&!it)return;
-  if(!x.ad)return toast('Ürün adını yaz',1);if(!(x.f>=0))return toast('Fiyatı sayı olarak yaz',1);if(x.hs==='olcu'){if(!(x.pk>0))return toast('Paket miktarını yaz (gr veya ml)',1);if(!(x.km>0))return toast('Kişi başı miktarı yaz',1)}
+  if(!x.ad)return toast('Ürün adını yaz',1);if(!(x.f>=0))return toast('Fiyatı sayı olarak yaz',1);if(x.um!==''&&!(x.um>=0))return toast('Üretim maliyetini sayı olarak yaz ya da boş bırak',1);if(x.hs==='olcu'){if(!(x.pk>0))return toast('Paket miktarını yaz (gr veya ml)',1);if(!(x.km>0))return toast('Kişi başı miktarı yaz',1)}
   if(k.items.some(y=>y!==it&&norm(y.ad)===norm(x.ad)))return toast('Bu isimde bir ürün zaten var',1);
   if(!it){it={id:'K'+(++k.seq),h:[],t:TODAY};Object.assign(it,x);if(x.hs==='olcu'&&!it.pn)it.pn=kkIn(x.km)+' '+x.kb;kkLog(it,'Listeye eklendi, fiyat '+fmt(x.f,2)+' ₺');k.items.push(it);L('Kokteyl listesine eklendi: '+it.ad+' · '+fmt(x.f,2)+' ₺','kokteyl');kkCatAdd(it)}
   else{const o={...it};const ch=[];const pnSame=x.pn===String(o.pn||'');if(pnSame&&x.hs==='olcu'&&o.hs==='olcu'&&x.km!==kkNum(o.km)){it_kb=x.kb;x.pn=kkSyncPn(o.pn,kkNum(o.km),x.km)}
     Object.assign(it,x);if(kkNum(o.f)!==x.f)kkPrice(it,kkNum(o.f),x.f);
-    [['ad','ad'],['tur','tür'],['ub','alış birimi'],['hs','hesap tipi'],['pk','paket miktarı'],['km','kişi başı miktar'],['kb','kişi başı birim'],['pn','porsiyon notu']].forEach(([f,l])=>{if(String(o[f]??'')!==String(it[f]??''))ch.push(l)});
+    [['ad','ad'],['tur','tür'],['ub','alış birimi'],['hs','hesap tipi'],['pk','paket miktarı'],['km','kişi başı miktar'],['kb','kişi başı birim'],['pn','porsiyon notu'],['um','üretim maliyeti']].forEach(([f,l])=>{if(String(o[f]??'')!==String(it[f]??''))ch.push(l)});
     if(ch.length){kkLog(it,'Düzenlendi: '+ch.join(', '));L('Kokteyl listesi: '+it.ad+' düzenlendi ('+ch.join(', ')+')','kokteyl')}}
   save();closeM();render();toast('Kaydedildi')};
 ACT.kkDelOk=(id,sbr)=>{if(!kkCan())return;const k=kkS();const i=k.items.findIndex(x=>x.id===id);if(i<0)return;const it=k.items.splice(i,1)[0];L('Kokteyl listesinden silindi: '+it.ad+(sbr&&sbr.text?' — '+sbr.text:''),'kokteyl');save();closeM();render();toast('Silindi')};
@@ -6245,7 +6259,8 @@ ACT.ftMake=()=>{const w=FTW;if(!w||!kkCan())return toast('Bu işlem için yetkin
   const f={id:nid('fteklif','ft'),no:'',musteri:m,tarih:w.tarih,kisi:n,masa:ms?num(ms):'',etkad:String(w.etkad||'').trim(),s1:w.s1||'',s2:w.s2||'',yer:String(w.yer||'').trim(),oran:+w.oran,gun,gec:addD(TODAY,gun),not:String(w.not||'').trim(),items:r.rows.map(x=>({ad:x.ad,tur:x.tur,per:x.per,adet:x.adet,c:x.c,s:x.s})),t:TODAY,ts:stamp(),by:S.me};
   const bn=belgeNo('FT','ft:'+f.id,m+' · '+fmt(n)+' kişi');if(!bn)return toast('Numara verilemedi',1);f.no=bn.no;ftS().unshift(f);
   L('Kokteyl fiyat teklifi oluşturdu: '+f.no+' · '+m,f.no);save();FTW=null;ui().kkTab='teklif';go('kokteyl');zmShow(ftDoc(f,bn));toast(f.no+' numarası verildi')};
-const ftTot=f=>{const kb=kkR(f.items.reduce((a,x)=>a+x.s*x.adet,0));return{kb,top:kkR(kb*f.kisi),cost:kkR(f.items.reduce((a,x)=>a+x.c*x.adet,0))}};
+const ftTot=f=>{const kb=kkR(f.items.reduce((a,x)=>a+x.s*x.adet,0)),cost=kkR(f.items.reduce((a,x)=>a+x.c*x.adet,0));if(f.mode!=='org')return{kb,top:kkR(kb*f.kisi),cost};
+  const top0=kkR(kb*f.kisi),kr=+f.kar||0,top=kkR(top0*(1+kr/100));return{kb:f.kisi>0?kkR(top/f.kisi):kb,top,cost,kb0:kb,top0,karT:kkR(top-top0)}};
 const ftTurAd=t=>{const m={'İçecek':'İçecekler','Atıştırmalık':'Atıştırmalıklar','Tatlı':'Tatlılar'};return m[t]||String(t||'Diğer').replace(/\s*\/\s*/g,' ve ')};
 function ftDoc(f,bn){const t=ftTot(f);const turs=[];f.items.forEach(x=>{const k=x.tur||'';if(!turs.includes(k))turs.push(k)});
   const saat=f.s1&&f.s2?f.s1+' – '+f.s2:(f.s1||f.s2||'');
@@ -6266,12 +6281,68 @@ ACT.kkTab=t=>{ui().kkTab=t==='teklif'?'teklif':'liste';save();render()};
 function ftListV(){const all=ftS();const row=f=>{const ip=ftIpt(f),t=ftTot(f);return`<div class="admr${ip?' pas':''}"><div class="admrh"><span class="pkt"><button type="button" class="lnk belno" data-act="go" data-id="kteklif-${esc(f.no)}"><b>${esc(f.no)}</b></button><small>${esc(f.musteri)}</small><small>${esc(trD(f.tarih))} · ${esc(fmt(f.kisi))} kişi · ${esc(nm(f.by))}</small></span><b class="ftlt">${esc(tl(t.top))}</b>${ip?chip('İptal','red'):''}</div><div class="admra">${B('Aç','go','kteklif-'+f.no,'sm')}${ip||!kkCan()?'':B('Yeniden bas','ftRe',f.no,'sm')+B('İptal et','docIptalAsk',f.no,'sm danger')}</div></div>`};
   return all.length?`<div class="card flush">${all.map(row).join('')}</div>`:emptyS('doc','Henüz fiyat teklifi yok','Kokteyl fiyat listesinden müşteriye teklif hazırla.',kkCan()?B('Fiyat teklifi oluştur','ftNew','','pri'):'')}
 function ftDetail(no){const f=ftByNo(no);if(!f)return notFound('Kokteyl fiyat listesi');const b=belgeGet(f.no)||{},ip=!!b.iptal,t=ftTot(f),kar=kkR(t.kb-t.cost);
-  let h=backBar('Kokteyl fiyat listesi')+`<div class="card dh"><div class="dhl"><small>Fiyat teklifi · ${esc(trD(f.t))}</small><h1>${esc(f.no)}</h1><div class="chips">${chip('Fiyat teklifi','info')}${ip?' '+chip('İptal','red'):''}${b.bas>0?' '+chip(b.bas+' basım'):''}</div></div><div class="dhr"><small>Genel toplam (KDV dahil)</small><b>${tl(t.top)}</b><small>${esc(f.musteri)}</small></div></div>`;
+  let h=backBar('Kokteyl fiyat listesi')+`<div class="card dh"><div class="dhl"><small>${f.mode==='org'?'Organizasyon fiyat teklifi':'Kokteyl fiyat teklifi'} · ${esc(trD(f.t))}</small><h1>${esc(f.no)}</h1><div class="chips">${chip(f.mode==='org'?'Organizasyon':'Kokteyl','info')}${ip?' '+chip('İptal','red'):''}${b.bas>0?' '+chip(b.bas+' basım'):''}</div></div><div class="dhr"><small>Genel toplam (KDV dahil)</small><b>${tl(t.top)}</b><small>${esc(f.musteri)}</small></div></div>`;
   if(ip)h+=`<div class="callout"><b>Bu belge iptal edildi.</b> ${esc(nm(b.iptal.by))}, ${esc(trS(b.iptal.ts))}<br>Gerekçe: ${esc(b.iptal.ger)}</div>`;else if(kkCan())h+=`<div class="btns" style="margin:0 0 12px">${B('Yeniden bas','ftRe',f.no,'pri')}${B('İptal et','docIptalAsk',f.no,'danger')}</div>`;
   const facts=[['Müşteri / kurum',f.musteri],...(f.etkad?[['Etkinlik adı',f.etkad]]:[]),['Etkinlik tarihi',trD(f.tarih)],...(f.s1||f.s2?[['Saat',(f.s1&&f.s2?f.s1+' – '+f.s2:(f.s1||f.s2))]]:[]),...(f.yer?[['Yer',f.yer]]:[]),['Garanti edilen kişi sayısı',fmt(f.kisi)],...(f.masa?[['Masa sayısı',fmt(f.masa)]]:[]),['Geçerlilik',trD(f.gec)+' tarihine kadar'],['Hazırlayan',nm(f.by)+' · '+trS(f.ts)]];if(f.not)facts.push(['Not',f.not]);
   h+=`<section class="card"><h2 class="sh">Bilgiler</h2><dl class="facts">${facts.map(x=>`<dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl></section>`;
-  h+=`<section class="card"><h2 class="sh">Ürünler <span class="cnt">${f.items.length}</span></h2>${f.items.map((x,i)=>`<div class="ftrow"><span><b>${i+1}. ${esc(x.ad)}</b><br><small>${esc(x.per)} · kişi başı ${esc(fmt(x.adet,2))} adet</small></span><b class="n">${tl(ftLine(x))}</b></div>`).join('')}</section>`;
+  h+=`<section class="card"><h2 class="sh">Ürünler <span class="cnt">${f.items.length}</span></h2>${f.items.map((x,i)=>`<div class="ftrow"><span><b>${i+1}. ${esc(x.ad)}</b><br><small>${esc(x.per)} · kişi başı ${esc(fmt(x.adet,2))} adet${f.mode==='org'?' · '+(x.k==='u'?'kendi üretim':'hazır alım')+' '+esc(tl(x.c))+' + %'+esc(fmt(x.gg,2)):''}</small></span><b class="n">${tl(ftLine(x))}</b></div>`).join('')}</section>`;
+  if(f.mode==='org'){h+=`<section class="card"><h2 class="sh">İç özet <span class="chip">müşteri çıktısında görünmez</span></h2><div class="ftrow"><span>Kişi başı saf maliyet</span><b class="n">${tl(t.cost)}</b></div><div class="ftrow"><span>Kişi başı fiyat (genel gider dahil)</span><b class="n">${tl(t.kb0)}</b></div><div class="ftrow"><span>Dip toplam (${esc(fmt(f.kisi))} kişi)</span><b class="n">${tl(t.top0)}</b></div><div class="ftrow"><span>Kâr (%${esc(fmt(+f.kar||0,2))}, dip toplama)</span><b class="n">${tl(t.karT)}</b></div><div class="ftrow"><span><b>Son toplam</b></span><b class="n">${tl(t.top)}</b></div><div class="ftrow"><span>Çıktıdaki kişi başı fiyat</span><b class="n">${tl(t.kb)}</b></div></section>`;return h}
   h+=`<section class="card"><h2 class="sh">İç özet <span class="chip">müşteri çıktısında görünmez</span></h2><div class="ftrow"><span>Kâr oranı</span><b class="n">%${esc(fmt(f.oran,2))}</b></div><div class="ftrow"><span>Kişi başı maliyet</span><b class="n">${tl(t.cost)}</b></div><div class="ftrow"><span>Kişi başı satış</span><b class="n">${tl(t.kb)}</b></div><div class="ftrow"><span>Kişi başı kâr</span><b class="n">${tl(kar)}</b></div><div class="ftrow"><span>Toplam maliyet / toplam kâr</span><b class="n">${tl(kkR(t.cost*f.kisi))} / ${tl(kkR(t.top-kkR(t.cost*f.kisi)))}</b></div></section>`;return h}
+
+/* ---------- ORGANİZASYON FİYAT TEKLİFİ (yeni): her ürün için kendi üretim / hazır alım seçilir.
+   Satış = maliyet × (1 + genel gider). Kâr isteğe bağlı, dip toplama eklenir. Çıktı ftDoc ile aynı (OFT numarası). ---------- */
+let OTW=null;
+const otNewW=()=>({me:S.me,musteri:'',etkad:'',tarih:'',s1:'',s2:'',yer:'',kisi:'',masa:'',gun:'15',not:'',kar:'',sel:{},kay:{},q:''});
+const otBase=(it,k)=>k==='u'?kkUm(it):kkCost(it);
+function otCalc(w){const k=kkS();const rows=[];let c=0,sa=0,eks=0;
+  Object.keys(w.sel).forEach(id=>{const it=k.items.find(x=>x.id===id);if(!it)return;const ky=w.kay[id]==='u'?'u':'h',b=otBase(it,ky);const a=num(w.sel[id]);if(isNaN(b)||!(a>0)){eks++;return}
+    const g=kkGG(ky),sp=kkR(b*(1+g/100));rows.push({id,ad:it.ad,tur:it.tur,per:kkPer(it),adet:a,c:b,s:sp,k:ky,gg:g});c+=b*a;sa+=sp*a});
+  const n=num(w.kisi),kb0=kkR(sa),top0=n>0?kkR(kb0*n):0,kr=num(w.kar)>0?num(w.kar):0,top=kkR(top0*(1+kr/100));
+  return{rows,eks,cost:kkR(c),kb0,n:n>0?n:0,top0,kr,karT:kkR(top-top0),top,kb:n>0?kkR(top/n):kkR(kb0*(1+kr/100))}}
+ACT.otNew=()=>{if(!kkCan())return toast('Bu işlem için yetkin yok',1);if(!OTW||OTW.me!==S.me)OTW=otNewW();go('kteklif-org')};
+ACT.otCancel=()=>{OTW=null;ui().kkTab='teklif';go('kokteyl')};
+const otOpt=(it,id,ky,on)=>{const b=otBase(it,ky),g=kkGG(ky),l=ky==='u'?'Kendi üretim':'Hazır alım';const dis=isNaN(b);
+  return`<button type="button" class="otk${on?' on':''}" data-act="otKay" data-id="${esc(id+'|'+ky)}" aria-pressed="${on}"${dis?' disabled':''}><b>${l}</b><small>${dis?(ky==='u'?'maliyet girilmedi':'alış fiyatı yok'):kkTl(b)+' + %'+fmt(g,0)+' = <b>'+kkTl(b*(1+g/100))+'</b>'}</small></button>`};
+function otRowH(it){const w=OTW,on=w.sel[it.id]!==undefined,ky=w.kay[it.id]||(isNaN(kkUm(it))?'h':'u'),um=kkUm(it);
+  return`<div class="otr${on?' on':''}" data-otid="${esc(it.id)}"><label class="ftl"><input type="checkbox" data-chg="otPick" data-id="${esc(it.id)}"${on?' checked':''}><span><b>${esc(it.ad)}</b><small>${esc(kkPer(it))}</small></span></label>
+  ${on?`<div class="otx"><div class="otks">${otOpt(it,it.id,'u',ky==='u')}${otOpt(it,it.id,'h',ky==='h')}</div>${isNaN(um)?`<label class="otum"><span>Kendi üretim maliyeti (kişi başı ₺)</span><input data-money inputmode="decimal" data-chg="otUm" data-id="${esc(it.id)}" placeholder="Örn. 8" aria-label="Kendi üretim maliyeti: ${esc(it.ad)}"></label>`:''}<label class="otum"><span>Kişi başı adet</span><input data-otq="${esc(it.id)}" inputmode="decimal" value="${esc(w.sel[it.id])}" aria-label="Kişi başı adet: ${esc(it.ad)}"></label></div>`:''}</div>`}
+function otListH(){const w=OTW,k=kkS(),q=trFold(w.q||'');const arr=k.items.filter(it=>!q||trFold(it.ad+' '+it.tur).includes(q));const turs=[...new Set(arr.map(x=>x.tur))];
+  return turs.length?turs.map(t=>`<h3 class="sub" style="margin:14px 0 4px">${esc(t)}</h3><div class="card flush" style="box-shadow:none">${arr.filter(x=>x.tur===t).map(otRowH).join('')}</div>`).join(''):'<p class="small muted">Eşleşen ürün yok.</p>'}
+function otSumH(){const w=OTW;if(!w)return'';const r=otCalc(w);const g=kkS().gg;
+  if(!r.rows.length)return`<h2 class="sh">Hesap</h2><p class="small muted" style="margin:0">${r.eks?'Seçilen ürünlerin maliyeti eksik. Kendi üretim maliyetini yaz ya da hazır alımı seç.':'Henüz ürün seçilmedi.'}</p>`;
+  const nu=r.rows.filter(x=>x.k==='u').length;
+  return`<h2 class="sh">Hesap <span class="chip">müşteri çıktısında görünmez</span></h2>${r.eks?`<div class="callout" style="margin:0 0 8px">${r.eks} üründe maliyet eksik, hesaba katılmadı.</div>`:''}
+  <div class="ftrow"><span>${r.rows.length} kalem · ${nu} kendi üretim (%${fmt(+g.u,0)}), ${r.rows.length-nu} hazır alım (%${fmt(+g.h,0)})</span><b class="n"></b></div>
+  <div class="ftrow"><span>Kişi başı saf maliyet</span><b class="n">${tl(r.cost)}</b></div>
+  <div class="ftrow"><span>Kişi başı fiyat (genel gider dahil)</span><b class="n">${tl(r.kb0)}</b></div>
+  ${r.n?`<div class="ftrow"><span><b>Dip toplam</b> (${esc(fmt(r.n))} kişi)</span><b class="n">${tl(r.top0)}</b></div>`:'<p class="small muted" style="margin:8px 0">Kişi sayısını yazınca dip toplam görünür.</p>'}
+  <div class="form" style="margin:10px 0 4px"><div><label for="otKar">Dip toplama kâr (%) · isteğe bağlı</label><input id="otKar" data-otw="kar" inputmode="decimal" value="${esc(w.kar)}" placeholder="Kâr yok"></div></div>
+  ${r.kr?`<div class="ftrow"><span>Kâr (%${esc(fmt(r.kr,2))})</span><b class="n">${tl(r.karT)}</b></div>${r.n?`<div class="ftrow"><span><b>Son toplam</b></span><b class="n">${tl(r.top)}</b></div>`:''}`:''}
+  <div class="ftrow"><span><b>Çıktıdaki kişi başı fiyat</b> (KDV dahil)</span><b class="n">${tl(r.kb)}</b></div>`}
+const otBarT=()=>{const w=OTW;if(!w)return'';const r=otCalc(w);return r.rows.length?`<b>${r.rows.length} kalem</b><small>kişi başı ${tl(r.kb)}${r.n?' · toplam '+tl(r.top):''}</small>`:'<small>Ürün seç</small>'};
+const otUpd=()=>{const s=document.getElementById('otSum');if(s){const a=document.activeElement,isK=a&&a.id==='otKar',pos=isK?a.selectionStart:0;s.innerHTML=otSumH();if(isK){const n=document.getElementById('otKar');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}}}const t=document.getElementById('otBarT');if(t)t.innerHTML=otBarT()};
+const otList=()=>{const l=document.getElementById('otList');if(l)l.innerHTML=otListH();otUpd()};
+function otWizard(){if(!kkCan())return notFound('Kokteyl fiyat listesi');if(!OTW||OTW.me!==S.me)OTW=otNewW();const w=OTW,g=kkS().gg;
+  return '<div class="ftpg">'+backBar('Kokteyl fiyat listesi')+head('Organizasyon fiyat teklifi',`Her ürün için kendi üretim ya da hazır alım seç. Kendi üretime %${fmt(+g.u,0)}, hazır alıma %${fmt(+g.h,0)} genel gider eklenir. Kâr isteğe bağlı, dip toplama eklenir. Maliyet ve kâr çıktıda görünmez.`)+
+  `<section class="card"><h2 class="sh">Müşteri ve etkinlik</h2><div class="form"><div class="wide"><label for="otM">Müşteri / kurum adı</label><input id="otM" data-otw="musteri" value="${esc(w.musteri)}" placeholder="Örn. ABC Şirketi" autocomplete="off"></div><div class="wide"><label for="otEa">Etkinlik adı (isteğe bağlı)</label><input id="otEa" data-otw="etkad" value="${esc(w.etkad)}" placeholder="Örn. Yıl sonu kokteyli" autocomplete="off"></div><div><label for="otT">Etkinlik tarihi</label><input type="date" id="otT" data-otw="tarih" value="${esc(w.tarih)}"></div><div><label for="ots1">Başlangıç saati</label><input type="time" id="ots1" data-otw="s1" value="${esc(w.s1)}"></div><div><label for="ots2">Bitiş saati</label><input type="time" id="ots2" data-otw="s2" value="${esc(w.s2)}"></div><div class="wide"><label for="otYr">Yer (isteğe bağlı)</label><input id="otYr" data-otw="yer" value="${esc(w.yer)}" placeholder="Örn. Arı Kültür Sanat Merkezi" autocomplete="off"></div><div><label for="otK">Garanti edilen kişi sayısı</label><input id="otK" data-otw="kisi" inputmode="numeric" value="${esc(w.kisi)}" placeholder="Örn. 100"></div><div><label for="otMs">Masa sayısı (isteğe bağlı)</label><input id="otMs" data-otw="masa" inputmode="numeric" value="${esc(w.masa)}"></div><div><label for="otG">Teklif geçerlilik (gün)</label><input id="otG" data-otw="gun" inputmode="numeric" value="${esc(w.gun)}"></div><div class="wide"><label for="otN">Not (müşteri çıktısında görünür)</label><textarea id="otN" rows="2" data-otw="not" placeholder="İsteğe bağlı">${esc(w.not)}</textarea></div></div></section>`+
+  `<section class="card"><h2 class="sh">Ürünler</h2><p class="small muted" style="margin:0 0 8px">Ürünü işaretle, kendi üretim mi hazır alım mı seç. Üretim maliyeti girilmemiş ürünlere buradan yazabilirsin, fiyat listesine de kaydedilir.</p><div class="form" style="margin-bottom:0"><div class="wide"><label for="otQ">Ürün ara</label><input type="search" id="otQ" data-otsq value="${esc(w.q)}" placeholder="Örn. çubuk, kanepe, çay" autocomplete="off"></div></div><div id="otList">${otListH()}</div></section>`+
+  `<section class="card" id="otSum">${otSumH()}</section><div class="btns stbar" style="justify-content:space-between"><span class="stt" id="otBarT">${otBarT()}</span>${B('Vazgeç','otCancel')}${B('Numara ver ve oluştur','otMake','','pri')}</div></div>`}
+CHG.otPick=el=>{const w=OTW;if(!w||!kkCan())return;const id=el.dataset.id,it=kkS().items.find(x=>x.id===id);if(!it)return;if(el.checked){w.sel[id]=w.sel[id]||'1';if(!w.kay[id])w.kay[id]=isNaN(kkUm(it))?'h':'u'}else delete w.sel[id];
+  const row=el.closest('.otr');if(row){row.outerHTML=otRowH(it)}otUpd()};
+ACT.otKay=v=>{const w=OTW;if(!w)return;const [id,ky]=String(v).split('|');const it=kkS().items.find(x=>x.id===id);if(!it||isNaN(otBase(it,ky)))return;w.kay[id]=ky==='u'?'u':'h';const r=document.querySelector('.otr[data-otid="'+id+'"]');if(r)r.outerHTML=otRowH(it);otUpd()};
+CHG.otUm=el=>{const w=OTW;if(!w||!kkCan())return;const it=kkS().items.find(x=>x.id===el.dataset.id);if(!it)return;const raw=el.value.trim();if(!raw)return;const v=kkNum(raw);if(!(v>=0))return toast('Üretim maliyetini sayı olarak yaz',1);
+  it.um=v;kkLog(it,'Üretim maliyeti girildi: '+fmt(v,2)+' ₺');L('Kokteyl üretim maliyeti: '+it.ad+' '+fmt(v,2)+' ₺','kokteyl');save();w.kay[it.id]='u';const r=el.closest('.otr');if(r)r.outerHTML=otRowH(it);otUpd();toast(it.ad+': üretim maliyeti kaydedildi')};
+document.addEventListener('input',e=>{const el=e.target;if(!OTW||!el.dataset)return;
+  if(el.dataset.otw!==undefined){OTW[el.dataset.otw]=el.value;if(el.dataset.otw==='kisi'||el.dataset.otw==='kar')otUpd();return}
+  if(el.dataset.otq!==undefined){if(OTW.sel[el.dataset.otq]!==undefined){OTW.sel[el.dataset.otq]=el.value;otUpd()}return}
+  if(el.dataset.otsq!==undefined){OTW.q=el.value;const l=document.getElementById('otList');if(l)l.innerHTML=otListH()}});
+ACT.otMake=()=>{const w=OTW;if(!w||!kkCan())return toast('Bu işlem için yetkin yok',1);const m=String(w.musteri).trim();if(!m)return toast('Müşteri / kurum adını yaz',1);if(!w.tarih)return toast('Etkinlik tarihini seç',1);
+  const n=num(w.kisi);if(!(n>0)||n!==Math.round(n))return toast('Kişi sayısını tam sayı olarak yaz',1);const ms=String(w.masa).trim();if(ms&&!(num(ms)>0))return toast('Masa sayısını kontrol et',1);const gun=num(w.gun);if(!(gun>0&&gun<=365))return toast('Geçerlilik 1 ile 365 gün arasında olmalı',1);
+  if(String(w.kar).trim()&&!(num(w.kar)>=0&&num(w.kar)<=1000))return toast('Kâr oranını 0 ile 1000 arasında yaz ya da boş bırak',1);
+  const r=otCalc(w);if(!r.rows.length)return toast('En az bir ürün seç',1);if(r.eks)return toast(r.eks+' üründe maliyet ya da adet eksik',1);
+  const f={id:nid('fteklif','ft'),no:'',mode:'org',musteri:m,tarih:w.tarih,kisi:n,masa:ms?num(ms):'',etkad:String(w.etkad||'').trim(),s1:w.s1||'',s2:w.s2||'',yer:String(w.yer||'').trim(),kar:r.kr,gg:{...kkS().gg},gun,gec:addD(TODAY,gun),not:String(w.not||'').trim(),items:r.rows.map(x=>({ad:x.ad,tur:x.tur,per:x.per,adet:x.adet,c:x.c,s:x.s,k:x.k,gg:x.gg})),t:TODAY,ts:stamp(),by:S.me};
+  const bn=belgeNo('FT','ft:'+f.id,m+' · '+fmt(n)+' kişi');if(!bn)return toast('Numara verilemedi',1);f.no=bn.no;ftS().unshift(f);
+  L('Organizasyon fiyat teklifi oluşturdu: '+f.no+' · '+m,f.no);save();OTW=null;ui().kkTab='teklif';go('kokteyl');zmShow(ftDoc(f,bn));toast(f.no+' numarası verildi')};
 
 /* ---- yedek ve sistem ---- */
 const admCnt=v=>[['Kullanıcı',(v.users||[]).length],['Talep',(v.reqs||[]).length],['Fatura',(v.invs||[]).length],['Ürün',(v.prods||[]).length],['Tedarikçi',(v.sup||[]).length],['Zimmet',(v.zimmet||[]).length],['İzin',(v.leaves||[]).length],['Stok hareketi',(v.mv||[]).length],['Log kaydı',(v.log||[]).length]];
